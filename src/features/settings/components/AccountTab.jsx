@@ -6,7 +6,7 @@ import Checkbox from '../../../components/Checkbox'
 import Dialog from '../../../components/Dialog'
 import LinkButton from '../../../components/LinkButton'
 import RetryNotice from '../../../components/RetryNotice'
-import { useLogout, useResetDaughter, useSetSubtopicAdvance } from '../hooks/useSettings'
+import { useLogout, useResetDaughter } from '../hooks/useSettings'
 import styles from './AccountTab.module.css'
 
 const weekdayOf = (date) =>
@@ -18,10 +18,8 @@ const weekdayOf = (date) =>
 export default function AccountTab({ member, entry, game, nextResetAt, onSubscriptionRequired }) {
   const navigate = useNavigate()
   const [asking, setAsking] = useState(null) // 'reset' | 'logout'
-  const advance = useSetSubtopicAdvance()
   const reset = useResetDaughter()
   const logout = useLogout()
-  const mode = advance.isPending ? advance.variables.mode : game?.subtopicAdvanceMode
 
   const askReset = () => {
     // 엔딩을 본 무료 회원은 구독해야 새 딸을 키울 수 있다.
@@ -85,19 +83,16 @@ export default function AccountTab({ member, entry, game, nextResetAt, onSubscri
             {nextResetAt && <small>{weekdayOf(nextResetAt)} 자정에 다시 가능</small>}
           </div>
           <div className={styles.auto}>
+            {/* 소주제 넘김 설정은 고도화 기능이라 자리만 두고 동작은 넣지 않는다. */}
             <Checkbox
               className={styles.check}
               label="소주제 자동 넘김"
-              checked={mode === 'AUTO'}
-              disabled={advance.isPending}
-              onChange={(event) =>
-                advance.mutate({
-                  gameId: game.gameId,
-                  mode: event.target.checked ? 'AUTO' : 'SELF',
-                })
-              }
+              checked={game.subtopicAdvanceMode === 'AUTO'}
+              readOnly
+              aria-disabled="true"
+              onClick={(event) => event.preventDefault()}
+              onKeyDown={(event) => event.key === ' ' && event.preventDefault()}
             />
-            {advance.error && <RetryNotice onRetry={() => advance.mutate(advance.variables)} />}
           </div>
         </>
       )}

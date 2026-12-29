@@ -111,7 +111,6 @@ export function useQuizPlay({ gameId, slotId, type, initial }) {
     deadline: progress.deadline,
     retryContext: progress.retryContext,
     marks: memory.marks,
-    hintUsed: memory.hintUsed,
     feedback,
     locked,
     answered: answer.variables?.body, // 지금 보낸 답
@@ -128,7 +127,6 @@ export function useQuizPlay({ gameId, slotId, type, initial }) {
     expire: () => {
       if (!locked) sync.mutate({ timedOut: true })
     },
-    recordHint: () => remember({ hintUsed: true }),
     goNext: () => {
       if (!feedback) return
       if (!feedback.next.question) {

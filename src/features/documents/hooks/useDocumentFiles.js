@@ -2,7 +2,6 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { getDocuments } from '../../../api/documentApi'
 import { gameKeys } from '../../../hooks/useGame'
 import { getDocumentStatus, retryDocument, uploadDocument } from '../api/documentsApi'
-import { deleteDocument, withoutRemoved } from '../api/documentsMock'
 
 const POLL_MS = 2000
 
@@ -12,13 +11,12 @@ const statusKey = (documentId) => ['document-status', documentId]
 
 // 처리 중인 자료가 있는 동안 목록을 다시 조회한다.
 export function useDocumentList() {
-  const query = useQuery({
+  return useQuery({
     queryKey: gameKeys.documents,
     queryFn: getDocuments,
     refetchInterval: ({ state }) =>
       state.data?.documents.some(({ status }) => isWorking(status)) ? POLL_MS : false,
   })
-  return { ...query, data: query.data && withoutRemoved(query.data) }
 }
 
 // READY나 FAILED가 되면 조회를 멈춘다.
@@ -42,11 +40,6 @@ function useRefreshSubjects() {
 export function useUploadDocument() {
   const refresh = useRefreshSubjects()
   return useMutation({ mutationFn: uploadDocument, onSettled: refresh })
-}
-
-export function useDeleteDocument() {
-  const refresh = useRefreshSubjects()
-  return useMutation({ mutationFn: deleteDocument, onSettled: refresh })
 }
 
 export function useRetryDocument() {

@@ -18,9 +18,3 @@ const SUBTOPIC_TITLES = {
 }
 
 export const subtopicTitle = (subject, no) => SUBTOPIC_TITLES[subject]?.[no - 1] ?? `소주제 ${no}`
-
-// TODO(SCH-API-004): POST /v1/games/{gameId}/subjects/{documentId}/subtopic-advances
-// 서버에 아직 없어 성공한 것처럼 응답한다. 실제 진도는 바뀌지 않는다.
-export async function advanceSubtopic({ documentId, expectedCurrentSubtopicId }) {
-  return { documentId, currentSubtopicId: expectedCurrentSubtopicId }
-}

@@ -3,7 +3,6 @@ import { useNavigate, useSearchParams } from 'react-router'
 import Button from '../../../components/Button'
 import ConnectionDialog from '../../../components/ConnectionDialog'
 import Daughter from '../../../components/Daughter'
-import Dialog from '../../../components/Dialog'
 import Icon from '../../../components/Icon'
 import Ledger from '../../../components/Ledger'
 import Loading from '../../../components/Loading'
@@ -16,7 +15,6 @@ import PresetShelf from '../components/PresetShelf'
 import SubscribeBadge from '../components/SubscribeBadge'
 import {
   isWorking,
-  useDeleteDocument,
   useDocumentList,
   useRetryDocument,
   useUploadDocument,
@@ -34,14 +32,12 @@ export default function DocumentsPage() {
   const { game } = useGame()
   const list = useDocumentList()
   const { mutateAsync: upload } = useUploadDocument()
-  const remove = useDeleteDocument()
   const retry = useRetryDocument()
   // 아직 서버 목록에 없는 파일: { id, file, megabytes, state: 'sending' | 'failed' | 'rejected', problem }
   const [drafts, setDrafts] = useState([])
   // 이번에 올린 자료는 처리 중이어도 골라서 시작할 수 있다.
   const [freshIds, setFreshIds] = useState([])
   const [selectedId, setSelectedId] = useState(null)
-  const [deleting, setDeleting] = useState(null)
   const [say, setSay] = useState({ id: 0, text: '' })
   const figureRef = useRef(null)
   const retryKeys = useRef(new Map())
@@ -57,13 +53,13 @@ export default function DocumentsPage() {
 
   // 편성에서 왔으면 책 바깥을 누르거나 Esc로 돌아간다.
   useEffect(() => {
-    if (!fromSchedule || deleting) return undefined
+    if (!fromSchedule) return undefined
     const goBack = (event) => {
       if (event.key === 'Escape') navigate('/schedule')
     }
     document.addEventListener('keydown', goBack)
     return () => document.removeEventListener('keydown', goBack)
-  }, [fromSchedule, deleting, navigate])
+  }, [fromSchedule, navigate])
 
   if (!list.data) {
     return list.isError && !list.isFetching ? (
@@ -133,12 +129,6 @@ export default function DocumentsPage() {
     )
   }
 
-  const confirmDelete = () => {
-    remove.mutate(deleting)
-    if (deleting.documentId === selectedId) setSelectedId(null)
-    setDeleting(null)
-  }
-
   const start = () => {
     const next = new URLSearchParams({ document: selectedId })
     if (fromSchedule) next.set('from', 'schedule')
@@ -169,9 +159,8 @@ export default function DocumentsPage() {
         {item.status === 'FAILED' && (
           <RowButton onClick={() => retryProcessing(item.documentId)}>다시 시도</RowButton>
         )}
-        <RowButton disabled={working} onClick={() => setDeleting(item)}>
-          삭제
-        </RowButton>
+        {/* 자료 삭제는 고도화 기능이라 자리만 두고 동작은 넣지 않는다. */}
+        <RowButton aria-disabled="true">삭제</RowButton>
       </FileRow>
     )
   }
@@ -258,19 +247,6 @@ export default function DocumentsPage() {
       <Ledger className={styles.ledger} left={left} right={right} />
       <Daughter ref={figureRef} x={1665} age={game?.daughter.age ?? 12} />
       {say.text && <SpeechBubble key={say.id} text={say.text} figureRef={figureRef} />}
-      {deleting && (
-        <Dialog
-          title="자료 삭제"
-          warning={`${deleting.title}${
-            isInUse(deleting) ? ' · 정리 노트는 따로 남아요. 딸의 스탯은 남아요.' : ''
-          }`}
-          onClose={() => setDeleting(null)}
-          actions={[
-            { label: '삭제', primary: true, onClick: confirmDelete },
-            { label: '취소', onClick: () => setDeleting(null) },
-          ]}
-        />
-      )}
     </>
   )
 }

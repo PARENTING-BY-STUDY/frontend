@@ -52,3 +52,7 @@
   outline: var(--border-width-thick) solid var(--sign-ring);
   outline-offset: var(--space-2);
 }
+
+.random[aria-disabled] {
+  cursor: default;
+}

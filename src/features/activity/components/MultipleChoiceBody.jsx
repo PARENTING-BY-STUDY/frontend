@@ -6,7 +6,7 @@ import question from './Question.module.css'
 import SourceChip from './SourceChip'
 import Verdict from './Verdict'
 
-export default function MultipleChoiceBody({ quiz, paused }) {
+export default function MultipleChoiceBody({ quiz }) {
   const { feedback, locked } = quiz
   const { prompt, choices } = quiz.question
   const picked = quiz.answered?.choiceId
@@ -15,7 +15,7 @@ export default function MultipleChoiceBody({ quiz, paused }) {
   useKeyPress((code) => {
     const choice = choices[Number(/^(?:Digit|Numpad)([1-4])$/.exec(code)?.[1]) - 1]
     if (choice) quiz.submit({ choiceId: choice.choiceId })
-  }, !paused)
+  })
 
   // 고른 보기의 정오만 표시하고, 정답 보기는 응답에 있을 때만 표시한다.
   const markOf = (choiceId) => {

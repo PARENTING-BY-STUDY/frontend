@@ -78,3 +78,7 @@
   color: var(--social-ink);
   font: var(--fw-extrabold) var(--fs-xs) / 1.1 var(--font-title);
 }
+
+.provider[aria-disabled] {
+  cursor: default;
+}

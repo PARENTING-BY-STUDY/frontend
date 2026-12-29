@@ -12,14 +12,14 @@ const CHOICES = [
   { label: 'X', value: false, code: 'KeyX' },
 ]
 
-export default function TrueFalseBody({ quiz, paused }) {
+export default function TrueFalseBody({ quiz }) {
   const { feedback, locked } = quiz
   useAutoNext(quiz)
 
   useKeyPress((code) => {
     const choice = CHOICES.find((item) => item.code === code)
     if (choice) quiz.submit({ answer: choice.value })
-  }, !paused)
+  })
 
   return (
     <>

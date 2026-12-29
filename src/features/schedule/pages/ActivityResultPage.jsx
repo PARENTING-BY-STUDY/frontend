@@ -11,7 +11,7 @@ import RetryNotice from '../../../components/RetryNotice'
 import SpeechBubble from '../../../components/SpeechBubble'
 import { ACTIVITIES, EMOTIONS } from '../../../constants/game'
 import { useDocuments, useGame } from '../../../hooks/useGame'
-import { useActivitySlot, useAdvanceSubtopic } from '../hooks/useSchedule'
+import { useActivitySlot } from '../hooks/useSchedule'
 import { readStart } from '../startSnapshot'
 import styles from './ActivityResultPage.module.css'
 
@@ -85,7 +85,6 @@ function Result({ result, initialStress, start, slotId, documentId, gameId, game
   const navigate = useNavigate()
   const daughterRef = useRef(null)
   const documents = useDocuments()
-  const advance = useAdvanceSubtopic()
   const [speaking, setSpeaking] = useState(false)
   const [checking, setChecking] = useState(false)
   const [failed, setFailed] = useState(false)
@@ -115,11 +114,6 @@ function Result({ result, initialStress, start, slotId, documentId, gameId, game
     game.subtopicAdvanceMode === 'SELF' &&
     !movedOn &&
     Boolean(progress?.advanceEligible && progress.nextSubtopicAvailable)
-
-  const goNext = (variables) =>
-    advance.mutate(variables, {
-      onSuccess: () => navigate(`/note/arrival?document=${documentId}`, { replace: true }),
-    })
 
   // 최신 상태를 새로 불러온 뒤 다음 화면을 정한다.
   const proceed = async (offered) => {
@@ -196,22 +190,10 @@ function Result({ result, initialStress, start, slotId, documentId, gameId, game
               다음 소주제 · {subjectName} {progress.completed + 1}
             </div>
           )}
+          {/* 수동 소주제 넘기기는 고도화 기능이라 자리만 두고 동작은 넣지 않는다. */}
           {canAdvance && (
             <div className={styles.extra}>
-              <Button
-                disabled={advance.isPending}
-                onClick={() =>
-                  goNext({
-                    gameId,
-                    documentId,
-                    expectedCurrentSubtopicId: progress.currentSubtopicId,
-                    requestKey: crypto.randomUUID(),
-                  })
-                }
-              >
-                다음 소주제
-              </Button>
-              {advance.isError && <RetryNotice onRetry={() => goNext(advance.variables)} />}
+              <Button aria-disabled="true">다음 소주제</Button>
             </div>
           )}
           <div className={styles.deltas}>

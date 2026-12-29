@@ -8,8 +8,7 @@ import TextField from '../../../components/TextField'
 import { useAuthStore } from '../../../store/authStore'
 import HouseFront from '../../../components/HouseFront'
 import SignBoard from '../components/SignBoard'
-import SocialSignupDialog from '../components/SocialSignupDialog'
-import { useLogin, useSocialLogin } from '../hooks/useAuth'
+import { useLogin } from '../hooks/useAuth'
 import styles from './LoginPage.module.css'
 
 const LEAVE_MS = 500
@@ -37,11 +36,9 @@ export default function LoginPage() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [empty, setEmpty] = useState({ email: false, password: false })
-  const [signupToken, setSignupToken] = useState(null)
   const [leaving, setLeaving] = useState(false)
   const leaveTimer = useRef(null)
   const login = useLogin()
-  const social = useSocialLogin()
   const endedBy = useAuthStore((state) => state.endedBy)
   const clearEndedBy = useAuthStore((state) => state.clearEndedBy)
   const notice = ENDED_NOTICES[endedBy]
@@ -51,7 +48,6 @@ export default function LoginPage() {
 
   // 팻말이 옆으로 치워진 뒤 타이틀로 넘어간다.
   const walkIn = () => {
-    setSignupToken(null)
     setLeaving(true)
     leaveTimer.current = setTimeout(() => navigate('/title', { state: { seamless: true } }), LEAVE_MS)
   }
@@ -65,16 +61,6 @@ export default function LoginPage() {
       return
     }
     login.mutate({ email: email.trim(), password }, { onSuccess: walkIn })
-  }
-
-  const startSocial = (provider) => {
-    if (social.isPending || leaving) return
-    social.mutate(provider, {
-      onSuccess: (result) => {
-        if (result.newMember) setSignupToken(result.signupToken)
-        else walkIn()
-      },
-    })
   }
 
   return (
@@ -131,6 +117,7 @@ export default function LoginPage() {
             비밀번호 찾기 <Badge>고도화</Badge>
           </LinkButton>
         </div>
+        {/* 간편 로그인은 고도화 기능이라 자리만 두고 동작은 넣지 않는다. */}
         <div className={styles.social}>
           {PROVIDERS.map(({ id, name, mark }) => (
             <button
@@ -138,14 +125,13 @@ export default function LoginPage() {
               type="button"
               className={styles.provider}
               aria-label={`${name}로 로그인`}
-              onClick={() => startSocial(id)}
+              aria-disabled="true"
             >
               {mark}
             </button>
           ))}
         </div>
       </SignBoard>
-      {signupToken && <SocialSignupDialog signupToken={signupToken} onDone={walkIn} />}
       {notice && (
         <Dialog
           title={notice.title}

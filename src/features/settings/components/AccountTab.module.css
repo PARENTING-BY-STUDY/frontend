@@ -69,6 +69,11 @@
 .auto .check {
   gap: var(--space-10);
   margin: var(--space-12) 0 0;
+  cursor: default;
+}
+
+.auto .check input {
+  cursor: default;
 }
 
 .leave {

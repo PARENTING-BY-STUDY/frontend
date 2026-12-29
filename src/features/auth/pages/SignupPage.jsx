@@ -8,7 +8,7 @@ import LinkButton from '../../../components/LinkButton'
 import RetryNotice from '../../../components/RetryNotice'
 import TextField from '../../../components/TextField'
 import SignBoard from '../components/SignBoard'
-import { useNicknameSuggestion, useSignup } from '../hooks/useAuth'
+import { useSignup } from '../hooks/useAuth'
 import { nicknameError } from '../nickname'
 import { isValidPassword } from '../password'
 import styles from './SignupPage.module.css'
@@ -57,7 +57,6 @@ export default function SignupPage() {
   const [leaving, setLeaving] = useState(false)
   const leaveTimer = useRef(null)
   const signup = useSignup()
-  const suggestion = useNicknameSuggestion()
   const allAgreed = form.termsAgreed && form.privacyAgreed
 
   useEffect(() => () => clearTimeout(leaveTimer.current), [])
@@ -68,14 +67,6 @@ export default function SignupPage() {
     invalid: Boolean(problems[name]),
     onChange: (event) => change({ [name]: event.target.value }),
   })
-
-  const fillRandom = () =>
-    suggestion.mutate(undefined, {
-      onSuccess: ({ suggestions }) => {
-        change({ nickname: suggestions[0] })
-        setProblems((current) => ({ ...current, nickname: undefined }))
-      },
-    })
 
   const submit = () => {
     if (signup.isPending || leaving) return
@@ -133,7 +124,8 @@ export default function SignupPage() {
           maxLength={20}
           {...bind('nickname')}
         >
-          <LinkButton className={styles.random} onClick={fillRandom}>
+          {/* 닉네임 추천은 고도화 기능이라 자리만 두고 동작은 넣지 않는다. */}
+          <LinkButton className={styles.random} aria-disabled="true">
             랜덤
           </LinkButton>
         </TextField>

@@ -1,18 +1,14 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { gameKeys } from '../../../hooks/useGame'
 import { getActivitySlot, saveSchedule } from '../api/scheduleApi'
-import { advanceSubtopic } from '../api/scheduleMock'
 
-function useGameMutation(mutationFn) {
+export function useSaveSchedule() {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn,
+    mutationFn: saveSchedule,
     onSuccess: () => queryClient.invalidateQueries({ queryKey: gameKeys.game }),
   })
 }
-
-export const useSaveSchedule = () => useGameMutation(saveSchedule)
-export const useAdvanceSubtopic = () => useGameMutation(advanceSubtopic)
 
 export function useActivitySlot(gameId, slotId) {
   return useQuery({

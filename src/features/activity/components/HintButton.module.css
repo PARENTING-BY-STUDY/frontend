@@ -12,3 +12,7 @@
   opacity: 0.5;
   cursor: default;
 }
+
+.button[aria-disabled='true'] {
+  cursor: default;
+}

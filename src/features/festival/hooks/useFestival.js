@@ -1,7 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { gameKeys, useGame } from '../../../hooks/useGame'
 import { getBracket, getEvents, retryContent, selectEvent, skipFestival } from '../api/festivalApi'
-import { withForfeitBracket, withForfeitEvents } from '../api/forfeitMock'
 
 const POLL_MS = 1500
 const WAITING = new Set(['PENDING', 'PROCESSING'])
@@ -20,7 +19,7 @@ export function useFestival({ withBracket = false, watching = false } = {}) {
 
   const events = useQuery({
     queryKey: festivalKeys.events(festival),
-    queryFn: async () => withForfeitEvents(festival, await getEvents(festival)),
+    queryFn: () => getEvents(festival),
     enabled: Boolean(game),
     refetchInterval: ({ state }) =>
       watching && WAITING.has(state.data?.contentState) ? POLL_MS : false,
@@ -28,8 +27,7 @@ export function useFestival({ withBracket = false, watching = false } = {}) {
   const hasBracket = Boolean(events.data?.selectedEvent)
   const bracket = useQuery({
     queryKey: festivalKeys.bracket(festival),
-    queryFn: async () =>
-      withForfeitBracket(festival, await getBracket(festival), game.daughter.name),
+    queryFn: () => getBracket(festival),
     enabled: withBracket && hasBracket,
   })
 

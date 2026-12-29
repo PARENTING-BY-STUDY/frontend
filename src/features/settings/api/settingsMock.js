@@ -23,11 +23,6 @@ export async function getMember() {
   }
 }
 
-// TODO(SCH-API-005): PUT /v1/games/{gameId}/settings/subtopic-advance
-export async function setSubtopicAdvance({ mode }) {
-  return { mode }
-}
-
 // TODO(CHR-API-001): 이번 주에 이미 초기화했는지 미리 알 수 있는 조회 필드(nextAvailableAt)가 필요하다.
 export async function getResetStatus() {
   const nextAvailableAt = localStorage.getItem(RESET_KEY)

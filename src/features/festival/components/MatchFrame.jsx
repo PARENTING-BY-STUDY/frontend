@@ -1,14 +1,10 @@
-import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import Badge from '../../../components/Badge'
 import Button from '../../../components/Button'
-import Dialog from '../../../components/Dialog'
 import Icon from '../../../components/Icon'
 import Paper from '../../../components/Paper'
-import RetryNotice from '../../../components/RetryNotice'
-import { forfeitMatch } from '../api/forfeitMock'
 import { EVENTS, ROUNDS } from '../constants'
-import { useClearFestival, useSubmitAnswer } from '../hooks/useFestival'
+import { useClearFestival } from '../hooks/useFestival'
 import Arena from './Arena'
 import styles from './MatchFrame.module.css'
 import ScoreBoard from './ScoreBoard'
@@ -19,13 +15,9 @@ import { DaughterSpeaker, RivalSpeaker } from './Speakers'
 export default function MatchFrame({ eventType, match, play, score, counter, aside, children }) {
   const navigate = useNavigate()
   const clearFestival = useClearFestival()
-  const [asking, setAsking] = useState(false)
   const event = EVENTS[eventType]
-  const { daughter, rival, round, ids } = match
+  const { daughter, rival, round } = match
   const { lines, ended, outcome } = play
-
-  const forfeit = useSubmitAnswer(() => forfeitMatch(ids, { round, eventType, score }))
-  const onForfeited = { onSuccess: (response) => play.finish(response, 0) }
 
   const goBracket = () => {
     clearFestival()
@@ -61,9 +53,10 @@ export default function MatchFrame({ eventType, match, play, score, counter, asi
         no={lines.mine.no}
       />
       <RivalSpeaker rival={rival} line={lines.theirs.text} no={lines.theirs.no} />
+      {/* 기권은 고도화 기능이라 자리만 두고 동작은 넣지 않는다. */}
       {!ended && (
         <div className={styles.forfeit}>
-          <Button data-bubble-avoid="" onClick={() => setAsking(true)}>
+          <Button data-bubble-avoid="" aria-disabled="true">
             기권
           </Button>
         </div>
@@ -79,23 +72,6 @@ export default function MatchFrame({ eventType, match, play, score, counter, asi
             </Button>
           </div>
         </>
-      )}
-      {asking && !ended && (
-        <Dialog
-          title="기권"
-          warning="이 경기는 상대 승리로 끝나며 되돌릴 수 없습니다."
-          onClose={() => setAsking(false)}
-          actions={[
-            {
-              label: '기권',
-              primary: true,
-              onClick: () => !forfeit.isPending && forfeit.send(null, onForfeited),
-            },
-            { label: '취소', onClick: () => setAsking(false) },
-          ]}
-        >
-          {forfeit.error && <RetryNotice onRetry={() => forfeit.retry(onForfeited)} />}
-        </Dialog>
       )}
     </>
   )

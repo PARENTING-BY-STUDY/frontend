@@ -2,7 +2,7 @@
 const storageKey = (slotId) => `pbs-slot:${slotId}`
 
 export function readSlotMemory(slotId) {
-  return { marks: [], hintUsed: false, ...JSON.parse(sessionStorage.getItem(storageKey(slotId)) ?? '{}') }
+  return { marks: [], ...JSON.parse(sessionStorage.getItem(storageKey(slotId)) ?? '{}') }
 }
 
 export function writeSlotMemory(slotId, memory) {

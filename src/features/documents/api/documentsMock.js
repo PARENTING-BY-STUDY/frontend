@@ -1,31 +1,9 @@
-// 서버가 아직 주지 않는 값과 기능의 임시 데이터. 값은 시안의 예시다.
-import { ApiError } from '../../../api/apiError'
-
-const removed = new Set()
+// 서버가 아직 주지 않는 값의 임시 데이터. 값은 시안의 예시다.
 const uploadedSizes = new Map()
 const FILE_INFOS = [
   { pages: 26, megabytes: 1.3 },
   { pages: 96, megabytes: 1.4 },
 ]
-
-// TODO(DOC-API-002): backend에 과목 삭제가 없어 이 기기 화면에서만 숨긴다. 서버의 보관 개수는 줄지 않는다.
-export async function deleteDocument({ documentId, status }) {
-  if (status === 'QUEUED' || status === 'PROCESSING') {
-    throw new ApiError({
-      statusCode: 409,
-      businessCode: 'DOCUMENT_PROCESSING',
-      message: '자료를 처리하는 중입니다.',
-    })
-  }
-  removed.add(documentId)
-  return { documentId, archivedNoteId: null }
-}
-
-export function withoutRemoved(list) {
-  const documents = list.documents.filter(({ documentId }) => !removed.has(documentId))
-  const hidden = list.documents.length - documents.length
-  return { ...list, documents, limit: { ...list.limit, count: list.limit.count - hidden } }
-}
 
 // TODO(DOC-API-001): documents[].pageCount, documents[].fileSize
 export function fileInfoOf(documentId, index) {

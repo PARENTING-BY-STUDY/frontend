@@ -12,7 +12,7 @@
   font-weight: var(--fw-bold);
 }
 
-.button:hover:not(:disabled) {
+.button:hover:not(:disabled):not([aria-disabled='true']) {
   background: var(--mint-soft);
 }
 
@@ -21,13 +21,17 @@
   cursor: default;
 }
 
+.button[aria-disabled='true'] {
+  cursor: default;
+}
+
 .primary,
-.primary:hover:not(:disabled) {
+.primary:hover:not(:disabled):not([aria-disabled='true']) {
   border-color: var(--wood-dark);
   background: linear-gradient(180deg, var(--gold), var(--gold-dark));
   color: var(--on-gold);
 }
 
-.primary:hover:not(:disabled) {
+.primary:hover:not(:disabled):not([aria-disabled='true']) {
   filter: brightness(1.08);
 }
