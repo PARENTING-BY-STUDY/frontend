@@ -46,7 +46,9 @@ export default function TitlePage() {
 
   // 이전에 받아 둔 값이 아니라 이번에 새로 받은 진입 상태로 이동한다.
   useEffect(() => {
-    if (arrived && nextPath && !entry.isFetching) navigate(nextPath, { replace: true })
+    if (!arrived || !nextPath || entry.isFetching) return
+    // 문 너머로 보이던 방이 그대로 이어진다.
+    navigate(nextPath, { replace: true, state: { seamless: true } })
   }, [arrived, nextPath, entry.isFetching, navigate])
 
   const backToDoor = () => {

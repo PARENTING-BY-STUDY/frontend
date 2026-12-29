@@ -92,7 +92,10 @@ export default function SignupPage() {
         // 팻말이 옆으로 치워진 뒤 타이틀로 넘어간다.
         onSuccess: () => {
           setLeaving(true)
-          leaveTimer.current = setTimeout(() => navigate('/title'), LEAVE_MS)
+          leaveTimer.current = setTimeout(
+            () => navigate('/title', { state: { seamless: true } }),
+            LEAVE_MS,
+          )
         },
         onError: (error) => {
           if (!error.retryable) setProblems(problemsOf(error))

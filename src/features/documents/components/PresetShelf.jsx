@@ -4,8 +4,8 @@ import styles from './PresetShelf.module.css'
 
 const BOOKS = [
   { title: '기초 화학', color: 'var(--leather)' },
-  { title: '한국사', color: 'var(--book-blue, #3d4f6e)' },
-  { title: '영어 단어', color: 'var(--book-green, #3f5e45)' },
+  { title: '한국사', color: 'var(--book-blue)' },
+  { title: '영어 단어', color: 'var(--book-green)' },
 ]
 
 // 고정 주제 책장. 고도화 기능이라 보이기만 한다.

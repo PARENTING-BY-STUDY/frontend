@@ -75,7 +75,7 @@
   border: 0;
   outline: 0;
   background: none;
-  color: var(--pen, #2f3a5a);
+  color: var(--pen);
   font: var(--fw-regular) var(--fs-40) / 1 var(--font-hand);
 }
 
@@ -93,7 +93,7 @@
 }
 
 .birthday b {
-  color: var(--pen, #2f3a5a);
+  color: var(--pen);
   font: var(--fw-regular) var(--fs-30) var(--font-hand);
 }
 
