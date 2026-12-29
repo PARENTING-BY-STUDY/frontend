@@ -1,0 +1,155 @@
+.screen {
+  position: absolute;
+  inset: 0;
+}
+
+.scroll {
+  position: absolute;
+  left: 195px;
+  top: 105px;
+  width: 930px;
+  height: 840px;
+}
+
+.rod {
+  position: absolute;
+  top: -12px;
+  right: -45px;
+  left: -45px;
+  z-index: 2;
+  height: 69px;
+  background: url('../../../assets/images/props/PA-01.webp') center / 100% 100% no-repeat;
+  filter: drop-shadow(0 9px 9px #0005);
+}
+
+.bottomRod {
+  animation: lower 0.9s var(--ease-soft) 0.15s forwards;
+}
+
+.paper {
+  position: absolute;
+  top: 21px;
+  right: 0;
+  left: 0;
+  height: 795px;
+  padding: 51px 66px;
+  background: url('../../../assets/images/props/PA-02.webp') center / 100% 100% no-repeat;
+  color: var(--ink);
+  clip-path: inset(0 0 100% 0);
+  animation: unroll 0.9s var(--ease-soft) 0.15s forwards;
+}
+
+.paper > * {
+  opacity: 0;
+  animation: appear 0.4s ease-out 1s forwards;
+}
+
+@keyframes lower {
+  to {
+    top: 795px;
+  }
+}
+
+@keyframes unroll {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes appear {
+  to {
+    opacity: 1;
+  }
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  color: var(--leather);
+  font: var(--fw-extrabold) var(--fs-4xl) var(--font-title);
+}
+
+.ornament {
+  margin: 3px 0 15px;
+  color: var(--gold-dark);
+  letter-spacing: 0.5em;
+  text-align: center;
+}
+
+.marks {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 12px 0 6px;
+}
+
+.marks i {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: var(--radius-round);
+  box-shadow: inset 0 -4.5px 0 #0003;
+  color: var(--on-gold);
+  font-style: normal;
+  font-weight: var(--fw-extrabold);
+}
+
+.correct {
+  background: radial-gradient(circle at 40% 35%, #6fa274, #3f6b45);
+}
+
+.wrong {
+  background: radial-gradient(circle at 40% 35%, var(--sign-go-hi), #8a2626);
+}
+
+.score {
+  color: var(--leather);
+  font: var(--fw-extrabold) var(--fs-3xl) var(--font-number);
+  text-align: center;
+}
+
+.extra {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 9px 0;
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+}
+
+.deltas {
+  max-width: 630px;
+  margin: 21px auto 0;
+}
+
+.unchanged {
+  padding: 9px 3px;
+  border-bottom: 1.5px dotted var(--paper-line);
+  font-size: var(--fs-md);
+}
+
+.failed {
+  position: absolute;
+  right: 255px;
+  bottom: 120px;
+}
+
+.paper > .seal {
+  position: absolute;
+  right: 69px;
+  bottom: 60px;
+  width: 162px;
+  height: 162px;
+  border: 0;
+  border-radius: var(--radius-round);
+  background: url('../../../assets/images/props/PA-03.webp') center / 100% 100% no-repeat;
+  filter: drop-shadow(0 6px 9px #0006);
+}
+
+.seal:hover {
+  filter: drop-shadow(0 6px 9px #0006) brightness(1.1);
+}
