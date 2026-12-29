@@ -1,0 +1,43 @@
+.outside {
+  position: absolute;
+  inset: 0;
+}
+
+.frame {
+  position: absolute;
+  left: 90px;
+  top: 75px;
+  width: 1260px;
+  height: 990px;
+}
+
+.tabs {
+  display: flex;
+  gap: var(--space-6);
+}
+
+.tabs button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  min-height: 60px;
+  padding: 0 var(--space-12);
+  border: var(--border-width-md) solid var(--paper-line);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  background: var(--paper-2);
+  color: var(--ink);
+  font-weight: var(--fw-bold);
+}
+
+.tabs button[aria-selected='true'] {
+  border-color: var(--gold-dark);
+  border-bottom-color: var(--paper-hi);
+  background: var(--paper-hi);
+}
+
+.body {
+  height: calc(100% - 75px);
+  padding: var(--space-20) var(--space-24);
+  border-radius: var(--radius-md);
+  background: var(--paper-hi);
+}

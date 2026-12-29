@@ -1,0 +1,35 @@
+.card {
+  --met: #dff1e8;
+  position: absolute;
+  right: 90px;
+  top: 135px;
+  width: 450px;
+  padding: 27px var(--space-20);
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.conditions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  margin-top: var(--space-6);
+}
+
+.conditions span {
+  padding: 4.5px 13.5px;
+  border-radius: var(--radius-pill);
+  background: var(--met);
+  color: var(--good);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+}
+
+.title .badge {
+  background: var(--mint-dark);
+  color: var(--on-mint);
+}

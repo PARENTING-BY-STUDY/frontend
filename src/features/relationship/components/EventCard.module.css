@@ -1,0 +1,44 @@
+.card {
+  --letter-calm: #3a4f7a;
+  --letter-cold: #5a1f1a;
+  position: absolute;
+  left: 180px;
+  top: 165px;
+  width: 840px;
+  padding: var(--space-28) var(--space-32);
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  margin-bottom: var(--space-8);
+  font-size: var(--fs-3xl);
+}
+
+.line {
+  margin: var(--space-6) 0;
+  font: var(--fs-2xl) / 1.6 var(--font-hand);
+}
+
+.calm {
+  color: var(--letter-calm);
+}
+
+.cold {
+  color: var(--letter-cold);
+}
+
+.warning {
+  margin: var(--space-8) 0;
+  color: var(--bad);
+  font-weight: var(--fw-bold);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-10);
+  margin-top: var(--space-16);
+}
