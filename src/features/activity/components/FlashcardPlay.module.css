@@ -1,0 +1,46 @@
+.card {
+  width: 900px;
+  margin: var(--space-6) auto 27px;
+  overflow: hidden;
+  border: var(--border-width-md) solid color-mix(in srgb, var(--gold-dark) 53%, transparent);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--on-gold) 20%, transparent);
+  text-align: center;
+}
+
+.term {
+  padding: 33px var(--space-20) var(--space-16);
+  border-bottom: var(--border-width-md) dashed var(--paper-line);
+  font: var(--fw-extrabold) var(--fs-5xl) var(--font-title);
+}
+
+.meaning {
+  padding: 27px 39px var(--space-20);
+  background: color-mix(in srgb, var(--mint-dark) 10%, transparent);
+  font: var(--fw-bold) var(--fs-2xl) / 1.6 var(--font-body);
+}
+
+.meaning > span {
+  margin-left: var(--space-6);
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-14);
+}
+
+.actions button {
+  min-width: 225px;
+  min-height: 84px;
+  font-size: var(--fs-xl);
+}
+
+.pass button {
+  border-color: var(--good);
+}
+
+.retry {
+  margin-top: var(--space-14);
+  text-align: center;
+}

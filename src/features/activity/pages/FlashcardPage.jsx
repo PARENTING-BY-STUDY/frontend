@@ -1,6 +1,30 @@
-import ScreenPlaceholder from '../../../app/ScreenPlaceholder'
+import { Navigate, useSearchParams } from 'react-router'
+import Loading from '../../../components/Loading'
+import { useGame } from '../../../hooks/useGame'
+import { resultPath } from '../activityResult'
+import ConnectionDialog from '../components/ConnectionDialog'
+import FlashcardPlay from '../components/FlashcardPlay'
+import { useFlashcards } from '../hooks/useFlashcards'
 
-// 임시 화면
 export default function FlashcardPage() {
-  return <ScreenPlaceholder code="C1" name="플래시카드" />
+  const slotId = useSearchParams()[0].get('slot')
+  const { gameId, game, noGame, error, refetch } = useGame()
+  const set = useFlashcards({ gameId, slotId })
+
+  if (!slotId || noGame) return <Navigate to="/main" replace />
+  if (error || set.error) {
+    return <ConnectionDialog onRetry={() => (error ? refetch() : set.refetch())} />
+  }
+  if (!game || !set.data) return <Loading />
+  if (set.data.finished) {
+    return <Navigate to={resultPath(slotId)} replace state={set.data.finished} />
+  }
+  return (
+    <FlashcardPlay
+      gameId={gameId}
+      slotId={slotId}
+      cards={set.data.cards}
+      age={game.daughter.age}
+    />
+  )
 }
