@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef } from 'react'
 import Button from './Button'
+import Paper from './Paper'
 import styles from './Dialog.module.css'
 
 const FOCUSABLE = 'button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), a[href]'
@@ -37,7 +38,7 @@ export default function Dialog({ title, warning, children, actions, onClose }) {
 
   return (
     <div className={styles.overlay} onKeyDown={handleKeyDown}>
-      <div
+      <Paper
         ref={cardRef}
         className={styles.card}
         role="dialog"
@@ -48,7 +49,7 @@ export default function Dialog({ title, warning, children, actions, onClose }) {
         <h2 id={titleId} className={styles.title}>
           {title}
         </h2>
-        {children}
+        {children && <div className={styles.body}>{children}</div>}
         {warning && (
           <p id={warningId} className={styles.warning}>
             {warning}
@@ -61,7 +62,7 @@ export default function Dialog({ title, warning, children, actions, onClose }) {
             </Button>
           ))}
         </div>
-      </div>
+      </Paper>
     </div>
   )
 }
