@@ -15,6 +15,31 @@
   transform: scale(1.35);
 }
 
+/* 문 너머 딸의 방. 멀리 있어 작게 보이다가 다가가면 실제 크기가 된다. */
+.room {
+  position: absolute;
+  inset: 0;
+  background: url('../assets/images/backgrounds/BG-04.webp') center / cover;
+  transform: scale(0.85);
+  transform-origin: 952.5px 568.5px;
+  transition: transform 1.6s cubic-bezier(0.6, 0, 0.3, 1);
+}
+
+.house[data-step='near'] .room {
+  transform: none;
+}
+
+.camera {
+  position: absolute;
+  inset: 0;
+  transform-origin: 952.5px 568.5px;
+  transition: transform 1.6s cubic-bezier(0.6, 0, 0.3, 1);
+}
+
+.house[data-step='near'] .camera {
+  transform: scale(4.2);
+}
+
 /* 아치 안쪽은 뚫어서 문 너머가 보이게 한다. */
 .wall {
   position: absolute;
@@ -61,4 +86,31 @@
   width: 567px;
   height: 954px;
   background: url('../assets/images/props/BG-06D.webp') center / 100% 100% no-repeat;
+}
+
+.hinge {
+  position: absolute;
+  inset: 0;
+  perspective: 2100px;
+  perspective-origin: 952.5px 570px;
+}
+
+.handle {
+  padding: 0;
+  border: 0;
+  filter: drop-shadow(0 0 0 #0000);
+  transform-origin: 4% 50%;
+  transition:
+    transform 1s cubic-bezier(0.4, 0, 0.2, 1),
+    filter 0.25s;
+}
+
+.handle:hover,
+.handle:focus-visible {
+  outline: 0;
+  filter: drop-shadow(0 0 21px var(--gold-light)) brightness(1.06);
+}
+
+.house:not([data-step='closed']) .handle {
+  transform: rotateY(-104deg);
 }
