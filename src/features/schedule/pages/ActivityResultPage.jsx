@@ -141,7 +141,7 @@ function Result({ result, initialStress, start, slotId, documentId, gameId, game
       return
     }
     const go = (path) => navigate(path, { replace: true })
-    if (latest.ending) return go('/ending')
+    if (latest.ending) return navigate('/ending', { replace: true, state: { gameId } })
     if (latest.runaway) return go('/runaway')
     if (finished && !offered) return setOffering(true)
 

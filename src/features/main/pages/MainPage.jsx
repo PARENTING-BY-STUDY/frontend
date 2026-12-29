@@ -60,7 +60,7 @@ export default function MainPage() {
       />
     )
   }
-  if (game.ending) return <Navigate to="/ending" replace />
+  if (game.ending) return <Navigate to="/ending" replace state={{ gameId }} />
   if (game.runaway) return <Navigate to="/runaway" replace />
   if (game.month === 10) return <Navigate to="/festival" replace />
   return <Room gameId={gameId} game={game} />
