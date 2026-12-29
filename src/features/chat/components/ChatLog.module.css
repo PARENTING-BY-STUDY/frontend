@@ -1,0 +1,100 @@
+.log {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-10);
+  overflow: auto;
+  padding: var(--space-6) var(--space-4);
+}
+
+.daughter,
+.father {
+  flex: none;
+  max-width: 78%;
+  padding: var(--space-10) var(--space-14);
+  border-radius: 21px;
+  font-size: var(--fs-md);
+  line-height: 1.55;
+}
+
+.daughter {
+  align-self: flex-start;
+  border: var(--border-width-thin) solid color-mix(in srgb, var(--gold-dark) 35%, transparent);
+  border-bottom-left-radius: 3px;
+  background: color-mix(in srgb, var(--on-gold) 12%, transparent);
+}
+
+.father {
+  align-self: flex-end;
+  border: var(--border-width-thin) solid var(--mint-dark);
+  border-bottom-right-radius: 3px;
+  background: var(--mint-soft);
+  box-shadow: 0 3px 6px #0001;
+}
+
+.old {
+  opacity: 0.6;
+}
+
+.failed {
+  border-color: var(--bad);
+}
+
+.typing {
+  color: var(--ink-2);
+  font-style: italic;
+}
+
+.name {
+  display: block;
+  margin-bottom: var(--space-2);
+  color: var(--ink-2);
+  font: var(--fw-bold) var(--fs-xs) var(--font-body);
+}
+
+.sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+
+.sources > span {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-2) 13.5px;
+  border: var(--border-width-thin) solid var(--gold-dark);
+  border-radius: var(--radius-sm);
+  background: var(--sign-field);
+  color: var(--wood);
+  font-size: var(--fs-xs);
+  white-space: nowrap;
+}
+
+.resend {
+  width: 42px;
+  height: 42px;
+  margin-left: var(--space-8);
+  padding: 0;
+  border: var(--border-width-thin) solid var(--bad);
+  border-radius: var(--radius-round);
+  background: var(--sign-field);
+  color: var(--bad);
+  font: var(--fw-extrabold) var(--fs-lg) / 1 var(--font-title);
+  vertical-align: middle;
+}
+
+.reason {
+  display: block;
+  color: var(--bad);
+  font-size: var(--fs-xs);
+}
+
+/* 풍선이 기록 밖으로 나가 스크롤 막대가 생기지 않게 안쪽 위에 띄운다. */
+.log .resend::after {
+  top: auto;
+  right: 0;
+  bottom: calc(100% + 9px);
+  left: auto;
+  transform: none;
+}
