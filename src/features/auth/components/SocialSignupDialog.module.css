@@ -1,0 +1,22 @@
+.nickname {
+  margin-bottom: var(--space-12);
+}
+
+.nickname input {
+  padding: var(--space-8) var(--space-10);
+  font: var(--fw-bold) var(--fs-lg) var(--font-body);
+}
+
+.all {
+  padding-bottom: var(--space-6);
+  border-bottom: var(--border-width-thin) solid var(--paper-line);
+  font-weight: var(--fw-bold);
+}
+
+.message {
+  min-height: 30px;
+  margin-top: var(--space-6);
+  color: var(--bad);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+}

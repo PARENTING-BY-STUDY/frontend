@@ -1,0 +1,31 @@
+.sign {
+  position: absolute;
+  top: 33px;
+  left: 1299px;
+  z-index: 4;
+  width: 564px;
+  transition:
+    transform 0.45s ease-in,
+    opacity 0.45s;
+}
+
+.leaving {
+  opacity: 0;
+  transform: translateX(90px) translateY(45px) rotate(6deg);
+}
+
+.board {
+  position: relative;
+  padding: 177px 57px 60px;
+  background: url('../../../assets/images/props/SG-01.webp') center / 100% 100% no-repeat;
+  color: var(--sign-text);
+  filter: drop-shadow(0 21px 27px #3b261580);
+}
+
+.title {
+  margin: 0 0 var(--space-6);
+  color: var(--sign-text);
+  font: var(--fw-extrabold) var(--fs-22) / 40.5px var(--font-title);
+  text-align: center;
+  text-shadow: 0 1.5px 0 var(--sign-shade);
+}

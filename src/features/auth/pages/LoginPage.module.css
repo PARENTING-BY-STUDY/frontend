@@ -1,0 +1,80 @@
+.message {
+  min-height: 30px;
+  margin: var(--space-6) 0 0;
+  color: var(--sign-msg);
+  font-size: var(--fs-15);
+  font-weight: var(--fw-bold);
+  text-shadow: 0 1.5px 0 var(--sign-shade);
+}
+
+.strong {
+  color: var(--sign-msg-strong);
+}
+
+.enter {
+  width: 100%;
+  min-height: 81px;
+  margin-top: var(--space-6);
+  border: 0;
+  border-radius: var(--radius-xl);
+  background: radial-gradient(circle at 40% 30%, var(--sign-go-hi), var(--sign-go) 70%);
+  box-shadow:
+    inset 0 -4.5px 0 #0003,
+    0 4.5px 0 var(--sign-go-edge);
+  color: var(--on-gold);
+  font: var(--fw-extrabold) var(--fs-21) var(--font-title);
+  letter-spacing: 0.1em;
+}
+
+.enter:hover {
+  filter: brightness(1.08);
+}
+
+.enter:focus-visible,
+.message .link:focus-visible,
+.links .link:focus-visible,
+.provider:focus-visible {
+  outline: var(--border-width-thick) solid var(--sign-ring);
+  outline-offset: var(--space-2);
+}
+
+.links {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--space-6);
+}
+
+.message .link,
+.links .link {
+  padding: var(--space-8) var(--space-2);
+  color: var(--sign-label);
+  font-size: var(--fs-lg);
+  text-decoration-color: #fff1d288;
+}
+
+.links .link[aria-disabled] {
+  cursor: default;
+}
+
+.social {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-14);
+  margin-top: var(--space-6);
+}
+
+/* 각 회사의 공식 이미지를 받기 전까지 쓰는 빗금 칸 */
+.provider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 66px;
+  padding: 0;
+  border: var(--border-width-md) dashed var(--hatch-line);
+  border-radius: var(--radius-md);
+  background: repeating-linear-gradient(135deg, var(--hatch) 0 12px, transparent 12px 24px)
+    var(--social);
+  color: var(--social-ink);
+  font: var(--fw-extrabold) var(--fs-xs) / 1.1 var(--font-title);
+}

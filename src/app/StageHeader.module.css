@@ -1,0 +1,9 @@
+.header {
+  position: absolute;
+  top: var(--space-14);
+  right: var(--space-16);
+  z-index: var(--z-header);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-8);
+}
