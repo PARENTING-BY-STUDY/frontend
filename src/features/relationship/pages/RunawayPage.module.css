@@ -1,0 +1,41 @@
+.emptyRoom {
+  position: absolute;
+  inset: 0;
+  background: url('../../../assets/images/backgrounds/BG-40.webp') center / cover;
+}
+
+.emptyRoom .sealed {
+  position: absolute;
+  left: 525px;
+  top: 630px;
+  width: 195px;
+  height: 240px;
+  padding: 0;
+  border: 0;
+  background: url('../../../assets/images/props/LT-01.webp') 0 0 / 100% 100% no-repeat;
+  filter: drop-shadow(0 9px 12px #0006);
+  transform: rotate(-14deg);
+}
+
+.light {
+  --door-light: #fff3c4cc;
+  position: absolute;
+  left: 0;
+  top: 300px;
+  width: 270px;
+  height: 840px;
+  background: linear-gradient(90deg, var(--door-light), transparent);
+  animation: lighten 1s;
+}
+
+@keyframes lighten {
+  from {
+    opacity: 0;
+  }
+}
+
+.home.home {
+  left: 645px;
+  top: 285px;
+  width: 705px;
+}

@@ -1,0 +1,20 @@
+.field {
+  display: grid;
+  grid-template-columns: 105px 1fr 84px;
+  align-items: center;
+  gap: 12px;
+}
+
+.field input[type='range'] {
+  width: 100%;
+  accent-color: var(--debug-range);
+}
+
+.field input[type='number'] {
+  width: 100%;
+  padding: 6px 9px;
+  border: 1.5px solid var(--debug-line-hi);
+  border-radius: 9px;
+  background: var(--debug-field);
+  color: var(--debug-white);
+}
