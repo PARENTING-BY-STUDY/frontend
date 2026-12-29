@@ -53,7 +53,7 @@ export default function LoginPage() {
   const walkIn = () => {
     setSignupToken(null)
     setLeaving(true)
-    leaveTimer.current = setTimeout(() => navigate('/title'), LEAVE_MS)
+    leaveTimer.current = setTimeout(() => navigate('/title', { state: { seamless: true } }), LEAVE_MS)
   }
 
   const submitLogin = () => {
