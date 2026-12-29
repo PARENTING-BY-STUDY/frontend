@@ -45,7 +45,11 @@ export default function ActivityResultPage() {
   const { state } = useLocation()
   const [params] = useSearchParams()
   const slotId = params.get('slot')
-  const { gameId, game, noGame, isLoading, error, refetch } = useGame()
+  const start = readStart(slotId)
+  const { gameId, game, noGame, isLoading, error, refetch } = useGame({
+    keep: true,
+    savedGameId: start?.gameId,
+  })
   const slot = useActivitySlot(gameId, slotId)
 
   if (noGame) return <Navigate to="/title" replace />
@@ -59,7 +63,6 @@ export default function ActivityResultPage() {
   }
   if (isLoading || !game || (!state && !slot.data)) return <Loading />
 
-  const start = readStart(slotId)
   const planned = game.schedule?.slots.find((item) => item.slotId === slotId)
   const activityType = state?.activityType ?? planned?.activityType ?? start?.activityType
   if (!activityType) return <Navigate to="/main" replace />

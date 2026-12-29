@@ -6,7 +6,7 @@ import ChatBook from '../components/ChatBook'
 
 export default function ChatPage() {
   const slotId = useSearchParams()[0].get('slot')
-  const { gameId, game, noGame, error, refetch } = useGame()
+  const { gameId, game, noGame, error, refetch } = useGame({ keep: true })
 
   if (noGame) return <Navigate to="/main" replace />
   if (game) return <ChatBook gameId={gameId} slotId={slotId} game={game} />

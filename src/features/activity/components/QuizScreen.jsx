@@ -9,7 +9,7 @@ import QuizPlay from './QuizPlay'
 // 퀴즈 칸을 이어 풀거나 시작한다. Body는 유형별 문항 화면
 export default function QuizScreen({ type, Body }) {
   const slotId = useSearchParams()[0].get('slot')
-  const { gameId, game, noGame, error, refetch } = useGame()
+  const { gameId, game, noGame, error, refetch } = useGame({ keep: true })
   const slot = useQuizSlot({ gameId, slotId })
 
   if (!slotId || noGame) return <Navigate to="/main" replace />

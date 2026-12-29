@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
+import { useState } from 'react'
 import { getDocuments } from '../api/documentApi'
 import { getEntry, getGame } from '../api/gameApi'
 
@@ -14,9 +15,13 @@ export function useEntry() {
 }
 
 // 지금 키우는 딸. gameId는 진입 조회에서 얻는다. 딸이 없으면 noGame이 true다.
-export function useGame() {
+// 엔딩이 정해지면 진입 조회에서 딸이 빠진다. 행동 화면은 keep으로 하던 딸을 이어서 조회한다.
+export function useGame({ keep = false, savedGameId = null } = {}) {
   const entry = useEntry()
-  const gameId = entry.data?.gameId ?? null
+  const currentGameId = entry.data?.gameId ?? null
+  const [keptGameId, setKeptGameId] = useState(savedGameId)
+  if (keep && currentGameId !== null && currentGameId !== keptGameId) setKeptGameId(currentGameId)
+  const gameId = currentGameId ?? (keep ? keptGameId : null)
   const game = useQuery({
     queryKey: [...gameKeys.game, gameId],
     queryFn: () => getGame(gameId),

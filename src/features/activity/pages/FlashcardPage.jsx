@@ -8,7 +8,7 @@ import { useFlashcards } from '../hooks/useFlashcards'
 
 export default function FlashcardPage() {
   const slotId = useSearchParams()[0].get('slot')
-  const { gameId, game, noGame, error, refetch } = useGame()
+  const { gameId, game, noGame, error, refetch } = useGame({ keep: true })
   const set = useFlashcards({ gameId, slotId })
 
   if (!slotId || noGame) return <Navigate to="/main" replace />

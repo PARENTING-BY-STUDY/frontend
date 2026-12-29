@@ -126,7 +126,7 @@ function MonthPlan({ gameId, game, subjects }) {
   const goTo = (slots) => {
     const slot = slots.find(({ status }) => status !== 'COMPLETED')
     if (!slot) return
-    saveStart(game, slot)
+    saveStart(gameId, game, slot)
     navigate(`${ACTIVITIES[slot.activityType].path}?slot=${slot.slotId}`)
   }
   const send = (variables) => save.mutate(variables, { onSuccess: ({ slots }) => goTo(slots) })
