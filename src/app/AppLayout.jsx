@@ -9,7 +9,7 @@ import StageHeader from './StageHeader'
 export default function AppLayout() {
   const navigate = useNavigate()
   const queryClient = useQueryClient()
-  const { pathname } = useLocation()
+  const { pathname, state } = useLocation()
   const { dim = 0, exit = true } = useMatches().at(-1)?.handle ?? {}
   const endedBy = useAuthStore((state) => state.endedBy)
 
@@ -23,7 +23,12 @@ export default function AppLayout() {
     <Stage>
       <div className={styles.room} />
       <div className={styles.dim} style={{ opacity: dim }} />
-      <div key={pathname} className={styles.screen}>
+      {/* state.seamless: 앞 화면과 그림이 이어져서 나타나는 효과를 뺀다. */}
+      <div
+        key={pathname}
+        className={styles.screen}
+        style={state?.seamless ? { animation: 'none' } : undefined}
+      >
         <Outlet />
       </div>
       <StageHeader exit={exit} />
