@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { locatorText } from '../locator'
+import { locatorText } from '../../../utils/locator'
 import styles from './ChatLog.module.css'
 
 // 같은 자료의 같은 위치는 한 번만 보인다.

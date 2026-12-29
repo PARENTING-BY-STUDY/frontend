@@ -1,8 +1,8 @@
 import { Navigate, useSearchParams } from 'react-router'
+import ConnectionDialog from '../../../components/ConnectionDialog'
 import Loading from '../../../components/Loading'
 import { useGame } from '../../../hooks/useGame'
 import { resultPath } from '../activityResult'
-import ConnectionDialog from '../components/ConnectionDialog'
 import FlashcardPlay from '../components/FlashcardPlay'
 import { useFlashcards } from '../hooks/useFlashcards'
 

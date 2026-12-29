@@ -1,9 +1,9 @@
 import { Navigate, useSearchParams } from 'react-router'
+import ConnectionDialog from '../../../components/ConnectionDialog'
 import Loading from '../../../components/Loading'
 import { useGame } from '../../../hooks/useGame'
 import { resultPath, resultStateOf } from '../activityResult'
 import { useQuizSlot } from '../hooks/useQuizSlot'
-import ConnectionDialog from './ConnectionDialog'
 import QuizPlay from './QuizPlay'
 
 // 퀴즈 칸을 이어 풀거나 시작한다. Body는 유형별 문항 화면

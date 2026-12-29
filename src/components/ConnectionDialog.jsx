@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router'
-import Dialog from '../../../components/Dialog'
+import Dialog from './Dialog'
 
 // 화면 데이터를 불러오지 못했을 때
 export default function ConnectionDialog({ onRetry }) {
