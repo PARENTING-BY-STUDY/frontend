@@ -1,0 +1,12 @@
+.verdict {
+  font: var(--fw-extrabold) var(--fs-3xl) var(--font-title);
+  transform: rotate(-8deg);
+}
+
+.good {
+  color: var(--good);
+}
+
+.bad {
+  color: var(--bad);
+}

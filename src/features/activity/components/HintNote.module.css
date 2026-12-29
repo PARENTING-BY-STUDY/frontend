@@ -1,0 +1,8 @@
+.note {
+  margin: var(--space-10) 0;
+  padding: var(--space-10) var(--space-12);
+  border: var(--border-width-thin) dashed var(--gold-dark);
+  background: var(--hint-paper);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-normal);
+}

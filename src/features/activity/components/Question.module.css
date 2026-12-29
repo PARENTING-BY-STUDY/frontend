@@ -1,0 +1,17 @@
+.prompt {
+  min-height: 105px;
+  margin: var(--space-6) 0 27px;
+  font: var(--fw-extrabold) var(--fs-2xl) / 1.45 var(--font-title);
+}
+
+.feedback {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  min-height: 75px;
+  margin-top: var(--space-16);
+}
+
+.spacer {
+  flex: 1;
+}
