@@ -1,6 +1,7 @@
-import ScreenPlaceholder from '../../../app/ScreenPlaceholder'
+import { getPinpoint } from '../api/festivalApi'
+import MatchScreen from '../components/MatchScreen'
+import PinpointPlay from '../components/PinpointPlay'
 
-// 임시 화면
 export default function PinpointPage() {
-  return <ScreenPlaceholder code="E3" name="핀포인트" />
+  return <MatchScreen eventType="PINPOINT" getContent={getPinpoint} Play={PinpointPlay} />
 }
