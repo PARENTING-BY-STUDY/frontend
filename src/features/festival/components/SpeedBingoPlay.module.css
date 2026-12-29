@@ -1,0 +1,29 @@
+.clue {
+  min-height: 120px;
+  margin-bottom: var(--space-16);
+  padding: var(--space-14) 27px;
+  border-radius: var(--radius-md);
+  background: var(--leather);
+  color: var(--fest-cream, #fbe7d8);
+  font: var(--fw-bold) var(--fs-xl) / 1.5 var(--font-body);
+}
+
+.time {
+  height: 9px;
+  margin: -15px 0 var(--space-14);
+  overflow: hidden;
+  border-radius: var(--radius-xs);
+  background: var(--fest-time, #0002);
+}
+
+.time i {
+  display: block;
+  height: 100%;
+  background: var(--wax);
+}
+
+.failed {
+  position: absolute;
+  right: 39px;
+  bottom: 0;
+}
