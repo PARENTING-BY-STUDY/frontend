@@ -2,7 +2,7 @@ import { client } from '../../../api/client'
 
 // DOC-API-014: 소주제 진입. 그 소주제의 노트 장이 있는지 확인하고 없으면 더한다.
 export async function enterSubtopic({ gameId, subtopicId, requestKey }) {
-  const { data } = await client.post(`/v1/games/${gameId}/subtopics/${subtopicId}/entries`, null, {
+  const { data } = await client.post(`/v1/games/${gameId}/subtopics/${subtopicId}/entries`, undefined, {
     headers: { 'Idempotency-Key': requestKey },
   })
   return data
