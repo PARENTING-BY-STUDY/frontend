@@ -42,15 +42,15 @@ function DebugDrawer() {
   const write = (text, bad = false) =>
     setLog((lines) => [{ time: new Date().toLocaleTimeString(), text, bad }, ...lines])
 
-  const run = (request, onDone) => {
+  const run = (request) => {
     if (debug.isPending) return
     debug.mutate(request, {
-      onSuccess: onDone,
+      onSuccess: request.onDone,
       onError: ({ message }) => write(message, true),
     })
   }
   const start = (action, body, onDone) =>
-    run({ action, gameId, body, key: crypto.randomUUID() }, onDone)
+    run({ action, gameId, body, key: crypto.randomUUID(), onDone })
 
   const inject = ({ key, name }, value) => {
     const body = key === 'stress' || key === 'affection' ? { [key]: value } : { stats: [{ code: key, value }] }
@@ -179,7 +179,7 @@ function DebugDrawer() {
           ))}
         </div>
         {debug.error?.retryable && (
-          <p>{action('다시 시도', () => run(debug.variables, () => write('다시 시도 완료')))}</p>
+          <p>{action('다시 시도', () => run(debug.variables))}</p>
         )}
       </div>
     </section>
