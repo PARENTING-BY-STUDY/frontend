@@ -4,6 +4,7 @@ import ConnectionDialog from '../../../components/ConnectionDialog'
 import HouseFront from '../../../components/HouseFront'
 import Loading from '../../../components/Loading'
 import { useEntry } from '../../../hooks/useGame'
+import { pace } from '../../../store/paceStore'
 
 const KNOCK_MS = 1300
 const SWING_MS = 750
@@ -28,19 +29,19 @@ export default function TitlePage() {
   // 누르지 않아도 잠깐 뒤 문이 열린다.
   useEffect(() => {
     if (step !== 'closed' || blocked) return undefined
-    const timer = setTimeout(() => setStep('open'), KNOCK_MS)
+    const timer = setTimeout(() => setStep('open'), pace(KNOCK_MS))
     return () => clearTimeout(timer)
   }, [step, blocked])
 
   useEffect(() => {
     if (step !== 'open') return undefined
-    const timer = setTimeout(() => setStep('near'), SWING_MS)
+    const timer = setTimeout(() => setStep('near'), pace(SWING_MS))
     return () => clearTimeout(timer)
   }, [step])
 
   useEffect(() => {
     if (step !== 'near') return undefined
-    const timer = setTimeout(() => setArrived(true), WALK_MS)
+    const timer = setTimeout(() => setArrived(true), pace(WALK_MS))
     return () => clearTimeout(timer)
   }, [step])
 

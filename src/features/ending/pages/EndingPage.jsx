@@ -8,6 +8,7 @@ import { useEntry } from '../../../hooks/useGame'
 import Grade from '../components/Grade'
 import LockedCard from '../components/LockedCard'
 import { useEndedGame, useEnding } from '../hooks/useEnding'
+import { pace } from '../../../store/paceStore'
 import styles from './EndingPage.module.css'
 
 const CURTAIN_MS = 400
@@ -50,7 +51,7 @@ export default function EndingPage() {
 
   useEffect(() => {
     if (!ready) return undefined
-    const timer = setTimeout(() => setOpen(true), CURTAIN_MS)
+    const timer = setTimeout(() => setOpen(true), pace(CURTAIN_MS))
     return () => clearTimeout(timer)
   }, [ready])
 

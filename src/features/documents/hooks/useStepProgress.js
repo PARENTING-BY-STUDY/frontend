@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { pace } from '../../../store/paceStore'
 
 const TICK_MS = 90
 const TICK = 8
@@ -34,13 +35,13 @@ export function useStepProgress(status, failedStep) {
         if (!ready && step === LAST) return { step, percent: Math.max(percent, Math.min(next, WAITING_MAX)) }
         return next >= 100 ? { step: step + 1, percent: 0 } : { step, percent: next }
       })
-    }, TICK_MS)
+    }, pace(TICK_MS))
     return () => clearInterval(timer)
   }, [status, isFilled])
 
   useEffect(() => {
     if (!isFilled) return undefined
-    const timer = setTimeout(() => setDone(true), RESULT_MS)
+    const timer = setTimeout(() => setDone(true), pace(RESULT_MS))
     return () => clearTimeout(timer)
   }, [isFilled])
 

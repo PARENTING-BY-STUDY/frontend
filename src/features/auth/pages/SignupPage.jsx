@@ -11,6 +11,7 @@ import SignBoard from '../components/SignBoard'
 import { useSignup } from '../hooks/useAuth'
 import { nicknameError } from '../nickname'
 import { isValidPassword } from '../password'
+import { pace } from '../../../store/paceStore'
 import styles from './SignupPage.module.css'
 
 const LEAVE_MS = 500
@@ -85,7 +86,7 @@ export default function SignupPage() {
           setLeaving(true)
           leaveTimer.current = setTimeout(
             () => navigate('/title', { state: { seamless: true } }),
-            LEAVE_MS,
+            pace(LEAVE_MS),
           )
         },
         onError: (error) => {

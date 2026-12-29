@@ -13,6 +13,7 @@ import { ACTIVITIES, EMOTIONS } from '../../../constants/game'
 import { useDocuments, useGame } from '../../../hooks/useGame'
 import { useActivitySlot } from '../hooks/useSchedule'
 import { readStart } from '../startSnapshot'
+import { pace } from '../../../store/paceStore'
 import styles from './ActivityResultPage.module.css'
 
 const SPEAK_MS = 1100
@@ -94,7 +95,7 @@ function Result({ result, initialStress, start, slotId, documentId, gameId, game
   const [offering, setOffering] = useState(false) // 다 배운 과목의 '새 자료' 창
 
   useEffect(() => {
-    const timer = setTimeout(() => setSpeaking(true), SPEAK_MS)
+    const timer = setTimeout(() => setSpeaking(true), pace(SPEAK_MS))
     return () => clearTimeout(timer)
   }, [])
 

@@ -3,6 +3,7 @@ import { useQuizPlay } from '../hooks/useQuizPlay'
 import Candles from './Candles'
 import HintButton from './HintButton'
 import StudySheet from './StudySheet'
+import { pace } from '../../../store/paceStore'
 
 const RULES = {
   TRUE_FALSE: { count: 3, candles: true, hello: '빨리빨리! 준비됐어.' },
@@ -26,7 +27,7 @@ export default function QuizPlay({ type, Body, gameId, slotId, daughter, initial
   const startedTired = useState(initialStress >= HEADACHE_STRESS)[0]
   useEffect(() => {
     if (!candles || !startedTired) return undefined
-    const timer = setTimeout(() => setHeadache(true), HEADACHE_MS)
+    const timer = setTimeout(() => setHeadache(true), pace(HEADACHE_MS))
     return () => clearTimeout(timer)
   }, [candles, startedTired])
 

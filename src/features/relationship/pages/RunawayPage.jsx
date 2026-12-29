@@ -10,6 +10,7 @@ import { useGame } from '../../../hooks/useGame'
 import EventCard from '../components/EventCard'
 import RunawayLetter from '../components/RunawayLetter'
 import { useAdvanceRunawayMonth, useReturnFromRunaway } from '../hooks/useRunaway'
+import { pace } from '../../../store/paceStore'
 import styles from './RunawayPage.module.css'
 
 const KNOCK_MS = 600
@@ -50,7 +51,7 @@ export default function RunawayPage() {
         }
         if (!result.runaway.returnAvailable) return
         setKnocking(true)
-        knockTimer.current = setTimeout(() => setStep('home'), KNOCK_MS)
+        knockTimer.current = setTimeout(() => setStep('home'), pace(KNOCK_MS))
       },
       onError: ({ businessCode }) => {
         if (businessCode === 'RUNAWAY_RETURN_REQUIRED') setStep('home')

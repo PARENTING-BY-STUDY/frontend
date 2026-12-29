@@ -7,6 +7,7 @@ import { useMatchPlay } from '../hooks/useMatch'
 import BingoBoard from './BingoBoard'
 import MatchFrame from './MatchFrame'
 import RivalBingoBoard from './RivalBingoBoard'
+import { pace } from '../../../store/paceStore'
 import styles from './SpeedBingoPlay.module.css'
 
 const OPENING = { mine: '설명 보고 한 번에 고른다.', theirs: '읽는 속도부터 다를걸.', delay: 400 }
@@ -57,7 +58,7 @@ export default function SpeedBingoPlay({ match }) {
   const handleAnswered = (cellId) => (response) => {
     const { correct, myLines, nextRound, match: ended } = response
     const missed = cellId !== null && !correct
-    const showMs = correct ? HIT_MS : missed ? MISS_MS : 0
+    const showMs = pace(correct ? HIT_MS : missed ? MISS_MS : 0)
     // 다음 설명의 5초는 서버가 이 답을 받은 때부터 흐른다.
     const nextOpenedAt = nextRound ? openRound(matchId, nextRound.roundId) : null
 
@@ -74,7 +75,7 @@ export default function SpeedBingoPlay({ match }) {
     }))
 
     if (ended.winner) {
-      play.finish(response, Math.max(LAST_MS, showMs))
+      play.finish(response, Math.max(pace(LAST_MS), showMs))
       return
     }
     play.after(() => {

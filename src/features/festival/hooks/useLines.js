@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { pace } from '../../../store/paceStore'
 
 // 딸과 상대의 말. 같은 말도 다시 뜨도록 번호를 함께 바꾼다.
 export function useLines({ mine, theirs, delay }) {
@@ -13,7 +14,7 @@ export function useLines({ mine, theirs, delay }) {
 
   // 상대의 첫마디는 조금 늦게 나온다.
   useEffect(() => {
-    const timer = setTimeout(() => say({ theirs }), delay)
+    const timer = setTimeout(() => say({ theirs }), pace(delay))
     return () => clearTimeout(timer)
   }, [say, theirs, delay])
 

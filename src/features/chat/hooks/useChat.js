@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router'
 import { gameKeys } from '../../../hooks/useGame'
 import { completeRest, sendMessage } from '../api/chatApi'
 import { greetingOf, readHistory, saveHistory, topicOpeningOf } from '../api/chatMock'
+import { pace } from '../../../store/paceStore'
 
 const REST_CHAT_MAX = 3
 const HISTORY_SHOWN = 6
@@ -38,7 +39,7 @@ export function useChat({ gameId, slotId, emotion }) {
 
   useEffect(() => {
     if (!greeting) return undefined
-    const timer = setTimeout(() => setQueue((lines) => [greeting, ...lines]), GREETING_MS)
+    const timer = setTimeout(() => setQueue((lines) => [greeting, ...lines]), pace(GREETING_MS))
     return () => clearTimeout(timer)
   }, [greeting])
 
@@ -50,7 +51,7 @@ export function useChat({ gameId, slotId, emotion }) {
         { id: crypto.randomUUID(), from: 'daughter', text: queue[0], slotId },
       ])
       setQueue((lines) => lines.slice(1))
-    }, TYPING_MS)
+    }, pace(TYPING_MS))
     return () => clearTimeout(timer)
   }, [queue, slotId])
 

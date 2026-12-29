@@ -1,4 +1,5 @@
 import { useEffect, useEffectEvent } from 'react'
+import { pace } from '../../../store/paceStore'
 
 const NEXT_MS = 1000
 
@@ -7,7 +8,7 @@ export function useAutoNext({ feedback, goNext }) {
   const next = useEffectEvent(goNext)
   useEffect(() => {
     if (!feedback) return undefined
-    const timer = setTimeout(() => next(), NEXT_MS)
+    const timer = setTimeout(() => next(), pace(NEXT_MS))
     return () => clearTimeout(timer)
   }, [feedback])
 }

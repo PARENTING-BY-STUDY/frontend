@@ -1,4 +1,5 @@
 import { useEffect, useImperativeHandle, useLayoutEffect, useRef, useState } from 'react'
+import { pace } from '../../../store/paceStore'
 import styles from './NoteBook.module.css'
 
 const SWAP_MS = 380 // 쪽이 반쯤 넘어갔을 때 글을 바꾼다
@@ -74,8 +75,8 @@ export default function NoteBook({
     const swap = setTimeout(() => {
       setSpread(turning.to)
       setSwapped(true)
-    }, SWAP_MS)
-    const finish = setTimeout(() => setTurning(null), TURN_MS)
+    }, pace(SWAP_MS))
+    const finish = setTimeout(() => setTurning(null), pace(TURN_MS))
     return () => {
       clearTimeout(swap)
       clearTimeout(finish)

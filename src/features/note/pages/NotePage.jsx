@@ -24,6 +24,7 @@ import {
   useNote,
 } from '../hooks/useNote'
 import { toNoteBlock, toUnits } from '../noteContent'
+import { pace } from '../../../store/paceStore'
 import styles from './NotePage.module.css'
 
 const FADE_MS = 300
@@ -121,7 +122,7 @@ function Notebook({ gameId, daughter, face, subjects, firstId }) {
       setTab(next)
       setStartAtEnd(atEnd)
       setTimeout(() => setFading(false), 30) // 새 글이 투명하게 한 번 그려진 뒤 나타난다
-    }, FADE_MS)
+    }, pace(FADE_MS))
   }
 
   const openSubject = (next) => {

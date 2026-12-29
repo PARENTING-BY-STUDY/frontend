@@ -5,6 +5,7 @@ import { gameKeys } from '../../../hooks/useGame'
 import { resultPath, resultStateOf } from '../activityResult'
 import { getActivitySlot, getFlashcards, submitFlashcards } from '../api/activityApi'
 import { clearSlotMemory, readSlotMemory, writeSlotMemory } from '../slotMemory'
+import { pace } from '../../../store/paceStore'
 
 const NEXT_MS = 500
 const TYPE = 'FLASHCARD'
@@ -54,7 +55,7 @@ export function useFlashcardPlay({ gameId, slotId, cards }) {
     onSuccess: ({ knowledgeDelta, stressDelta, keptCount }) => {
       queryClient.invalidateQueries({ queryKey: gameKeys.game })
       const deltas = { knowledge: knowledgeDelta, stress: stressDelta }
-      timer.current = setTimeout(() => leave({ activityType: TYPE, deltas, keptCount }), NEXT_MS)
+      timer.current = setTimeout(() => leave({ activityType: TYPE, deltas, keptCount }), pace(NEXT_MS))
     },
     onError: (error) => {
       // 앞선 제출이 이미 반영됐으면 결과 화면이 저장된 결과를 보여 준다.
@@ -68,7 +69,7 @@ export function useFlashcardPlay({ gameId, slotId, cards }) {
     setDecisions(next)
     writeSlotMemory(slotId, { marks: next })
     if (next.length < cards.length) {
-      timer.current = setTimeout(() => setIndex(next.length), NEXT_MS)
+      timer.current = setTimeout(() => setIndex(next.length), pace(NEXT_MS))
       return
     }
     submission.mutate({

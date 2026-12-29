@@ -6,6 +6,8 @@ import { EMOTIONS, STATS } from '../../../constants/game'
 import { useGame } from '../../../hooks/useGame'
 import StatField from '../components/StatField'
 import { useDebugAction } from '../hooks/useDebugAction'
+import { SPEEDS, usePaceStore } from '../../../store/paceStore'
+import { useIsDeveloper } from '../../../utils/developer'
 import styles from './DebugPage.module.css'
 
 const TABS = [
@@ -30,6 +32,8 @@ function DebugDrawer() {
   const [tab, setTab] = useState('state')
   const [log, setLog] = useState([])
   const debug = useDebugAction()
+  const developer = useIsDeveloper()
+  const { speed, setSpeed } = usePaceStore()
 
   if (isLoading) return <Loading />
   if (error && !game) {
@@ -151,6 +155,22 @@ function DebugDrawer() {
               {action('수확제로 (10월)', () => jump(game.year, FESTIVAL_MONTH))}
               {action('6년차 12월로', () => jump(6, 12))}
             </p>
+            {developer && (
+              <p>
+                <span className={styles.muted}>연출 배속 · 제한 시간은 그대로</span>{' '}
+                {SPEEDS.map((value) => (
+                  <button
+                    key={value}
+                    type="button"
+                    className={`${styles.button} ${value === speed ? styles.primary : ''}`}
+                    aria-pressed={value === speed}
+                    onClick={() => setSpeed(value)}
+                  >
+                    {value}배
+                  </button>
+                ))}
+              </p>
+            )}
           </>
         )}
         {tab === 'event' && (

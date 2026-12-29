@@ -9,6 +9,7 @@ import { useAuthStore } from '../../../store/authStore'
 import HouseFront from '../../../components/HouseFront'
 import SignBoard from '../components/SignBoard'
 import { useLogin } from '../hooks/useAuth'
+import { pace } from '../../../store/paceStore'
 import styles from './LoginPage.module.css'
 
 const LEAVE_MS = 500
@@ -49,7 +50,7 @@ export default function LoginPage() {
   // 팻말이 옆으로 치워진 뒤 타이틀로 넘어간다.
   const walkIn = () => {
     setLeaving(true)
-    leaveTimer.current = setTimeout(() => navigate('/title', { state: { seamless: true } }), LEAVE_MS)
+    leaveTimer.current = setTimeout(() => navigate('/title', { state: { seamless: true } }), pace(LEAVE_MS))
   }
 
   const submitLogin = () => {

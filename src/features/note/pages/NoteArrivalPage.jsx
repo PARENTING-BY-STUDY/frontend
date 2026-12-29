@@ -9,6 +9,7 @@ import { useDocuments, useGame } from '../../../hooks/useGame'
 import { useNoteStore } from '../../../store/noteStore'
 import ArrivalBook from '../components/ArrivalBook'
 import { useArchivedNotes, useEnterSubtopic, useKeptCards, useNote } from '../hooks/useNote'
+import { pace } from '../../../store/paceStore'
 import styles from './NoteArrivalPage.module.css'
 
 const SPEAK_MS = 1000
@@ -72,9 +73,9 @@ function Arrival({ gameId, documentId, subtopicId, age, face }) {
 
   useEffect(() => {
     const timers = [
-      setTimeout(() => setSpeaking(true), SPEAK_MS),
-      setTimeout(() => setFlipping(true), FLIP_MS),
-      setTimeout(() => openRef.current(), OPEN_MS),
+      setTimeout(() => setSpeaking(true), pace(SPEAK_MS)),
+      setTimeout(() => setFlipping(true), pace(FLIP_MS)),
+      setTimeout(() => openRef.current(), pace(OPEN_MS)),
     ]
     return () => timers.forEach(clearTimeout)
   }, [])

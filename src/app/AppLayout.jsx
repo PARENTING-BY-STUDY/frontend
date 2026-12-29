@@ -5,6 +5,7 @@ import Stage from '../components/Stage'
 import { useAuthStore } from '../store/authStore'
 import styles from './AppLayout.module.css'
 import StageHeader from './StageHeader'
+import { useAnimationPace } from './useAnimationPace'
 
 export default function AppLayout() {
   const navigate = useNavigate()
@@ -12,6 +13,8 @@ export default function AppLayout() {
   const { pathname, state } = useLocation()
   const { dim = 0, exit = true } = useMatches().at(-1)?.handle ?? {}
   const endedBy = useAuthStore((state) => state.endedBy)
+
+  useAnimationPace()
 
   useEffect(() => {
     if (!endedBy) return

@@ -8,6 +8,7 @@ import RetryNotice from '../../../components/RetryNotice'
 import SpeechBubble from '../../../components/SpeechBubble'
 import BirthdayPicker from '../components/BirthdayPicker'
 import { useCreateDaughter } from '../hooks/useCreateDaughter'
+import { pace } from '../../../store/paceStore'
 import styles from './DaughterCreatePage.module.css'
 
 const START_AGE = 12
@@ -32,8 +33,8 @@ export default function DaughterCreatePage() {
 
   useEffect(() => {
     const timers = [
-      setTimeout(() => setStep('open'), CERT_MS),
-      setTimeout(() => nameRef.current?.focus(), CERT_MS + FOCUS_MS),
+      setTimeout(() => setStep('open'), pace(CERT_MS)),
+      setTimeout(() => nameRef.current?.focus(), pace(CERT_MS + FOCUS_MS)),
     ]
     return () => timers.forEach(clearTimeout)
   }, [])
@@ -41,8 +42,8 @@ export default function DaughterCreatePage() {
   useEffect(() => {
     if (!daughter) return undefined
     const timers = [
-      setTimeout(() => setHello(`아빠! 나 ${daughter.name}이야. 잘 부탁해.`), HELLO_MS),
-      setTimeout(() => navigate('/documents', { replace: true }), LEAVE_MS),
+      setTimeout(() => setHello(`아빠! 나 ${daughter.name}이야. 잘 부탁해.`), pace(HELLO_MS)),
+      setTimeout(() => navigate('/documents', { replace: true }), pace(LEAVE_MS)),
     ]
     return () => timers.forEach(clearTimeout)
   }, [daughter, navigate])

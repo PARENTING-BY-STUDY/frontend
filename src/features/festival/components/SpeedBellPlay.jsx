@@ -5,6 +5,7 @@ import { strikeSpeedBell } from '../api/festivalApi'
 import { openRound } from '../api/matchProgressMock'
 import { useMatchPlay } from '../hooks/useMatch'
 import MatchFrame from './MatchFrame'
+import { pace } from '../../../store/paceStore'
 import styles from './SpeedBellPlay.module.css'
 
 const OPENING = { mine: '종은 내가 먼저 친다.', theirs: '손이 느리면 끝이야.', delay: 300 }
@@ -52,8 +53,8 @@ export default function SpeedBellPlay({ match }) {
     if (result?.theirs) play.say({ theirs: result.theirs })
 
     // 종을 쳤으면 3초가 찰 때까지, 안 쳤으면 결과를 읽을 만큼 보여 준다.
-    const showMs = action === 'STRIKE' ? leftMs : result ? SHOW_MS : 0
-    if (response.match.winner) play.finish(response, Math.max(LAST_MS, showMs))
+    const showMs = action === 'STRIKE' ? leftMs : result ? pace(SHOW_MS) : 0
+    if (response.match.winner) play.finish(response, Math.max(pace(LAST_MS), showMs))
     else play.after(match.reload, showMs)
   }
 
@@ -74,7 +75,7 @@ export default function SpeedBellPlay({ match }) {
   const strike = () => {
     if (now.action || play.ended) return
     setRinging(true)
-    play.after(() => setRinging(false), RING_MS)
+    play.after(() => setRinging(false), pace(RING_MS))
     send('STRIKE')
   }
 

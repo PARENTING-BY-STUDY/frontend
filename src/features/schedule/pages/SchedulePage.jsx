@@ -17,6 +17,7 @@ import SubjectBookmarks from '../components/SubjectBookmarks'
 import { useSaveSchedule } from '../hooks/useSchedule'
 import { saveStart } from '../startSnapshot'
 import { toSubjects } from '../subjects'
+import { pace } from '../../../store/paceStore'
 import styles from './SchedulePage.module.css'
 
 const PERIODS = ['1~10일', '11~20일', '21~31일']
@@ -94,7 +95,7 @@ function MonthPlan({ gameId, game, subjects }) {
 
   useEffect(() => {
     if (stamping === null) return undefined
-    const timer = setTimeout(() => setStamping(null), stampDuration(month, stamping))
+    const timer = setTimeout(() => setStamping(null), pace(stampDuration(month, stamping)))
     return () => clearTimeout(timer)
   }, [stamping, month])
 
@@ -156,7 +157,7 @@ function MonthPlan({ gameId, game, subjects }) {
   const continuing = params.get('continue') === '1'
   useEffect(() => {
     if (!continuing) return undefined
-    const timer = setTimeout(() => startRef.current(), CONTINUE_MS)
+    const timer = setTimeout(() => startRef.current(), pace(CONTINUE_MS))
     return () => clearTimeout(timer)
   }, [continuing])
 

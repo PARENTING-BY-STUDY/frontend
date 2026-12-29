@@ -13,6 +13,7 @@ import { useNoteStore } from '../../../store/noteStore'
 import { FESTIVAL_RECORDS, RECENT_STORIES } from '../api/mainMock'
 import RecordBook from '../components/RecordBook'
 import { useResumeSubtopic } from '../hooks/useResumeSubtopic'
+import { pace } from '../../../store/paceStore'
 import styles from './MainPage.module.css'
 
 // path가 없는 항목은 고도화 기능이라 보이기만 한다.
@@ -72,7 +73,7 @@ function Room({ gameId, game }) {
   useEffect(() => {
     if (open || !bookOut) return undefined
     tagRef.current.focus({ preventScroll: true })
-    const timer = setTimeout(() => setBookOut(false), BOOK_CLOSE_MS)
+    const timer = setTimeout(() => setBookOut(false), pace(BOOK_CLOSE_MS))
     return () => clearTimeout(timer)
   }, [open, bookOut])
 
