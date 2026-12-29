@@ -1,0 +1,10 @@
+.badge {
+  display: inline-block;
+  padding: 4.5px var(--space-6);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--mint-dark);
+  color: var(--on-mint, #fff);
+  font: var(--fw-bold) var(--fs-2xs) / 1 var(--font-body);
+  vertical-align: middle;
+}
