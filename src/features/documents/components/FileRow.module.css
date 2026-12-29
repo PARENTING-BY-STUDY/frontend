@@ -1,0 +1,79 @@
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.file {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-10);
+  width: 100%;
+  padding: var(--space-8) var(--space-10);
+  border: 2.25px solid color-mix(in srgb, var(--gold-dark) 35%, transparent);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--on-gold) 12%, transparent);
+  color: var(--ink);
+  text-align: left;
+}
+
+.row .file:hover {
+  background: color-mix(in srgb, var(--gold-light) 25%, transparent);
+}
+
+.row .file:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.text {
+  flex: 1;
+}
+
+.row .text {
+  flex: initial;
+}
+
+.file b {
+  display: block;
+  font-size: var(--fs-md);
+}
+
+.file small {
+  color: var(--ink-2);
+  font-size: var(--fs-xs);
+}
+
+.bad small {
+  color: var(--bad);
+  font-weight: var(--fw-bold);
+}
+
+.state,
+.failed {
+  font-weight: var(--fw-extrabold);
+}
+
+.failed {
+  color: var(--retry);
+}
+
+.link {
+  flex: none;
+}
+
+.link:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.spin {
+  animation: spin 1.4s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

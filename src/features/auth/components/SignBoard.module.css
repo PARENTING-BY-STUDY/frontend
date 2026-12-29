@@ -22,6 +22,11 @@
   filter: drop-shadow(0 21px 27px #3b261580);
 }
 
+.dense {
+  padding-top: 135px;
+  padding-bottom: 42px;
+}
+
 .title {
   margin: 0 0 var(--space-6);
   color: var(--sign-text);

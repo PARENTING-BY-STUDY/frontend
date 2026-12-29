@@ -1,0 +1,74 @@
+.outside {
+  position: absolute;
+  inset: 0;
+}
+
+.ledger {
+  top: 105px;
+  left: 90px;
+  width: 1350px;
+  height: 940.5px;
+}
+
+.title {
+  margin-bottom: 21px;
+  font: var(--fw-extrabold) var(--fs-2xl) var(--font-title);
+}
+
+.meter {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  margin: var(--space-6) 0;
+  font-size: var(--fs-sm);
+}
+
+.meter :global(.tip) {
+  display: inline-flex;
+}
+
+.bar {
+  flex: 1;
+  height: 15px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--paper-2);
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  background: var(--mint-dark);
+}
+
+.limit {
+  flex: 1;
+}
+
+.files {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  max-height: 495px;
+  margin-top: var(--space-12);
+  overflow: auto;
+}
+
+.empty {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: 120px;
+  border: var(--border-width-md) dashed var(--hatch-line);
+  border-radius: var(--radius-md);
+  background: repeating-linear-gradient(135deg, var(--hatch) 0 12px, transparent 12px 24px);
+  color: var(--ink-2);
+  font: var(--fw-extrabold) var(--fs-2xs) / 1.2 var(--font-title);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--space-16);
+}

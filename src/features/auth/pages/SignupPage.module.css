@@ -1,0 +1,54 @@
+.check.check {
+  min-height: 39px;
+  margin: 10.5px 0;
+  color: var(--sign-text);
+  font-size: var(--fs-lg);
+}
+
+.check input {
+  width: 33px;
+  height: 33px;
+}
+
+.check.all {
+  margin-top: var(--space-12);
+  padding-bottom: var(--space-6);
+  border-bottom: var(--border-width-thin) solid #e9d3a666;
+  font-weight: var(--fw-bold);
+}
+
+.message {
+  min-height: 30px;
+  margin-top: var(--space-6);
+  color: var(--sign-msg);
+  font-size: var(--fs-15);
+  font-weight: var(--fw-bold);
+  text-shadow: 0 1.5px 0 var(--sign-shade);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--space-8);
+}
+
+.actions button[type='submit'] {
+  min-height: 78px;
+  padding: 0 33px;
+  font-size: var(--fs-xl);
+}
+
+.random.random,
+.link.link {
+  padding: var(--space-8) var(--space-2);
+  color: var(--sign-label);
+  font-size: var(--fs-lg);
+  text-decoration-color: #fff1d288;
+}
+
+.random:focus-visible,
+.link:focus-visible {
+  outline: var(--border-width-thick) solid var(--sign-ring);
+  outline-offset: var(--space-2);
+}

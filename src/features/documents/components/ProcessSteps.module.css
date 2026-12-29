@@ -1,0 +1,48 @@
+.paper {
+  position: absolute;
+  top: 225px;
+  left: 225px;
+  width: 960px;
+  padding: 51px 60px;
+}
+
+.title {
+  margin-bottom: 21px;
+  font: var(--fw-extrabold) var(--fs-2xl) var(--font-title);
+}
+
+.step {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: var(--space-14);
+  margin: var(--space-16) 0;
+}
+
+.waiting {
+  opacity: 0.45;
+}
+
+.step b {
+  font: var(--fw-extrabold) var(--fs-xl) var(--font-title);
+}
+
+.step small {
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+}
+
+.bar {
+  height: 15px;
+  margin-top: var(--space-6);
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--paper-2);
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--mint), var(--mint-dark));
+  transition: width 0.25s linear;
+}

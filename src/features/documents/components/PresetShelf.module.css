@@ -1,0 +1,36 @@
+.title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin-top: 27px;
+  font: var(--fw-extrabold) var(--fs-lg) var(--font-title);
+}
+
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-8);
+  margin-top: var(--space-8);
+}
+
+.book {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 138px;
+  padding: var(--space-8);
+  border: 0;
+  border-radius: var(--radius-sm) var(--radius-md) var(--radius-md) var(--radius-sm);
+  box-shadow:
+    inset 9px 0 0 #0003,
+    var(--shadow-object);
+  color: var(--on-gold);
+  font: var(--fw-extrabold) var(--fs-md) var(--font-title);
+  text-align: left;
+  cursor: default;
+}
+
+.book small {
+  font: var(--fs-2xs) var(--font-body);
+  opacity: 0.85;
+}
