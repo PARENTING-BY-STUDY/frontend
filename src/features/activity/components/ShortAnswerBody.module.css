@@ -1,0 +1,50 @@
+.answer {
+  --line: calc(var(--answer-size) * 1.6);
+
+  width: 100%;
+  min-height: 255px;
+  padding: var(--space-10) var(--space-14);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: repeating-linear-gradient(
+      transparent 0 calc(var(--line) - 1.5px),
+      color-mix(in srgb, var(--gold-dark) 25%, transparent) calc(var(--line) - 1.5px) var(--line)
+    )
+    local;
+  color: var(--answer-ink);
+  font: var(--fw-regular) var(--answer-size) / 1.6 var(--answer-font), cursive;
+  resize: none;
+}
+
+.answer:focus {
+  outline: 0;
+}
+
+.count {
+  color: var(--ink-2);
+  font: var(--fw-extrabold) var(--fs-md) var(--font-number);
+}
+
+.grade {
+  margin-top: var(--space-12);
+  padding: var(--space-12) var(--space-14);
+  border: var(--border-width-thin) solid var(--paper-line);
+  border-radius: var(--radius-md);
+  background: var(--sign-field);
+  font-size: var(--fs-md);
+  line-height: 1.6;
+}
+
+.good {
+  color: var(--good);
+}
+
+.bad {
+  color: var(--bad);
+}
+
+.next {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--space-8);
+}
