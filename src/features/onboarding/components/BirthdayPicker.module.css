@@ -1,0 +1,71 @@
+.calendar {
+  margin: var(--space-4) 0 var(--space-8);
+  padding: 0 var(--space-6);
+}
+
+.months {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 4.5px;
+  margin-bottom: var(--space-10);
+  padding-bottom: var(--space-8);
+  border-bottom: var(--border-width-thin) solid color-mix(in srgb, var(--gold-dark) 25%, transparent);
+}
+
+.months button {
+  height: 51px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--ink-2);
+  font: var(--fw-bold) var(--fs-sm) var(--font-title);
+}
+
+.weekdays,
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--space-4);
+  text-align: center;
+}
+
+.weekdays i {
+  color: var(--ink-2);
+  font-size: var(--fs-xs);
+  font-style: normal;
+  font-weight: var(--fw-bold);
+}
+
+.weekdays i:first-child {
+  color: var(--bad);
+}
+
+.days button {
+  height: 60px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink);
+  font: var(--fw-bold) var(--fs-md) var(--font-body);
+}
+
+.days button:hover {
+  background: var(--paper-2);
+}
+
+.months button[aria-pressed='true'],
+.days button[aria-pressed='true'] {
+  border-radius: var(--radius-round);
+  background: none;
+  color: var(--wax);
+}
+
+.months button[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 3px var(--wax);
+}
+
+.days button[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 3.75px var(--wax);
+  font-weight: var(--fw-extrabold);
+}
