@@ -1,0 +1,60 @@
+.bubble {
+  position: absolute;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+  color: var(--ink);
+  font: var(--fs-md) / 1.45 var(--font-body);
+  text-align: center;
+  filter: drop-shadow(0 6px 9px #0004);
+  transform-origin: 77% 100%;
+  pointer-events: none;
+  animation:
+    appear var(--dur-base) backwards,
+    vanish var(--dur-base) var(--stay) forwards;
+}
+
+.md {
+  width: 420px;
+  height: 210px;
+  padding: 36px 66px 66px;
+}
+
+.sm {
+  width: 336px;
+  height: 168px;
+  padding: 27px 51px 54px;
+  font-size: var(--fs-sm);
+}
+
+.bubble::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url('../assets/images/props/SB-01.webp') center / 100% 100% no-repeat;
+}
+
+.bubble[data-mirrored] {
+  transform-origin: 23% 100%;
+}
+
+.bubble[data-mirrored]::after {
+  transform: scaleX(-1);
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.94);
+  }
+}
+
+@keyframes vanish {
+  to {
+    opacity: 0;
+    transform: translateY(12px) scale(0.94);
+  }
+}

@@ -20,6 +20,7 @@ export default function Stage({ children }) {
       <div className={styles.backdrop} aria-hidden="true" />
       <main
         className={styles.stage}
+        data-stage=""
         style={{ transform: `translate(-50%, -50%) scale(${scale})` }}
       >
         {children}
