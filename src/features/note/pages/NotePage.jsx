@@ -1,6 +1,329 @@
-import ScreenPlaceholder from '../../../app/ScreenPlaceholder'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { Navigate, useLocation, useNavigate, useSearchParams } from 'react-router'
+import Daughter from '../../../components/Daughter'
+import Dialog from '../../../components/Dialog'
+import Icon from '../../../components/Icon'
+import Loading from '../../../components/Loading'
+import RetryNotice from '../../../components/RetryNotice'
+import { EMOTIONS } from '../../../constants/game'
+import { useDocuments, useGame } from '../../../hooks/useGame'
+import { useNoteStore } from '../../../store/noteStore'
+import { chapterTitle } from '../api/noteMock'
+import { ChapterTabs, SubjectTabs } from '../components/BookTabs'
+import NoteBlock, { QuestionRow } from '../components/NoteBlock'
+import blockStyles from '../components/NoteBlock.module.css'
+import NoteBook from '../components/NoteBook'
+import {
+  useArchivedNote,
+  useArchivedNotes,
+  useDeleteArchivedNote,
+  useDeleteKeptCard,
+  useKeptCards,
+  useNote,
+} from '../hooks/useNote'
+import { toNoteBlock, toUnits } from '../noteContent'
+import styles from './NotePage.module.css'
 
-// 임시 화면
+const FADE_MS = 300
+const INDEX_FROM = 6 // 장이 이만큼 많아지면 목차가 생긴다
+
 export default function NotePage() {
-  return <ScreenPlaceholder code="B3" name="딸의 정리 노트" />
+  const navigate = useNavigate()
+  const [params] = useSearchParams()
+  const { gameId, game, noGame, isLoading, error, refetch } = useGame()
+  const documents = useDocuments()
+
+  if (noGame) return <Navigate to="/title" replace />
+  const failed = (error && !game) || (documents.error && !documents.data)
+  if (failed) {
+    const retry = () => {
+      if (error) refetch()
+      if (documents.error) documents.refetch()
+    }
+    return <LoadProblem onRetry={retry} onLeave={() => navigate('/title')} />
+  }
+  if (isLoading || !game || !documents.data) return <Loading />
+
+  // 처리 중이거나 잠긴 과목은 노트를 열 수 없다.
+  const started = new Map(game.subjects.map((subject) => [subject.documentId, subject.progress]))
+  const subjects = documents.data.documents
+    .filter(({ documentId, status, locked }) => {
+      return status === 'READY' && !locked && started.get(documentId)?.currentSubtopicId
+    })
+    .map(({ documentId, title }) => ({
+      id: documentId,
+      name: title,
+      subtopicId: started.get(documentId).currentSubtopicId,
+    }))
+  const asked = subjects.find(({ id }) => id === params.get('document'))
+  return (
+    <Notebook
+      gameId={gameId}
+      daughter={game.daughter}
+      face={EMOTIONS[game.emotion].face}
+      subjects={subjects}
+      firstId={(asked ?? subjects[0])?.id ?? null}
+    />
+  )
+}
+
+function LoadProblem({ onRetry, onLeave }) {
+  return (
+    <Dialog
+      title="연결 문제"
+      actions={[
+        { label: '다시 시도', primary: true, onClick: onRetry },
+        { label: '타이틀로', onClick: onLeave },
+      ]}
+    />
+  )
+}
+
+function Notebook({ gameId, daughter, face, subjects, firstId }) {
+  const navigate = useNavigate()
+  const entering = useLocation().state?.seamless === true
+  const markRead = useNoteStore((state) => state.markRead)
+  const bookRef = useRef(null)
+  const [selected, setSelected] = useState({ archived: false, id: firstId })
+  const [opened, setOpened] = useState([firstId]) // 이번에 펼쳐 본 과목
+  const [tab, setTab] = useState(null) // 장 번호 | 'index' | 'keep' | null(지금 배우는 장)
+  const [startAtEnd, setStartAtEnd] = useState(false)
+  const [fading, setFading] = useState(false)
+  const [evidence, setEvidence] = useState(null)
+  const [deleting, setDeleting] = useState(false)
+
+  const archivedNotes = useArchivedNotes()
+  const cards = useKeptCards()
+  const note = useNote(gameId, selected.archived ? null : selected.id)
+  const archivedNote = useArchivedNote(selected.archived ? selected.id : null)
+  const removeNote = useDeleteArchivedNote()
+  const removeCard = useDeleteKeptCard()
+
+  const archived = (archivedNotes.data ?? []).map(({ archivedNoteId, subject }) => ({
+    id: archivedNoteId,
+    name: subject,
+  }))
+  const source = selected.archived ? archivedNote : note
+  const subject = (selected.archived ? archived : subjects).find(({ id }) => id === selected.id)?.name ?? ''
+  const chapters = useMemo(
+    () => [...(source.data?.chapters ?? [])].sort((a, b) => a.no - b.no),
+    [source.data],
+  )
+  const current = chapters.find(({ chapterId }) => chapterId === source.data?.currentChapterId) ?? chapters.at(-1)
+  const keptCards = cards.data?.cards
+  const keptCount = cards.data?.count ?? 0
+  const showing = tab === 'keep' && keptCount === 0 ? null : tab
+  const chapter = showing === null ? current : chapters.find(({ no }) => no === showing)
+  const showIndex = chapters.length >= INDEX_FROM
+  const page = showing === 'keep' || showing === 'index' ? showing : (chapter?.no ?? null)
+
+  const close = () => {
+    subjects
+      .filter(({ id }) => opened.includes(id))
+      .forEach(({ id, subtopicId }) => markRead(id, subtopicId))
+    navigate('/main')
+  }
+
+  const openTab = (next, atEnd = false) => {
+    if (fading) return
+    setEvidence(null)
+    setFading(true)
+    setTimeout(() => {
+      setTab(next)
+      setStartAtEnd(atEnd)
+      setTimeout(() => setFading(false), 30) // 새 글이 투명하게 한 번 그려진 뒤 나타난다
+    }, FADE_MS)
+  }
+
+  const openSubject = (next) => {
+    if (fading) return
+    setSelected(next)
+    setTab(null)
+    setStartAtEnd(false)
+    setEvidence(null)
+    if (!next.archived) setOpened([...opened, next.id])
+  }
+
+  // 옆 장. 첫 장의 앞은 목차다.
+  const neighbor = (direction) => {
+    if (page === 'keep' || page === null) return null
+    if (page === 'index') return direction > 0 ? chapters[0].no : null
+    const at = chapters.indexOf(chapter) + direction
+    if (at < 0) return showIndex ? 'index' : null
+    return chapters[at]?.no ?? null
+  }
+
+  useEffect(() => {
+    if (deleting) return undefined
+    const onKeyDown = (event) => {
+      if (event.key === 'ArrowRight') bookRef.current?.turn(1)
+      if (event.key === 'ArrowLeft') bookRef.current?.turn(-1)
+      if (event.key === 'Escape') {
+        if (evidence) setEvidence(null)
+        else close()
+      }
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  })
+
+  const buildUnits = () => {
+    if (page === 'keep') {
+      return (keptCards ?? []).map((card) => ({
+        key: card.cardId,
+        node: (
+          <KeptCard
+            card={card}
+            failed={removeCard.isError && removeCard.variables === card.cardId}
+            onDelete={() => removeCard.mutate(card.cardId)}
+          />
+        ),
+      }))
+    }
+    if (page === 'index') return []
+    return toUnits((chapter?.blocks ?? []).map(toNoteBlock)).map(({ block, atTop, joined }, index) => ({
+      key: index,
+      joined,
+      node: <NoteBlock block={block} onSource={setEvidence} />,
+      atTop: atTop && <NoteBlock block={atTop} onSource={setEvidence} />,
+    }))
+  }
+
+  // 이어지는 단원은 지금 배우는 장에 대해서만 내려온다.
+  const links = chapter && chapter === current ? (source.data?.links ?? []) : []
+  const linked = chapters.filter(({ chapterId }) => links.some((link) => link.chapterId === chapterId))
+  const titleOf = (no) => chapterTitle(subject, no)
+
+  const header = {
+    keep: (
+      <>
+        <h2 className={styles.title}>보관 중인 플래시카드</h2>
+        <div className={styles.subtitle}>
+          {keptCount} / {cards.data?.max}
+        </div>
+      </>
+    ),
+    index: (
+      <>
+        <h2 className={styles.title}>목차</h2>
+        <div className={styles.index}>
+          {chapters.map(({ no }) => (
+            <button key={no} type="button" onClick={() => openTab(no)}>
+              {no}. {titleOf(no)}
+            </button>
+          ))}
+        </div>
+      </>
+    ),
+  }[page] ?? (
+    chapter && (
+      <>
+        <h2 className={styles.title}>{titleOf(chapter.no)}</h2>
+        <div className={styles.subtitle}>{subject}</div>
+        {linked.map(({ no }) => (
+          <button
+            key={no}
+            type="button"
+            className={`tip ${styles.link}`}
+            data-tip="이어지는 단원"
+            onClick={() => openTab(no)}
+          >
+            <Icon id="IC-114" size="sm" className={styles.linkIcon} />
+            {no}. {titleOf(no)}
+          </button>
+        ))}
+      </>
+    )
+  )
+
+  const deleteNote = () =>
+    removeNote.mutate(selected.id, {
+      onSuccess: () => {
+        setDeleting(false)
+        openSubject({ archived: false, id: firstId })
+      },
+    })
+
+  return (
+    <section
+      className={styles.screen}
+      aria-label="딸의 정리 노트"
+      onClick={(event) => {
+        if (!event.target.closest('[data-note-control]')) close()
+      }}
+    >
+      <div data-note-control="">
+        <NoteBook
+          key={`${selected.archived}-${selected.id}-${page}`}
+          ref={bookRef}
+          header={header}
+          units={buildUnits()}
+          startAtEnd={startAtEnd}
+          fading={fading}
+          entering={entering}
+          hasPrevious={neighbor(-1) !== null}
+          hasNext={neighbor(1) !== null}
+          onEdge={(direction) => openTab(neighbor(direction), direction < 0)}
+        >
+          {evidence && (
+            <div className={styles.evidence} data-note-control="">
+              {selected.archived && <small>삭제된 자료 · {evidence.page}</small>}
+              {evidence.excerpt}
+            </div>
+          )}
+        </NoteBook>
+      </div>
+      <SubjectTabs
+        subjects={subjects}
+        archived={archived}
+        selected={selected}
+        onSelect={openSubject}
+        onDelete={() => setDeleting(true)}
+      />
+      <ChapterTabs
+        chapters={chapters.map(({ no }) => ({ no, name: `${subject} ${no}. ${titleOf(no)}` }))}
+        selected={page}
+        showIndex={showIndex}
+        keptCount={keptCount}
+        onSelect={openTab}
+      />
+      <Daughter x={1665} age={daughter.age} face={face} />
+      {source.isLoading && <Loading />}
+      {source.isError && !source.data && (
+        <div data-note-control="">
+          <LoadProblem onRetry={source.refetch} onLeave={() => navigate('/title')} />
+        </div>
+      )}
+      {deleting && (
+        <div data-note-control="">
+          <Dialog
+            title="정리 노트 삭제"
+            warning={`${subject} · 되돌릴 수 없어요.`}
+            onClose={() => setDeleting(false)}
+            actions={[
+              { label: '삭제', primary: true, onClick: deleteNote },
+              { label: '취소', onClick: () => setDeleting(false) },
+            ]}
+          >
+            {removeNote.isError && <RetryNotice onRetry={deleteNote} />}
+          </Dialog>
+        </div>
+      )}
+    </section>
+  )
+}
+
+function KeptCard({ card, failed, onDelete }) {
+  return (
+    <div className={blockStyles.questions}>
+      <QuestionRow item={{ question: card.term, core: card.meaning }}>
+        {card.source?.locator && <span className={blockStyles.source}>{card.source.locator}</span>}
+        <span className={styles.cardSubject}>{card.subject}</span>
+        <button type="button" className={styles.cardDelete} onClick={onDelete}>
+          삭제
+        </button>
+        {failed && <RetryNotice onRetry={onDelete} />}
+      </QuestionRow>
+    </div>
+  )
 }

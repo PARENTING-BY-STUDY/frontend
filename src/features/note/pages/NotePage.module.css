@@ -1,0 +1,87 @@
+.screen {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
+
+.title {
+  margin: 6px 0 0;
+  color: #5a1f24;
+  font: var(--fw-regular) var(--fs-44) / 1 var(--font-hand);
+}
+
+.subtitle {
+  margin: 3px 0 21px;
+  color: var(--locked);
+  font: var(--fw-regular) var(--fs-2xl) var(--font-hand);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 3px 0 9px;
+  padding: 0 3px;
+  border: 0;
+  border-bottom: 1.5px dotted var(--locked);
+  background: none;
+  color: #6a5a46;
+  font: var(--fw-regular) var(--fs-19) var(--font-hand);
+}
+
+.link .linkIcon {
+  width: 27px;
+  height: 27px;
+}
+
+.index {
+  display: grid;
+  gap: 9px;
+  max-height: 720px;
+  overflow: auto;
+}
+
+.index button {
+  padding: 1.5px 9px;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+/* 근거 문장 */
+.evidence {
+  position: absolute;
+  right: 90px;
+  bottom: 120px;
+  left: 705px;
+  z-index: 6;
+  padding: 15px 18px;
+  border: 2.25px dashed var(--locked);
+  background: #f6e9cf;
+  color: #555;
+  font: var(--fw-regular) var(--fs-21) / 1.3 var(--font-hand);
+}
+
+.evidence small {
+  display: block;
+  margin-bottom: 6px;
+  color: #8a3a2a;
+  font: var(--fw-extrabold) var(--fs-xs) var(--font-title);
+}
+
+.cardSubject {
+  margin-left: 12px;
+  font-size: var(--fs-xl);
+  opacity: 0.75;
+}
+
+.cardDelete {
+  margin-left: 15px;
+  padding: 9px 6px;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  font-size: var(--fs-xl);
+  text-decoration: underline;
+  text-underline-offset: 4.5px;
+}

@@ -1,0 +1,106 @@
+.book {
+  position: absolute;
+  left: 75px;
+  top: 109.5px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 66px;
+  width: 1320px;
+  height: 919.5px;
+  padding: 36px 75px 42px 66px;
+  background: url('../../../assets/images/props/BK-02.webp') center / 100% 100% no-repeat;
+  cursor: default;
+}
+
+.page {
+  position: relative;
+  padding: 12px 9px 12px 15px;
+  overflow: hidden;
+  color: var(--pen);
+  font-family: var(--font-hand);
+  transition: opacity 0.3s;
+}
+
+.dim .page {
+  opacity: 0;
+}
+
+.entering .page > * {
+  animation: appear 0.45s ease-out both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+.unit,
+.joined {
+  margin-bottom: 21px;
+}
+
+.joined {
+  margin-top: -21px;
+}
+
+/* 쪽을 나누려고 재는 곳. 화면에는 보이지 않는다. */
+.measure {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 66px;
+  padding: 36px 75px 42px 66px;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* 넘어가는 쪽 */
+.leaf {
+  position: absolute;
+  left: 660px;
+  top: 22.5px;
+  z-index: 5;
+  width: 580.5px;
+  height: 864px;
+  pointer-events: none;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+}
+
+.leaf i {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+
+.front {
+  background: url('../../../assets/images/props/BK-02.webp') -660px -22.5px / 1320px 919.5px no-repeat;
+}
+
+.back {
+  background: url('../../../assets/images/props/BK-02.webp') -79.5px -22.5px / 1320px 919.5px no-repeat;
+  transform: rotateY(180deg);
+}
+
+.forward {
+  animation: turn-forward 0.75s ease-in-out forwards;
+}
+
+.backward {
+  transform: rotateY(-180deg);
+  animation: turn-backward 0.75s ease-in-out forwards;
+}
+
+@keyframes turn-forward {
+  to {
+    transform: rotateY(-180deg);
+  }
+}
+
+@keyframes turn-backward {
+  to {
+    transform: rotateY(0);
+  }
+}
