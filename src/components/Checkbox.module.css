@@ -1,0 +1,15 @@
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin: var(--space-6) 0;
+  color: var(--ink);
+  font-size: var(--fs-md);
+}
+
+.check input {
+  width: 27px;
+  height: 27px;
+  margin: 4.5px 4.5px 4.5px 6px;
+  accent-color: var(--mint-dark);
+}

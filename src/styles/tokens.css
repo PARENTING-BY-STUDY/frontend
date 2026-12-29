@@ -97,6 +97,7 @@
   --z-modal: 20;
   --z-header: 30;
   --z-toast: 40;
+  --z-busy: 950;
   /* colors */
   --wood: #5a3a22; --wood-dark: #3f2716; --wood-light: #7a5233; --leather: #6e2430; --leather-dark: #4d1820;  /* 나무·가죽 */
   --paper: #f6ead0; --paper-2: #ecdcb7; --paper-hi: #fbf3e0; --paper-line: #dcc59a;  /* 종이 */

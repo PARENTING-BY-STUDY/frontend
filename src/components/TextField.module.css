@@ -1,0 +1,71 @@
+.field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  padding: var(--space-6) var(--space-2);
+  border-bottom: var(--border-width-md) solid var(--paper-line);
+  transition: border-color var(--dur-fast);
+}
+
+.field:focus-within {
+  border-color: var(--mint-dark);
+}
+
+.field input {
+  flex: 1;
+  padding: var(--space-6) 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: var(--fs-lg);
+}
+
+.field.invalid {
+  border-color: var(--bad);
+  animation: shake 0.3s;
+}
+
+.sign .label {
+  display: block;
+  margin: var(--space-10) 0 7.5px;
+  color: var(--sign-label);
+  font: var(--fw-bold) var(--fs-15) / 31.5px var(--font-body);
+  text-shadow: 0 1.5px 0 var(--sign-shade);
+}
+
+.sign .field {
+  min-height: 75px;
+  padding: 0 var(--space-12);
+  border: var(--border-width-md) solid var(--sign-line);
+  border-radius: 15px;
+  background: var(--sign-field);
+}
+
+.sign .field:focus-within {
+  border-color: var(--sign-focus);
+  box-shadow: 0 0 0 4.5px var(--sign-ring);
+}
+
+.sign .field.invalid {
+  border-color: var(--bad);
+}
+
+.sign .field input {
+  padding: 16.5px 0;
+  color: var(--sign-field-ink);
+  font-size: var(--fs-xl);
+}
+
+.sign .field input::placeholder {
+  color: var(--sign-placeholder);
+}
+
+@keyframes shake {
+  25% {
+    transform: translateX(-6px);
+  }
+  75% {
+    transform: translateX(6px);
+  }
+}

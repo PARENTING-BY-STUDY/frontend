@@ -1,0 +1,7 @@
+.notice {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--retry);
+  font-weight: var(--fw-extrabold);
+}
