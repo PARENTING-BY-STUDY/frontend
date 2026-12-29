@@ -3,8 +3,8 @@
   left: 960px;
   top: 39px;
   padding: var(--space-12) 69px;
-  background: linear-gradient(180deg, var(--fest-banner, #b8463f), var(--fest-red, #8a2626));
-  color: var(--fest-cream, #fbe7d8);
+  background: linear-gradient(180deg, var(--fest-banner), var(--fest-red));
+  color: var(--fest-cream);
   font: var(--fw-extrabold) var(--fs-4xl) var(--font-title);
   white-space: nowrap;
   clip-path: polygon(0 0, 100% 0, 96% 50%, 100% 100%, 0 100%, 4% 50%);

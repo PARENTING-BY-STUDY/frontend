@@ -24,7 +24,7 @@
 }
 
 .mine {
-  color: var(--fest-name, #8a5a00);
+  color: var(--fest-name);
   font-weight: var(--fw-extrabold);
 }
 
@@ -35,10 +35,10 @@
 
 .current {
   border-radius: var(--radius-sm) var(--radius-sm) 0 0;
-  background: var(--fest-now, #cfeee0);
+  background: var(--fest-now);
 }
 
 .champion {
-  color: var(--fest-name, #8a5a00);
+  color: var(--fest-name);
   font: var(--fw-extrabold) var(--fs-xl) / 1.2 var(--font-title);
 }

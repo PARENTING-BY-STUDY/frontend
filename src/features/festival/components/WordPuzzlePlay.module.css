@@ -10,7 +10,7 @@
   padding: 0 var(--space-12);
   border: 0;
   border-bottom: 6px solid var(--gold-dark);
-  background: var(--fest-blank, #fff8);
+  background: var(--fest-blank);
   color: var(--leather);
   font: inherit;
 }

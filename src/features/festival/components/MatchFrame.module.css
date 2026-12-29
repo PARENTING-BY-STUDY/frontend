@@ -51,7 +51,7 @@
   padding: 27px 66px;
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-stage);
-  color: var(--on-mint, #fff);
+  color: var(--on-mint);
   font: var(--fw-extrabold) var(--fs-6xl) var(--font-title);
   white-space: nowrap;
   pointer-events: none;
@@ -60,11 +60,11 @@
 }
 
 .win {
-  background: linear-gradient(180deg, var(--fest-win, #d9a636), var(--fest-win-dark, #9a6a12));
+  background: linear-gradient(180deg, var(--fest-win), var(--fest-win-dark));
 }
 
 .lose {
-  background: linear-gradient(180deg, var(--fest-lose, #6b6b6b), var(--fest-lose-dark, #3a3a3a));
+  background: linear-gradient(180deg, var(--fest-lose), var(--fest-lose-dark));
 }
 
 @keyframes stamp {

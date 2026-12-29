@@ -9,9 +9,9 @@
 .cell {
   position: relative;
   height: 165px;
-  border: var(--border-width-thin) solid var(--cell-line, #8f6a2a59);
+  border: var(--border-width-thin) solid var(--cell-line);
   border-radius: var(--radius-md);
-  background: var(--cell, #fff8e61f);
+  background: var(--cell);
   font: var(--fw-extrabold) var(--fs-xl) var(--font-title);
 }
 
@@ -46,9 +46,9 @@
   content: '';
   position: absolute;
   inset: -3px;
-  border: 6px solid var(--miss, #c0392b);
+  border: 6px solid var(--miss);
   border-radius: inherit;
-  background: var(--miss-soft, #c0392b40);
+  background: var(--miss-soft);
   pointer-events: none;
   animation: blink 1s infinite;
 }

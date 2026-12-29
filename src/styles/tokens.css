@@ -117,5 +117,9 @@
   --social: #f4e7c8; --social-ink: #4a3826;
   --pen: #2f3a5a; --answer-ink: #2f3f63; --hint-paper: #fffbe9; --news: #fff3d6; --news-line: #e3c97a;  /* 손글씨 잉크·힌트 쪽지·마을 소식 */
   --on-mint: #ffffff; --book-blue: #3d4f6e; --book-green: #3f5e45;  /* 민트 배지 글자·책등 */
+  --cell: #fff8e61f; --cell-line: #8f6a2a59; --cell-hover: #f6d88a40; --miss: #c0392b; --miss-soft: #c0392b40;  /* 경기판 칸 */
+  --fest-banner: #b8463f; --fest-red: #8a2626; --fest-cream: #fbe7d8; --fest-name: #8a5a00; --fest-now: #cfeee0;  /* 수확제 현수막·대진표 */
+  --fest-board: #4a2e1a; --fest-board-dark: #2c1a0e; --fest-track: #0006; --fest-time: #0002; --fest-bell: #fff3c4; --fest-blank: #fff8;  /* 수확제 점수판·경기 */
+  --fest-win: #d9a636; --fest-win-dark: #9a6a12; --fest-lose: #6b6b6b; --fest-lose-dark: #3a3a3a;  /* 승패 도장 */
   color-scheme: light;
 }

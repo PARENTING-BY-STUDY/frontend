@@ -4,7 +4,7 @@
   padding: var(--space-14) 27px;
   border-radius: var(--radius-md);
   background: var(--leather);
-  color: var(--fest-cream, #fbe7d8);
+  color: var(--fest-cream);
   font: var(--fw-bold) var(--fs-xl) / 1.5 var(--font-body);
 }
 
@@ -13,7 +13,7 @@
   margin: -15px 0 var(--space-14);
   overflow: hidden;
   border-radius: var(--radius-xs);
-  background: var(--fest-time, #0002);
+  background: var(--fest-time);
 }
 
 .time i {

@@ -29,8 +29,8 @@
   gap: var(--space-14);
   align-items: center;
   padding: var(--space-10) 0;
-  border: var(--border-width-thin) solid var(--cell-line, #8f6a2a59);
-  background: var(--cell, #fff8e61f);
+  border: var(--border-width-thin) solid var(--cell-line);
+  background: var(--cell);
 }
 
 .icon {
