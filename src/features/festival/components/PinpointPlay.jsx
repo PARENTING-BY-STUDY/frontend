@@ -3,6 +3,7 @@ import Button from '../../../components/Button'
 import Icon from '../../../components/Icon'
 import Paper from '../../../components/Paper'
 import RetryNotice from '../../../components/RetryNotice'
+import { locatorText } from '../../../utils/locator'
 import { submitPinpoint } from '../api/festivalApi'
 import { useMatchPlay } from '../hooks/useMatch'
 import { useRoundProgress } from '../hooks/useRoundProgress'
@@ -107,7 +108,8 @@ export default function PinpointPlay({ match }) {
   )
 }
 
-const sourceName = ({ documentName, locator }) => [documentName, locator].filter(Boolean).join(' · ')
+const sourceName = ({ documentName, locator }) =>
+  [documentName, locator && locatorText(locator)].filter(Boolean).join(' · ')
 
 function EvidenceCard({ evidence, selected, sourceOpened, onSelect, onToggleSource }) {
   const { excerpt, source } = evidence
