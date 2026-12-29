@@ -1,0 +1,56 @@
+.sentence {
+  margin: 0 0 45px;
+  font: var(--fw-extrabold) var(--fs-3xl) / 1.8 var(--font-title);
+  text-align: center;
+}
+
+.blank {
+  display: inline-block;
+  min-width: 240px;
+  padding: 0 var(--space-12);
+  border: 0;
+  border-bottom: 6px solid var(--gold-dark);
+  background: var(--fest-blank, #fff8);
+  color: var(--leather);
+  font: inherit;
+}
+
+.blank:disabled {
+  cursor: default;
+}
+
+.current {
+  background: var(--mint-soft);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-10);
+}
+
+.chip {
+  padding: var(--space-10) 27px;
+  border: var(--border-width-md) solid var(--gold-dark);
+  border-radius: var(--radius-pill);
+  background: var(--sign-field);
+  color: var(--ink);
+  font: var(--fw-bold) var(--fs-lg) var(--font-body);
+}
+
+.chip:disabled {
+  cursor: default;
+}
+
+.chip[data-used] {
+  opacity: 0.35;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-10);
+  margin-top: 45px;
+}
