@@ -113,6 +113,7 @@ export default function QuizPlay({ type, Body, gameId, slotId, daughter, initial
                 </>
               ),
               primary: true,
+              'aria-disabled': true,
             },
             { label: '닫기', onClick: () => setSoldOut(false) },
           ]}

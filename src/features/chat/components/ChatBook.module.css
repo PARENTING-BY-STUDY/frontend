@@ -98,3 +98,8 @@ div.book {
 .none {
   opacity: 0.55;
 }
+
+.top .later {
+  background: #2f4f6a;
+  color: #e6eef5;
+}

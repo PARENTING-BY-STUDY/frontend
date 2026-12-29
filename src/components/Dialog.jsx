@@ -5,7 +5,7 @@ import styles from './Dialog.module.css'
 
 const FOCUSABLE = 'button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), a[href]'
 
-// actions: [{ label, onClick, primary }]
+// actions: [{ label, primary, onClick }]. 나머지 값은 버튼에 그대로 전달한다.
 // warning은 결제·삭제처럼 되돌릴 수 없는 일에만 한 줄로 쓴다.
 export default function Dialog({ title, warning, children, actions, onClose }) {
   const titleId = useId()
@@ -56,8 +56,8 @@ export default function Dialog({ title, warning, children, actions, onClose }) {
           </p>
         )}
         <div className={styles.actions}>
-          {actions.map(({ label, onClick, primary }) => (
-            <Button key={label} primary={primary} onClick={onClick}>
+          {actions.map(({ label, ...props }, index) => (
+            <Button key={index} {...props}>
               {label}
             </Button>
           ))}

@@ -49,7 +49,7 @@ export default function ChatBook({ gameId, slotId, game }) {
           <span className="tip" data-tip="기억 노트">
             <Button aria-label="기억 노트" aria-disabled="true">
               <Icon id="IC-30" size="sm" />
-              <Badge>고도화</Badge>
+              <Badge className={styles.later}>고도화</Badge>
             </Button>
           </span>
           <Button primary onClick={ending.end}>
