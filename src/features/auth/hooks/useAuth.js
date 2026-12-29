@@ -6,9 +6,9 @@ import { login, logout, signup } from '../api/authApi'
 // 다른 계정의 데이터가 남지 않도록 새 세션을 시작할 때 조회 결과를 비운다.
 function useStartSession() {
   const queryClient = useQueryClient()
-  return ({ accessToken }) => {
+  return ({ accessToken }, { email }) => {
     queryClient.clear()
-    useAuthStore.getState().startSession(accessToken)
+    useAuthStore.getState().startSession(accessToken, email)
   }
 }
 

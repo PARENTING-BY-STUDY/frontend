@@ -1,9 +1,10 @@
-import { useState } from 'react'
-import { useNavigate } from 'react-router'
+import { useEffect, useEffectEvent, useState } from 'react'
+import { useLocation, useNavigate } from 'react-router'
 import Dialog from '../components/Dialog'
 import Knob from '../components/Knob'
 import SoundControl from '../components/SoundControl'
 import { useLogout } from '../features/auth/hooks/useAuth'
+import { useIsDeveloper } from '../utils/developer'
 import styles from './StageHeader.module.css'
 
 // 오른쪽 위 소리·나가기 버튼
@@ -11,6 +12,21 @@ export default function StageHeader({ exit }) {
   const navigate = useNavigate()
   const [asking, setAsking] = useState(false)
   const logout = useLogout()
+  const developer = useIsDeveloper()
+  const { pathname } = useLocation()
+
+  const toggleDebug = () => navigate(pathname === '/debug' ? '/main' : '/debug')
+  const handleKeyDown = useEffectEvent((event) => {
+    if (!event.ctrlKey || !event.shiftKey || event.code !== 'KeyD') return
+    event.preventDefault()
+    if (!event.repeat) toggleDebug()
+  })
+  useEffect(() => {
+    if (!developer) return undefined
+    const listen = (event) => handleKeyDown(event)
+    document.addEventListener('keydown', listen)
+    return () => document.removeEventListener('keydown', listen)
+  }, [developer])
 
   const leave = () => {
     if (logout.isPending) return
@@ -25,7 +41,20 @@ export default function StageHeader({ exit }) {
   return (
     <>
       <div className={styles.header}>
-        <SoundControl />
+        <div className={styles.sound}>
+          {import.meta.env.DEV && developer && (
+            <button
+              type="button"
+              className={styles.debug}
+              data-bubble-avoid="6"
+              aria-keyshortcuts="Control+Shift+D"
+              onClick={toggleDebug}
+            >
+              DEBUG
+            </button>
+          )}
+          <SoundControl />
+        </div>
         {exit && (
           <Knob
             icon="IC-64"
