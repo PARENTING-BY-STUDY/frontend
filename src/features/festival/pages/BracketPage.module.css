@@ -1,0 +1,58 @@
+.foot {
+  position: absolute;
+  left: 450px;
+  top: 978px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-10);
+  width: 1020px;
+  padding: var(--space-8) var(--space-14);
+  border-radius: var(--radius-md);
+  background: var(--paper);
+  box-shadow: var(--shadow-object);
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  margin-right: auto;
+  color: var(--wax);
+  font: var(--fw-extrabold) var(--fs-sm) var(--font-title);
+}
+
+.prepare {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: var(--z-toast);
+  width: 780px;
+  padding: 39px 45px;
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+
+.prepare h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-10);
+  color: var(--leather);
+  font: var(--fw-extrabold) var(--fs-2xl) var(--font-title);
+}
+
+.prepare p {
+  margin: 0 0 var(--space-16);
+  font-size: var(--fs-md);
+}
+
+.spin {
+  animation: spin 1.4s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
