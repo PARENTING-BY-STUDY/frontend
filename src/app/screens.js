@@ -1,6 +1,5 @@
 // 시안의 화면 목록. 고도화 묶음은 넣지 않았다.
 // dim: 방 배경을 덮는 어둡기(0~1), exit: false면 오른쪽 위 나가기 버튼을 숨긴다.
-// 화면을 구현하면 router.jsx에서 ScreenPlaceholder를 실제 페이지로 바꾼다.
 export const SCREENS = [
   { code: 'A1', name: '로그인', path: '/login', dim: 1, exit: false },
   { code: 'A2', name: '회원가입', path: '/signup', dim: 1, exit: false },

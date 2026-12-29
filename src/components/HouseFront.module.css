@@ -1,0 +1,64 @@
+.house {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--wall);
+}
+
+/* 문틈과 벽 바깥으로 보이는 흐린 방 */
+.house::before {
+  content: '';
+  position: absolute;
+  inset: -90px;
+  background: url('../assets/images/backgrounds/BG-04.webp') center / cover;
+  filter: blur(7.5px) brightness(1.03);
+  transform: scale(1.35);
+}
+
+/* 아치 안쪽은 뚫어서 문 너머가 보이게 한다. */
+.wall {
+  position: absolute;
+  top: 0;
+  left: -52.5px;
+  width: 2025px;
+  height: 1140px;
+  background: url('../assets/images/backgrounds/BG-06.webp') center / cover;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2025' height='1140' viewBox='0 0 1350 760'%3E%3Cpath fill-rule='evenodd' d='M0 0H1350V760H0Z M481 698V250A189 189 0 0 1 859 250V698Z'/%3E%3C/svg%3E")
+    0 0 / 100% 100%;
+}
+
+.title {
+  position: absolute;
+  top: 0;
+  left: 637.5px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-6);
+  width: 630px;
+  height: 201px;
+  padding-top: 51px;
+  background: url('../assets/images/props/SG-02.webp') center / 100% 100% no-repeat;
+  color: var(--sign-title);
+  font: var(--fw-extrabold) var(--fs-36) / 1 var(--font-title);
+  text-shadow: 0 3px 0 var(--sign-shade);
+  filter: drop-shadow(0 9px 12px #0005);
+}
+
+.title small {
+  color: var(--sign-title-sub);
+  font: var(--fw-bold) var(--fs-xl) / 1 var(--font-title);
+  letter-spacing: 0.15em;
+  text-shadow: 0 1.5px 0 var(--sign-shade);
+}
+
+.door {
+  position: absolute;
+  top: 91.5px;
+  left: 669px;
+  width: 567px;
+  height: 954px;
+  background: url('../assets/images/props/BG-06D.webp') center / 100% 100% no-repeat;
+}

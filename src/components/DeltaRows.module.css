@@ -1,0 +1,26 @@
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 3px;
+  border-bottom: 1.5px dotted var(--paper-line);
+  font-size: var(--fs-md);
+}
+
+.row span {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.row b {
+  font: var(--fw-extrabold) var(--fs-lg) var(--font-number);
+}
+
+.up {
+  color: var(--good);
+}
+
+.down {
+  color: var(--bad);
+}
