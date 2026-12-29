@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Navigate, useNavigate, useSearchParams } from 'react-router'
 import Button from '../../../components/Button'
 import Daughter from '../../../components/Daughter'
-import Dialog from '../../../components/Dialog'
+import ConnectionDialog from '../../../components/ConnectionDialog'
 import Icon from '../../../components/Icon'
 import LinkButton from '../../../components/LinkButton'
 import Loading from '../../../components/Loading'
@@ -35,7 +35,6 @@ const LINES = {
 const titleOf = ({ name, no }) => subtopicTitle(name, no)
 
 export default function SchedulePage() {
-  const navigate = useNavigate()
   const { gameId, game, noGame, isLoading, error, refetch } = useGame()
   const documents = useDocuments()
 
@@ -45,15 +44,7 @@ export default function SchedulePage() {
       if (error) refetch()
       if (documents.error) documents.refetch()
     }
-    return (
-      <Dialog
-        title="연결 문제"
-        actions={[
-          { label: '다시 시도', primary: true, onClick: retry },
-          { label: '타이틀로', onClick: () => navigate('/title') },
-        ]}
-      />
-    )
+    return <ConnectionDialog onRetry={retry} />
   }
   if (isLoading || !game || !documents.data) return <Loading />
   if (game.ending || game.month === 10) return <Navigate to="/main" replace />

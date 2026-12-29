@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router'
-import Dialog from '../../../components/Dialog'
+import ConnectionDialog from '../../../components/ConnectionDialog'
 import HouseFront from '../../../components/HouseFront'
 import Loading from '../../../components/Loading'
 import { useEntry } from '../../../hooks/useGame'
@@ -62,13 +62,7 @@ export default function TitlePage() {
       <HouseFront step={step} onOpenDoor={() => !blocked && step === 'closed' && setStep('open')} />
       {arrived && entry.isFetching && <Loading />}
       {entry.isError && !entry.isFetching && (
-        <Dialog
-          title="연결 문제"
-          actions={[
-            { label: '다시 시도', primary: true, onClick: () => entry.refetch() },
-            { label: '타이틀로', onClick: backToDoor },
-          ]}
-        />
+        <ConnectionDialog onRetry={() => entry.refetch()} onTitle={backToDoor} />
       )}
     </>
   )

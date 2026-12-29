@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Navigate, useNavigate, useSearchParams } from 'react-router'
 import Daughter from '../../../components/Daughter'
-import Dialog from '../../../components/Dialog'
+import ConnectionDialog from '../../../components/ConnectionDialog'
 import Loading from '../../../components/Loading'
 import SpeechBubble from '../../../components/SpeechBubble'
 import { EMOTIONS } from '../../../constants/game'
@@ -16,7 +16,6 @@ const FLIP_MS = 1500
 const OPEN_MS = 3200
 
 export default function NoteArrivalPage() {
-  const navigate = useNavigate()
   const [params] = useSearchParams()
   const readSubtopics = useNoteStore((state) => state.readSubtopics)
   const { gameId, game, noGame, isLoading, error, refetch } = useGame()
@@ -24,15 +23,7 @@ export default function NoteArrivalPage() {
   if (isLoading) return <Loading />
   if (noGame) return <Navigate to="/title" replace />
   if (error && !game) {
-    return (
-      <Dialog
-        title="연결 문제"
-        actions={[
-          { label: '다시 시도', primary: true, onClick: refetch },
-          { label: '타이틀로', onClick: () => navigate('/title') },
-        ]}
-      />
-    )
+    return <ConnectionDialog onRetry={refetch} />
   }
 
   const learning = game.subjects.filter(({ progress }) => progress?.currentSubtopicId)

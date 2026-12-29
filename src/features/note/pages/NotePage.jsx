@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Navigate, useLocation, useNavigate, useSearchParams } from 'react-router'
 import Daughter from '../../../components/Daughter'
+import { locatorText } from '../../../utils/locator'
+import ConnectionDialog from '../../../components/ConnectionDialog'
 import Dialog from '../../../components/Dialog'
 import Icon from '../../../components/Icon'
 import Loading from '../../../components/Loading'
@@ -28,7 +30,6 @@ const FADE_MS = 300
 const INDEX_FROM = 6 // 장이 이만큼 많아지면 목차가 생긴다
 
 export default function NotePage() {
-  const navigate = useNavigate()
   const [params] = useSearchParams()
   const { gameId, game, noGame, isLoading, error, refetch } = useGame()
   const documents = useDocuments()
@@ -40,7 +41,7 @@ export default function NotePage() {
       if (error) refetch()
       if (documents.error) documents.refetch()
     }
-    return <LoadProblem onRetry={retry} onLeave={() => navigate('/title')} />
+    return <ConnectionDialog onRetry={retry} />
   }
   if (isLoading || !game || !documents.data) return <Loading />
 
@@ -63,18 +64,6 @@ export default function NotePage() {
       face={EMOTIONS[game.emotion].face}
       subjects={subjects}
       firstId={(asked ?? subjects[0])?.id ?? null}
-    />
-  )
-}
-
-function LoadProblem({ onRetry, onLeave }) {
-  return (
-    <Dialog
-      title="연결 문제"
-      actions={[
-        { label: '다시 시도', primary: true, onClick: onRetry },
-        { label: '타이틀로', onClick: onLeave },
-      ]}
     />
   )
 }
@@ -291,7 +280,7 @@ function Notebook({ gameId, daughter, face, subjects, firstId }) {
       {source.isLoading && <Loading />}
       {source.isError && !source.data && (
         <div data-note-control="">
-          <LoadProblem onRetry={source.refetch} onLeave={() => navigate('/title')} />
+          <ConnectionDialog onRetry={source.refetch} />
         </div>
       )}
       {deleting && (
@@ -317,7 +306,7 @@ function KeptCard({ card, failed, onDelete }) {
   return (
     <div className={blockStyles.questions}>
       <QuestionRow item={{ question: card.term, core: card.meaning }}>
-        {card.source?.locator && <span className={blockStyles.source}>{card.source.locator}</span>}
+        {card.source?.locator && <span className={blockStyles.source}>{locatorText(card.source.locator)}</span>}
         <span className={styles.cardSubject}>{card.subject}</span>
         <button type="button" className={styles.cardDelete} onClick={onDelete}>
           삭제

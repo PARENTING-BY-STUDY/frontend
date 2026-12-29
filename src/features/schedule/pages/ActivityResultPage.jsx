@@ -3,6 +3,7 @@ import { Navigate, useLocation, useNavigate, useSearchParams } from 'react-route
 import Button from '../../../components/Button'
 import Daughter from '../../../components/Daughter'
 import DeltaRows from '../../../components/DeltaRows'
+import ConnectionDialog from '../../../components/ConnectionDialog'
 import Dialog from '../../../components/Dialog'
 import Icon from '../../../components/Icon'
 import Loading from '../../../components/Loading'
@@ -41,7 +42,6 @@ function lineOf({ activityType, marks, keptCount }) {
 }
 
 export default function ActivityResultPage() {
-  const navigate = useNavigate()
   const { state } = useLocation()
   const [params] = useSearchParams()
   const slotId = params.get('slot')
@@ -55,15 +55,7 @@ export default function ActivityResultPage() {
       if (error) refetch()
       if (slot.error) slot.refetch()
     }
-    return (
-      <Dialog
-        title="연결 문제"
-        actions={[
-          { label: '다시 시도', primary: true, onClick: retry },
-          { label: '타이틀로', onClick: () => navigate('/title') },
-        ]}
-      />
-    )
+    return <ConnectionDialog onRetry={retry} />
   }
   if (isLoading || !game || (!state && !slot.data)) return <Loading />
 

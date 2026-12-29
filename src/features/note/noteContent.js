@@ -1,3 +1,4 @@
+import { locatorText } from '../../utils/locator'
 import { readLayout } from './noteLayout'
 
 // 노트 칸의 content(문자열)를 그리기 쉬운 모양으로 바꾼다.
@@ -131,11 +132,8 @@ const PARSERS = {
   SUMMARY: (content) => ({ kind: 'summary', text: linesOf(content).join(' ') }),
 }
 
-// 'p.3'은 시안처럼 '3쪽'으로 쓴다.
-const pageName = (locator) => locator.replace(/^p\.?\s*(\d+(?:\s*[-~]\s*\d+)?)$/i, '$1쪽')
-
 function sourceOf(sources = []) {
-  const pages = [...new Set(sources.map(({ locator }) => locator).filter(Boolean).map(pageName))]
+  const pages = [...new Set(sources.map(({ locator }) => locator).filter(Boolean).map(locatorText))]
   const excerpts = sources.map(({ evidenceExcerpt }) => evidenceExcerpt).filter(Boolean)
   return pages.length > 0 ? { page: pages.join(', '), excerpt: excerpts.join(' ') } : null
 }

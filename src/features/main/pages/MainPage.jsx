@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Navigate, useNavigate } from 'react-router'
 import Button from '../../../components/Button'
 import Daughter from '../../../components/Daughter'
-import Dialog from '../../../components/Dialog'
+import ConnectionDialog from '../../../components/ConnectionDialog'
 import Icon from '../../../components/Icon'
 import Loading from '../../../components/Loading'
 import RetryNotice from '../../../components/RetryNotice'
@@ -45,20 +45,11 @@ function lineOf({ candidate, postponed, unread, emotion }) {
 
 export default function MainPage() {
   const { gameId, game, noGame, isLoading, error, refetch } = useGame()
-  const navigate = useNavigate()
 
   if (isLoading) return <Loading />
   if (noGame) return <Navigate to="/title" replace />
   if (error && !game) {
-    return (
-      <Dialog
-        title="연결 문제"
-        actions={[
-          { label: '다시 시도', primary: true, onClick: refetch },
-          { label: '타이틀로', onClick: () => navigate('/title') },
-        ]}
-      />
-    )
+    return <ConnectionDialog onRetry={refetch} />
   }
   if (game.ending) return <Navigate to="/ending" replace state={{ gameId }} />
   if (game.runaway) return <Navigate to="/runaway" replace />
