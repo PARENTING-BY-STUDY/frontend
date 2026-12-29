@@ -1,0 +1,265 @@
+.screen {
+  --calendar-band: #b86b6b;
+  --tag: #efe2c2;
+  --tag-hole: #7b6550;
+  --tag-ring: #b89a6a;
+  --gold-shade: #3b2615;
+
+  position: absolute;
+  inset: 0;
+}
+
+.screen .hud {
+  position: absolute;
+  transition:
+    opacity var(--dur-base) 1.05s,
+    transform var(--dur-base);
+}
+
+.open .hud {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-base);
+}
+
+.hud:disabled {
+  filter: grayscale(0.7) brightness(0.8);
+  cursor: not-allowed;
+}
+
+/* 벽에 건 달력 */
+.calendar {
+  left: 69px;
+  top: 0;
+  width: 267px;
+  height: 255px;
+  padding: 0;
+  border: 0;
+  background: var(--paper);
+  box-shadow: 0 15px 27px #0006;
+  color: var(--ink);
+  text-align: center;
+  transform: rotate(-2deg);
+  clip-path: polygon(
+    0 0, 100% 0, 100% 94%, 92% 100%, 84% 95%, 74% 100%, 64% 95%, 54% 100%, 44% 95%, 34% 100%,
+    24% 95%, 14% 100%, 6% 95%, 0 100%
+  );
+}
+
+.year {
+  display: block;
+  border-bottom: 4.5px dotted var(--paper);
+  background: var(--calendar-band);
+  color: var(--on-gold);
+  font: var(--fw-extrabold) var(--fs-md) / 51px var(--font-title);
+  letter-spacing: 3px;
+}
+
+.month {
+  display: block;
+  margin-top: 15px;
+  font: var(--fw-extrabold) var(--fs-6xl) / 1 var(--font-title);
+}
+
+.month small {
+  font-size: var(--fs-22);
+}
+
+/* 이름 꼬리표 = 기록장 열기 */
+.nameTag {
+  left: 318px;
+  top: 225px;
+  width: 225px;
+  padding: 15px 18px 15px 45px;
+  border: 0;
+  border-radius: 6px 21px 21px 6px;
+  background: var(--tag);
+  box-shadow: 0 9px 18px #0005;
+  color: var(--ink);
+  line-height: 1.25;
+  text-align: left;
+  transform: rotate(7deg);
+}
+
+.nameTag:hover {
+  filter: brightness(1.06);
+}
+
+.nameTag::before {
+  content: '';
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  width: 15px;
+  height: 15px;
+  margin-top: -7.5px;
+  border-radius: var(--radius-round);
+  background: var(--tag-hole);
+  box-shadow:
+    0 0 0 4.5px var(--tag),
+    0 0 0 6px var(--tag-ring);
+}
+
+.nameTag b {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font: var(--fw-extrabold) var(--fs-2xl) var(--font-title);
+}
+
+.age {
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+}
+
+/* 금화 */
+.screen .gold {
+  position: absolute;
+  top: 21px;
+  right: 216px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 78px;
+  color: var(--on-gold);
+  font: var(--fw-extrabold) var(--fs-2xl) var(--font-number);
+  text-shadow:
+    0 1.5px 0 var(--gold-shade),
+    0 0 7.5px var(--gold-shade),
+    0 0 3px #000;
+}
+
+.gold .goldIcon {
+  width: 57px;
+  height: 57px;
+  filter: drop-shadow(0 3px 4.5px #0006);
+}
+
+/* 오른쪽 메뉴 */
+.menu {
+  top: 117px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.peg {
+  display: grid;
+  place-items: center;
+  width: 78px;
+  height: 78px;
+  padding: 0;
+  border: 3px solid var(--knob-line);
+  border-radius: var(--radius-round);
+  background: radial-gradient(
+    circle at 35% 30%,
+    var(--wood-light),
+    var(--wood) 70%,
+    var(--wood-dark)
+  );
+  box-shadow: var(--shadow-object);
+}
+
+.peg:hover {
+  filter: brightness(1.12);
+}
+
+.peg:hover,
+.peg:focus-visible {
+  z-index: 3;
+}
+
+.peg[aria-disabled] {
+  cursor: default;
+}
+
+/* 이름은 아래 버튼에 가리지 않게 왼쪽에 띄운다. */
+.menu .peg::after {
+  top: 50%;
+  right: calc(100% + 15px);
+  left: auto;
+  transform: translateY(-50%);
+}
+
+.peg .pegIcon {
+  width: 51px;
+  height: 51px;
+}
+
+/* 바닥에 놓인 정리 노트 */
+.notebook {
+  right: 321px;
+  bottom: 33px;
+  width: 252px;
+  height: 198px;
+  padding: 0;
+  border: 0;
+  background: url('../../../assets/images/props/BK-05.webp') center / 100% 100% no-repeat;
+  filter: drop-shadow(0 12px 15px #0005);
+}
+
+.fresh {
+  animation: bob 2.4s ease-in-out infinite;
+}
+
+@keyframes bob {
+  50% {
+    transform: rotate(-4deg) translateY(-9px);
+  }
+}
+
+.dot {
+  position: absolute;
+  top: 3px;
+  right: 36px;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-round);
+  background: var(--wax);
+  box-shadow: 0 0 0 4.5px #fff8;
+}
+
+/* 이번 달 편성 족자 */
+.scroll {
+  right: 45px;
+  bottom: 39px;
+  width: 204px;
+  height: 258px;
+  padding: 0;
+  border: 0;
+  background: url('../../../assets/images/props/PA-04.webp') center / 100% 100% no-repeat;
+  color: var(--ink);
+  filter: drop-shadow(0 12px 15px #0005);
+}
+
+.scrollText {
+  position: absolute;
+  inset: 51px 24px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font: var(--fw-extrabold) var(--fs-md) var(--font-title);
+}
+
+.scrollText small {
+  color: var(--ink-2);
+  font: var(--fw-regular) var(--fs-xs) var(--font-body);
+}
+
+.waiting {
+  position: absolute;
+  left: 1350px;
+  top: 840px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.waiting .retry {
+  color: var(--ink);
+}
