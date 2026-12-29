@@ -115,5 +115,7 @@
   --sign-line: #6e4527; --sign-field: #fffaf0; --sign-field-ink: #2d2117; --sign-placeholder: #8a7660; --sign-focus: #2f7a5b; --sign-ring: #9fd6bb;
   --sign-msg: #ffb4a8; --sign-msg-strong: #ff5a4a; --sign-go-hi: #d0574f; --sign-go: #9a2b28; --sign-go-edge: #5a1a18;
   --social: #f4e7c8; --social-ink: #4a3826;
+  --pen: #2f3a5a; --answer-ink: #2f3f63; --hint-paper: #fffbe9; --news: #fff3d6; --news-line: #e3c97a;  /* 손글씨 잉크·힌트 쪽지·마을 소식 */
+  --on-mint: #ffffff; --book-blue: #3d4f6e; --book-green: #3f5e45;  /* 민트 배지 글자·책등 */
   color-scheme: light;
 }
