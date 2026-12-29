@@ -4,7 +4,7 @@
   overflow: hidden;
 }
 
-/* 창이 16:9가 아닐 때 무대 밖 여백을 채우는 배경 */
+/* 창 비율이 무대와 다를 때 무대 밖 여백을 채우는 배경 */
 .backdrop {
   position: absolute;
   inset: calc(var(--space-40) * -1);
@@ -19,6 +19,6 @@
   width: var(--size-stage-width);
   height: var(--size-stage-height);
   overflow: hidden;
-  background: var(--wood-dark);
+  background: var(--stage-bg);
   box-shadow: var(--shadow-stage);
 }

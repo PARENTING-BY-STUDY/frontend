@@ -1,9 +1,10 @@
-/* 1920x1080 무대 기준 디자인 토큰. 원칙은 design/DESIGN.md 참고 */
+/* 1920x1140 무대 기준 디자인 토큰. 원칙은 design/DESIGN.md 참고 */
 :root {
   /* primitives */
   --font-body: 'Gowun Batang', serif;
   --font-title: 'Nanum Myeongjo', serif;
   --font-number: 'Nanum Myeongjo', serif;
+  --font-hand: 'Nanum Pen Script', cursive;
   --fw-regular: 400;
   --fw-bold: 700;
   --fw-extrabold: 800;
@@ -18,6 +19,23 @@
   --fs-4xl: 48px;
   --fs-5xl: 72px;
   --fs-6xl: 96px;
+  --fs-9: 13.5px;
+  --fs-11: 16.5px;
+  --fs-15: 22.5px;
+  --fs-17: 25.5px;
+  --fs-19: 28.5px;
+  --fs-21: 31.5px;
+  --fs-22: 33px;
+  --fs-23: 34.5px;
+  --fs-25: 37.5px;
+  --fs-26: 39px;
+  --fs-28: 42px;
+  --fs-30: 45px;
+  --fs-34: 51px;
+  --fs-36: 54px;
+  --fs-40: 60px;
+  --fs-44: 66px;
+  --fs-110: 165px;
   --lh-tight: 1.2;
   --lh-normal: 1.5;
   --lh-relaxed: 1.7;
@@ -44,7 +62,7 @@
   --radius-pill: 999px;
   --radius-round: 50%;
   --size-stage-width: 1920px;
-  --size-stage-height: 1080px;
+  --size-stage-height: 1140px;
   --size-icon-sm: 36px;
   --size-icon-md: 60px;
   --size-icon-lg: 96px;
@@ -91,5 +109,10 @@
   --grade-s: #c99a45; --grade-a: #8fd3bf; --grade-b: #2f63c4; --grade-c: #7b6550; --grade-d: #8a4b12; --grade-e: #6b5a48; --grade-f: #4d4650;  /* 등급 */
   --overlay: rgba(43,29,19,0.62); --hatch: rgba(0,0,0,0.15);  /* 기타 */
   --backdrop: #22170f; --overlay-soft: rgba(40,26,12,0.12); --on-gold: #fff8ea;  /* 무대 밖·로딩·금색 버튼 글자 */
+  --stage-bg: #3a2616; --knob-line: #d2a95a; --hatch-line: #9c8463; --dialog-overlay: #0007; --retry: #b3261e;  /* 무대·원형 버튼·빗금 칸·대화상자·다시 시도 */
+  --wall: #e8d9c4; --sign-title: #fff4dc; --sign-title-sub: #fbe9c6; --sign-text: #fff4dc; --sign-label: #fff1d2; --sign-shade: #4a2c16;  /* 집 벽·나무 팻말 */
+  --sign-line: #6e4527; --sign-field: #fffaf0; --sign-field-ink: #2d2117; --sign-placeholder: #8a7660; --sign-focus: #2f7a5b; --sign-ring: #9fd6bb;
+  --sign-msg: #ffb4a8; --sign-msg-strong: #ff5a4a; --sign-go-hi: #d0574f; --sign-go: #9a2b28; --sign-go-edge: #5a1a18;
+  --social: #f4e7c8; --social-ink: #4a3826;
   color-scheme: light;
 }
