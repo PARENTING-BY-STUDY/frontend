@@ -1,0 +1,84 @@
+.banner {
+  position: absolute;
+  left: 960px;
+  top: 39px;
+  padding: var(--space-12) 69px;
+  background: linear-gradient(180deg, var(--fest-banner, #b8463f), var(--fest-red, #8a2626));
+  color: var(--fest-cream, #fbe7d8);
+  font: var(--fw-extrabold) var(--fs-4xl) var(--font-title);
+  white-space: nowrap;
+  clip-path: polygon(0 0, 100% 0, 96% 50%, 100% 100%, 0 100%, 4% 50%);
+  transform: translateX(-50%);
+}
+
+.events {
+  position: absolute;
+  left: 495px;
+  top: 225px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-16);
+  width: 960px;
+}
+
+.event {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-4) var(--space-14);
+  align-items: center;
+  padding: var(--space-16) 27px;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, var(--sign-field), var(--paper));
+  box-shadow: var(--shadow-lift);
+  text-align: left;
+  transition: transform var(--dur-base);
+}
+
+.event:hover:not(:disabled) {
+  transform: translateY(-6px);
+}
+
+.event:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.event b {
+  font: var(--fw-extrabold) var(--fs-xl) var(--font-title);
+}
+
+.event small {
+  color: var(--ink-2);
+}
+
+.icon {
+  grid-row: span 2;
+  width: 117px;
+  height: 117px;
+}
+
+.grade {
+  position: absolute;
+  right: -15px;
+  top: -15px;
+  width: 63px;
+  height: 63px;
+  font-size: var(--fs-xl);
+}
+
+.status {
+  color: var(--wax);
+  font: var(--fw-extrabold) var(--fs-sm) var(--font-title);
+}
+
+.row {
+  position: absolute;
+  left: 495px;
+  top: 840px;
+  display: flex;
+  justify-content: center;
+  gap: var(--space-10);
+  width: 960px;
+}
