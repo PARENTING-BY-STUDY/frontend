@@ -1,0 +1,41 @@
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: grid;
+  place-items: center;
+  background: var(--overlay);
+}
+
+.card {
+  width: 600px;
+  padding: var(--space-24);
+  border-radius: var(--radius-md);
+  background: radial-gradient(
+    ellipse at 50% 40%,
+    var(--paper-hi) 30%,
+    var(--paper) 65%,
+    var(--paper-2)
+  );
+  box-shadow: var(--shadow-paper);
+  text-align: center;
+}
+
+.title {
+  margin-bottom: var(--space-10);
+  font-size: var(--fs-2xl);
+}
+
+.warning {
+  margin: 0;
+  color: var(--bad);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-bold);
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-10);
+  margin-top: var(--space-16);
+}

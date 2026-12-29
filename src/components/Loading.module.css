@@ -1,0 +1,20 @@
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-toast);
+  display: grid;
+  place-items: center;
+  background: var(--overlay-soft);
+}
+
+.icon {
+  width: var(--size-icon-xl);
+  height: var(--size-icon-xl);
+  animation: spin 1.4s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

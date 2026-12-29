@@ -1,0 +1,95 @@
+/* 1920x1080 무대 기준 디자인 토큰. 원칙은 design/DESIGN.md 참고 */
+:root {
+  /* primitives */
+  --font-body: 'Gowun Batang', serif;
+  --font-title: 'Nanum Myeongjo', serif;
+  --font-number: 'Nanum Myeongjo', serif;
+  --fw-regular: 400;
+  --fw-bold: 700;
+  --fw-extrabold: 800;
+  --fs-2xs: 15px;
+  --fs-xs: 18px;
+  --fs-sm: 19.5px;
+  --fs-md: 21px;
+  --fs-lg: 24px;
+  --fs-xl: 27px;
+  --fs-2xl: 30px;
+  --fs-3xl: 36px;
+  --fs-4xl: 48px;
+  --fs-5xl: 72px;
+  --fs-6xl: 96px;
+  --lh-tight: 1.2;
+  --lh-normal: 1.5;
+  --lh-relaxed: 1.7;
+  --space-2: 3px;
+  --space-4: 6px;
+  --space-6: 9px;
+  --space-8: 12px;
+  --space-10: 15px;
+  --space-12: 18px;
+  --space-14: 21px;
+  --space-16: 24px;
+  --space-20: 30px;
+  --space-24: 36px;
+  --space-28: 42px;
+  --space-32: 48px;
+  --space-40: 60px;
+  --space-48: 72px;
+  --space-64: 96px;
+  --radius-xs: 4.5px;
+  --radius-sm: 6px;
+  --radius-md: 9px;
+  --radius-lg: 12px;
+  --radius-xl: 18px;
+  --radius-pill: 999px;
+  --radius-round: 50%;
+  --size-stage-width: 1920px;
+  --size-stage-height: 1080px;
+  --size-icon-sm: 36px;
+  --size-icon-md: 60px;
+  --size-icon-lg: 96px;
+  --size-icon-xl: 144px;
+  --size-control-sm: 48px;
+  --size-control-md: 60px;
+  --size-control-lg: 72px;
+  --size-daughter-age-1: 60%;
+  --size-daughter-age-2: 75%;
+  --size-daughter-age-3: 90%;
+  --shadow-paper: 0 6px 0 #0002, 0 18px 45px #0005;
+  --shadow-object: 0 9px 18px #0005;
+  --shadow-lift: 0 15px 30px #0006;
+  --shadow-stage: 0 15px 60px #000a;
+  --shadow-inset-gold: inset 0 0 0 4.5px #c99a45;
+  --border-width-thin: 1.5px;
+  --border-width-md: 3px;
+  --border-width-thick: 4.5px;
+  --border-style-hatch: dashed;
+  --opacity-disabled: 0.55;
+  --opacity-muted: 0.7;
+  --ease-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-stamp: cubic-bezier(0.3, 1.6, 0.5, 1);
+  --dur-fast: 120ms;
+  --dur-base: 220ms;
+  --dur-slow: 400ms;
+  --dur-page: 600ms;
+  --dur-day-fill: 90ms;
+  --z-stage: 0;
+  --z-object: 5;
+  --z-panel: 10;
+  --z-modal: 20;
+  --z-header: 30;
+  --z-toast: 40;
+  /* colors */
+  --wood: #5a3a22; --wood-dark: #3f2716; --wood-light: #7a5233; --leather: #6e2430; --leather-dark: #4d1820;  /* 나무·가죽 */
+  --paper: #f6ead0; --paper-2: #ecdcb7; --paper-hi: #fbf3e0; --paper-line: #dcc59a;  /* 종이 */
+  --ink: #3b2a1c; --ink-2: #7b6550; --on-dark: #f3e6cf;  /* 글자 */
+  --gold: #c99a45; --gold-dark: #8f6a2a; --gold-light: #f6d88a; --mint: #8fd3bf; --mint-soft: #d7f1e8; --mint-dark: #3fae90; --wax: #b3332f;  /* 금장·포인트 */
+  --stat-love: #c2304f; --stat-know: #2f63c4; --stat-logic: #6b4bb5; --stat-quick: #d07a1f; --stat-sense: #2d7d4f; --stat-stress: #4d4650;  /* 스탯 */
+  --act-edu: #2f63c4; --act-job: #8a4b12; --act-rest: #2d7d4f;  /* 행동 */
+  --mood-happy: #c2304f; --mood-normal: #7a6a3a; --mood-sad: #4d4650; --mood-angry: #b3332f;  /* 감정 상태 */
+  --good: #2d7d4f; --bad: #c64c4c; --locked: #8a7a66;  /* 결과 */
+  --grade-s: #c99a45; --grade-a: #8fd3bf; --grade-b: #2f63c4; --grade-c: #7b6550; --grade-d: #8a4b12; --grade-e: #6b5a48; --grade-f: #4d4650;  /* 등급 */
+  --overlay: rgba(43,29,19,0.62); --hatch: rgba(0,0,0,0.15);  /* 기타 */
+  --backdrop: #22170f; --overlay-soft: rgba(40,26,12,0.12); --on-gold: #fff8ea;  /* 무대 밖·로딩·금색 버튼 글자 */
+  color-scheme: light;
+}

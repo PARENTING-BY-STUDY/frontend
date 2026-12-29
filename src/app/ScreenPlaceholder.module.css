@@ -1,0 +1,54 @@
+.screen {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(var(--overlay), var(--overlay)),
+    url('../assets/images/backgrounds/BG-04.webp') center / cover;
+}
+
+.paper {
+  width: 1440px;
+  padding: var(--space-40);
+  border-radius: var(--radius-md);
+  background: var(--paper);
+  box-shadow: var(--shadow-paper);
+}
+
+.title {
+  margin-bottom: var(--space-24);
+  font-size: var(--fs-4xl);
+}
+
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-8) 0;
+  border-bottom: var(--border-width-thin) solid var(--paper-line);
+}
+
+.link {
+  padding: var(--space-4) var(--space-12);
+  border: var(--border-width-thin) solid var(--gold-dark);
+  border-radius: var(--radius-pill);
+  color: var(--ink);
+  font-size: var(--fs-md);
+  text-decoration: none;
+}
+
+.link:hover {
+  background: var(--mint-soft);
+}
+
+.link[aria-current='page'] {
+  background: var(--gold);
+}
+
+.parts {
+  display: flex;
+  gap: var(--space-10);
+  margin-top: var(--space-24);
+}
