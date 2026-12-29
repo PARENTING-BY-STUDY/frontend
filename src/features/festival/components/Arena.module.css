@@ -1,0 +1,9 @@
+.arena {
+  position: absolute;
+  inset: 0;
+  background: url('../../../assets/images/backgrounds/BG-32.webp') center / cover;
+}
+
+.podium {
+  background-image: url('../../../assets/images/backgrounds/BG-33.webp');
+}

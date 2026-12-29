@@ -1,6 +1,7 @@
-import ScreenPlaceholder from '../../../app/ScreenPlaceholder'
+import { getWordPuzzle } from '../api/festivalApi'
+import MatchScreen from '../components/MatchScreen'
+import WordPuzzlePlay from '../components/WordPuzzlePlay'
 
-// 임시 화면
 export default function WordPuzzlePage() {
-  return <ScreenPlaceholder code="E5" name="워드 퍼즐" />
+  return <MatchScreen eventType="WORD_PUZZLE" getContent={getWordPuzzle} Play={WordPuzzlePlay} />
 }

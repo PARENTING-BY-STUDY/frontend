@@ -1,6 +1,7 @@
-import ScreenPlaceholder from '../../../app/ScreenPlaceholder'
+import { getSpeedBingo } from '../api/festivalApi'
+import MatchScreen from '../components/MatchScreen'
+import SpeedBingoPlay from '../components/SpeedBingoPlay'
 
-// 임시 화면
 export default function SpeedBingoPage() {
-  return <ScreenPlaceholder code="E2" name="스피드 빙고" />
+  return <MatchScreen eventType="SPEED_BINGO" getContent={getSpeedBingo} Play={SpeedBingoPlay} />
 }
