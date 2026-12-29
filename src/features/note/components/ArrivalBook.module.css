@@ -1,0 +1,159 @@
+.book {
+  --crease: #5a1f1c;
+
+  position: absolute;
+  left: 75px;
+  top: 109.5px;
+  width: 1320px;
+  height: 919.5px;
+  padding: 0;
+  border: 0;
+  background: none;
+  perspective: 18000px;
+  transform: translateY(-1500px);
+  animation:
+    drop 0.7s cubic-bezier(0.55, 0, 1, 0.45) 0.15s forwards,
+    thud 0.3s ease-out 0.85s;
+}
+
+@keyframes drop {
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes thud {
+  0% {
+    transform: translateY(0) scaleY(0.96);
+  }
+
+  40% {
+    transform: translateY(-12px);
+  }
+
+  100% {
+    transform: none;
+  }
+}
+
+.shadow {
+  position: absolute;
+  right: 15px;
+  bottom: -36px;
+  left: 690px;
+  height: 36px;
+  border-radius: var(--radius-round);
+  background: #0007;
+  filter: blur(12px);
+}
+
+.flipping .shadow {
+  left: 15px;
+}
+
+.base {
+  position: absolute;
+  left: 660px;
+  top: 0;
+  width: 660px;
+  height: 919.5px;
+  background: url('../../../assets/images/props/BK-02.webp') -660px 0 / 1320px 919.5px no-repeat;
+}
+
+.book:not(.flipping) :is(.base, .leaf) {
+  visibility: hidden;
+}
+
+.leaf,
+.cover {
+  position: absolute;
+  left: 660px;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+}
+
+.leaf {
+  top: 18px;
+  z-index: var(--resting);
+  width: 597px;
+  height: 868.5px;
+}
+
+.cover {
+  top: 0;
+  z-index: 150;
+  width: 660px;
+  height: 919.5px;
+}
+
+.leaf i,
+.cover i {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+
+/* 속지 앞뒤는 펼친 책 그림에서 종이 부분만 잘라 쓴다. */
+.leaf .front {
+  background: url('../../../assets/images/props/BK-02.webp') -660px -18px / 1320px 919.5px no-repeat;
+  mask: url('../../../assets/images/props/page-front-mask.png') 0 0 / 100% 100% no-repeat;
+}
+
+.leaf .back {
+  background: url('../../../assets/images/props/BK-02.webp') -63px -18px / 1320px 919.5px no-repeat;
+  mask: url('../../../assets/images/props/page-back-mask.png') 0 0 / 100% 100% no-repeat;
+  transform: rotateY(180deg);
+}
+
+.cover .front {
+  background: url('../../../assets/images/props/BK-01.webp') -6.15px -3.15px / 669.3px 954.15px
+    no-repeat;
+}
+
+.cover .front::before {
+  content: '';
+  position: absolute;
+  left: -4.5px;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: var(--crease);
+}
+
+.cover .back {
+  background: url('../../../assets/images/props/BK-02.webp') 0 0 / 1320px 919.5px no-repeat;
+  transform: rotateY(180deg);
+}
+
+.flipping .cover {
+  z-index: 199;
+  animation: flip 0.5s var(--ease-soft) forwards;
+}
+
+.flipping .leaf {
+  z-index: var(--turned);
+  transition: z-index 0s var(--delay);
+  animation: flip 0.35s ease-in-out var(--delay) forwards;
+}
+
+.flipping .leaf i {
+  animation: shade 0.35s linear var(--delay);
+}
+
+@keyframes flip {
+  to {
+    transform: rotateY(-180deg);
+  }
+}
+
+@keyframes shade {
+  0%,
+  100% {
+    filter: none;
+  }
+
+  12%,
+  88% {
+    filter: brightness(0.9);
+  }
+}

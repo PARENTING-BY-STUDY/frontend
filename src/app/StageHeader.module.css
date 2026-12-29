@@ -1,0 +1,29 @@
+.header {
+  position: absolute;
+  top: var(--space-14);
+  right: var(--space-16);
+  z-index: var(--z-header);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-8);
+}
+
+.sound {
+  position: relative;
+}
+
+/* 개발 도구라 게임 화면의 색·글꼴 토큰을 쓰지 않는다. */
+.debug {
+  position: absolute;
+  top: calc(100% + var(--space-8));
+  right: 0;
+  padding: 9px 15px;
+  border: 1.5px solid #3a404c;
+  border-radius: 9px;
+  background: #17191e;
+  color: #e6e9ef;
+  font:
+    700 16.5px / 1 system-ui,
+    sans-serif;
+  letter-spacing: 0.08em;
+}

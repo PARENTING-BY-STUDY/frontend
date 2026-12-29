@@ -1,0 +1,92 @@
+.stage {
+  --spot-hi: #3a2616;
+  --spot-low: #120a05;
+  --blank: #f3e6c8;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 30%, var(--spot-hi), var(--spot-low));
+}
+
+.stage.art {
+  background: center / cover no-repeat;
+}
+
+.curtain {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 5;
+  width: 50%;
+  background: url('../../../assets/images/props/CT-01.webp') 50% 0 / cover no-repeat;
+  transition: transform 1.4s var(--ease-soft);
+}
+
+.left {
+  left: 0;
+}
+
+.right {
+  right: 0;
+  transform: scaleX(-1);
+}
+
+.open .left {
+  transform: translateX(-100%);
+}
+
+.open .right {
+  transform: translateX(100%) scaleX(-1);
+}
+
+.missing {
+  position: absolute;
+  left: 210px;
+  top: 105px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 930px;
+  height: 690px;
+  border: var(--border-width-md) dashed var(--hatch-line);
+  border-radius: var(--radius-md);
+  background: var(--blank) repeating-linear-gradient(135deg, var(--hatch) 0 12px, transparent 12px 24px);
+  color: var(--ink-2);
+  font: var(--fw-extrabold) var(--fs-2xs) / 1.2 var(--font-title);
+  text-align: center;
+}
+
+.missing b {
+  color: var(--ink);
+  font-size: var(--fs-md);
+}
+
+.stage .caption {
+  position: absolute;
+  left: 210px;
+  top: 825px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  width: 930px;
+  padding: var(--space-16) 33px;
+}
+
+.art .caption {
+  left: auto;
+  right: 60px;
+  top: auto;
+  bottom: 60px;
+  width: auto;
+  max-width: 960px;
+}
+
+.caption h2 {
+  flex: 1;
+  font-size: var(--fs-4xl);
+}
+
+.art .caption h2 {
+  white-space: nowrap;
+}

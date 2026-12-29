@@ -1,0 +1,15 @@
+.rival {
+  position: absolute;
+  left: 1387.5px;
+  top: 222px;
+  width: 600px;
+  height: 900px;
+  pointer-events: none;
+}
+
+.rival img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 100%;
+}

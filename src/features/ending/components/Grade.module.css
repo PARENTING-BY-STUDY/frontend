@@ -1,0 +1,10 @@
+.grade {
+  display: inline-grid;
+  place-items: center;
+  width: 69px;
+  height: 69px;
+  border-radius: var(--radius-round);
+  box-shadow: var(--shadow-object);
+  color: var(--on-mint);
+  font: var(--fw-extrabold) var(--fs-2xl) var(--font-title);
+}

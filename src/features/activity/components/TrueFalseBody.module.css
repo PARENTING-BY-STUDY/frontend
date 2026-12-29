@@ -1,0 +1,36 @@
+.choices {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-24);
+  margin-top: var(--space-10);
+}
+
+.choices button {
+  width: 300px;
+  height: 255px;
+  border: var(--border-width-thin) solid color-mix(in srgb, var(--gold-dark) 35%, transparent);
+  border-radius: var(--radius-xl);
+  background: color-mix(in srgb, var(--on-gold) 12%, transparent);
+  font: var(--fw-extrabold) var(--fs-110) / 1 var(--font-title);
+}
+
+.choices button:disabled {
+  cursor: default;
+}
+
+.choices button:hover:not(:disabled) {
+  transform: translateY(-4.5px);
+}
+
+.choices .yes {
+  color: var(--good);
+}
+
+.choices .no {
+  color: var(--bad);
+}
+
+.choices .picked {
+  outline: 6px solid var(--mint);
+  outline-offset: 4.5px;
+}

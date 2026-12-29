@@ -1,0 +1,33 @@
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-6);
+  margin: calc(var(--space-6) * -1) 0 var(--space-6);
+}
+
+.bar button {
+  min-width: 54px;
+  height: 48px;
+  padding: 0 var(--space-8);
+  border: var(--border-width-thin) solid var(--paper-line);
+  border-radius: var(--radius-sm);
+  background: var(--sign-field);
+  font-weight: var(--fw-bold);
+}
+
+.bar .font {
+  font-size: var(--fs-xl);
+}
+
+.bar button[aria-pressed='true'] {
+  border-color: var(--mint-dark);
+  background: var(--mint-soft);
+}
+
+.size {
+  min-width: 54px;
+  color: var(--ink-2);
+  font: var(--fw-bold) var(--fs-xs) var(--font-number);
+  text-align: center;
+}

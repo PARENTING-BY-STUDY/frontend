@@ -1,0 +1,151 @@
+import { useEffect, useEffectEvent, useState } from 'react'
+import Icon from '../../../components/Icon'
+import RetryNotice from '../../../components/RetryNotice'
+import { strikeSpeedBell } from '../api/festivalApi'
+import { openRound } from '../api/matchProgressMock'
+import { useMatchPlay } from '../hooks/useMatch'
+import MatchFrame from './MatchFrame'
+import { pace } from '../../../store/paceStore'
+import styles from './SpeedBellPlay.module.css'
+
+const OPENING = { mine: '종은 내가 먼저 친다.', theirs: '손이 느리면 끝이야.', delay: 300 }
+const LIMIT_MS = 3000
+const SHOW_MS = 900
+const LAST_MS = 600
+const RING_MS = 150
+
+// 점수가 어떻게 바뀌었는지로 이번 카드의 결과를 읽는다.
+function readResult(before, { myScore, opponentScore }) {
+  if (myScore > before.my) return { text: '딩!', good: true }
+  if (myScore < before.my) return { text: '오타격', good: false }
+  if (opponentScore > before.opponent) {
+    return { text: '상대가 먼저!', good: false, theirs: '딩! 내가 먼저야.' }
+  }
+  if (opponentScore < before.opponent) {
+    return { text: '상대 오타격', good: true, theirs: '앗, 손이 미끄러졌어.' }
+  }
+  return null
+}
+
+export default function SpeedBellPlay({ match }) {
+  const { content, contentAt, ids } = match
+  const { roundId, roundNo, totalRounds, visibleCards } = content
+  const play = useMatchPlay({ match, submit: strikeSpeedBell, opening: OPENING })
+  // 이번 카드에 보낸 답과 결과. at이 지금 조회와 다르면 지난 카드의 것이다.
+  const [turn, setTurn] = useState({ at: null })
+  const [ringing, setRinging] = useState(false)
+
+  const question = visibleCards.find(({ type }) => type === 'QUESTION')
+  const answer = visibleCards.find(({ type }) => type === 'ANSWER')
+  const now = turn.at === contentAt ? turn : { at: contentAt }
+  const before = { my: content.myScore, opponent: content.opponentScore }
+  const score = now.score ?? before
+
+  const handleAnswered = (action) => (response) => {
+    const result = readResult(before, response)
+    const leftMs = Math.max(0, openRound(ids.matchId, roundId) + LIMIT_MS - Date.now())
+    setTurn({
+      at: contentAt,
+      action,
+      result,
+      score: { my: response.myScore, opponent: response.opponentScore },
+    })
+    if (result?.theirs) play.say({ theirs: result.theirs })
+
+    // 종을 쳤으면 3초가 찰 때까지, 안 쳤으면 결과를 읽을 만큼 보여 준다.
+    const showMs = action === 'STRIKE' ? leftMs : result ? pace(SHOW_MS) : 0
+    if (response.match.winner) play.finish(response, Math.max(pace(LAST_MS), showMs))
+    else play.after(match.reload, showMs)
+  }
+
+  const send = (action) => {
+    if (now.action || play.ended) return
+    setTurn({ at: contentAt, action })
+    play.answer(
+      {
+        roundId,
+        cardId: answer.cardId,
+        action,
+        elapsedMs: Date.now() - openRound(ids.matchId, roundId),
+      },
+      handleAnswered(action),
+    )
+  }
+
+  const strike = () => {
+    if (now.action || play.ended) return
+    setRinging(true)
+    play.after(() => setRinging(false), pace(RING_MS))
+    send('STRIKE')
+  }
+
+  const pass = useEffectEvent(() => send('PASS'))
+  useEffect(() => {
+    const leftMs = openRound(ids.matchId, roundId) + LIMIT_MS - Date.now()
+    const timer = setTimeout(() => pass(), Math.max(0, leftMs))
+    return () => clearTimeout(timer)
+  }, [contentAt, ids.matchId, roundId])
+
+  // 스페이스로도 종을 친다. 대화상자가 열려 있으면 그쪽 조작을 따른다.
+  const handleKeyDown = useEffectEvent((event) => {
+    if (event.code !== 'Space' || document.querySelector('[role="dialog"]')) return
+    event.preventDefault()
+    if (!event.repeat) strike()
+  })
+  useEffect(() => {
+    const listen = (event) => handleKeyDown(event)
+    document.addEventListener('keydown', listen)
+    return () => document.removeEventListener('keydown', listen)
+  }, [])
+
+  return (
+    <MatchFrame
+      eventType="SPEED_BELL"
+      match={match}
+      play={play}
+      score={score}
+      counter={`${roundNo} / ${totalRounds}`}
+    >
+      <div className={styles.cards}>
+        <div className={`${styles.card} ${styles.question}`}>{question?.text}</div>
+        <FlipCard text={answer?.text} turnKey={contentAt} />
+      </div>
+      <button
+        type="button"
+        className={ringing ? `${styles.bell} ${styles.ringing}` : styles.bell}
+        aria-label="종 치기"
+        onClick={strike}
+      >
+        <Icon id="IC-42" className={styles.bellIcon} />
+      </button>
+      <div className={styles.key}>스페이스</div>
+      <div className={styles.result} role="status">
+        {now.result && (
+          <b className={now.result.good ? styles.good : styles.bad}>{now.result.text}</b>
+        )}
+        {play.failed && <RetryNotice onRetry={() => play.retry(handleAnswered(now.action))} />}
+      </div>
+    </MatchFrame>
+  )
+}
+
+// 정답 카드. 지난 글자가 뒤집혀 사라진 뒤 새 글자가 펴진다.
+function FlipCard({ text, turnKey }) {
+  const [face, setFace] = useState({ turnKey, text, previous: '' })
+  if (face.turnKey !== turnKey) setFace({ turnKey, text, previous: face.text })
+
+  return (
+    <div className={styles.flip}>
+      <div
+        key={`${face.turnKey}-out`}
+        className={`${styles.card} ${styles.answer} ${styles.out}`}
+        aria-hidden="true"
+      >
+        {face.previous}
+      </div>
+      <div key={face.turnKey} className={`${styles.card} ${styles.answer} ${styles.in}`}>
+        {face.text}
+      </div>
+    </div>
+  )
+}

@@ -1,0 +1,127 @@
+.mark {
+  --marker: #f6e27a;
+
+  padding: 0 3px;
+  background: linear-gradient(transparent 55%, var(--marker) 55% 92%, transparent 92%);
+  color: inherit;
+}
+
+.blue {
+  --marker: #a9d8ee;
+}
+
+.sup {
+  font-size: 0.6em;
+  vertical-align: 0.7em;
+}
+
+.sub {
+  font-size: 0.6em;
+  vertical-align: -0.2em;
+}
+
+/* 수식 */
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  margin: 0 4.5px;
+  font-size: 0.86em;
+  line-height: 1.05;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.frac > span:first-child {
+  padding: 0 4.5px 1.5px;
+  border-bottom: 2.25px solid currentcolor;
+}
+
+.frac > span:last-child {
+  padding-top: 1.5px;
+}
+
+.scripts {
+  display: inline-flex;
+  flex-direction: column;
+  margin: 0 3px 0 1.5px;
+  font-size: 0.6em;
+  line-height: 1.05;
+  vertical-align: middle;
+}
+
+.integral {
+  font-size: 1.25em;
+  vertical-align: -3px;
+}
+
+.operator {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 4.5px;
+  line-height: 0.95;
+  vertical-align: middle;
+}
+
+.sign {
+  font-size: 1.45em;
+}
+
+.word {
+  font-size: 1em;
+}
+
+.limit {
+  min-height: 0.4em;
+  font-size: 0.58em;
+}
+
+.root > span {
+  margin-left: 1.5px;
+  padding: 0 3px;
+  border-top: 2.25px solid currentcolor;
+}
+
+.over {
+  border-top: 2.25px solid currentcolor;
+}
+
+.matrix {
+  display: inline-flex;
+  margin: 0 4.5px;
+  vertical-align: middle;
+}
+
+.matrix table {
+  border-right: 3px solid currentcolor;
+  border-left: 3px solid currentcolor;
+  border-collapse: collapse;
+  font-size: 0.9em;
+  line-height: 1.15;
+}
+
+.matrix td {
+  padding: 0 9px;
+  text-align: center;
+}
+
+.pmatrix table {
+  border-radius: 18px;
+}
+
+.bmatrix table {
+  box-shadow: inset 9px 0 0 -6px currentcolor;
+}
+
+.vmatrix table {
+  border-radius: 0;
+}
+
+.cases table {
+  border-right: 0;
+  border-radius: 18px 0 0 18px;
+}
+
+.cases td {
+  text-align: left;
+}

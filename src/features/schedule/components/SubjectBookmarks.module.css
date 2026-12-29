@@ -1,0 +1,80 @@
+.bar {
+  position: absolute;
+  left: 450px;
+  top: -60px;
+  z-index: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 9px;
+  height: 96px;
+}
+
+.bookmark {
+  width: 138px;
+  height: 99px;
+  padding: 7.5px 9px 0;
+  border: 0;
+  background: center / 100% 100% no-repeat;
+  color: var(--on-gold);
+  font: var(--fw-extrabold) var(--fs-md) / 1.1 var(--font-title);
+  text-align: center;
+  text-shadow: 0 1.5px 3px #0008;
+  filter: saturate(0.55) brightness(0.92);
+  transition:
+    height var(--dur-fast),
+    filter var(--dur-fast);
+}
+
+.bookmark small {
+  display: block;
+  font: var(--fw-bold) var(--fs-2xs) var(--font-number);
+  opacity: 0.9;
+}
+
+.bookmark:hover {
+  filter: none;
+}
+
+.bookmark[aria-pressed='true'] {
+  height: 108px;
+  filter: drop-shadow(0 0 6px var(--gold-light));
+}
+
+.locked,
+.locked:hover {
+  filter: grayscale(0.85) brightness(0.85);
+}
+
+.bookmark .lock {
+  width: 24px;
+  height: 24px;
+  margin-right: 3px;
+  vertical-align: -3px;
+}
+
+.bookmark .spin {
+  width: 18px;
+  height: 18px;
+  margin-right: 3px;
+  vertical-align: -3px;
+  animation: spin 1.4s linear infinite;
+}
+
+.add {
+  width: 60px;
+  height: 84px;
+  border: 3px dashed var(--gold-dark);
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  background: #e9d8b4;
+  color: var(--ink-2);
+  font-size: var(--fs-xl);
+  text-shadow: none;
+  filter: none;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,0 +1,168 @@
+.week,
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.week {
+  margin-bottom: 6px;
+  color: var(--ink-2);
+  font-size: var(--fs-xs);
+  text-align: center;
+}
+
+.day {
+  --stamp-paper: #e8dcc0;
+
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  height: 105px;
+  padding: 4.5px 7.5px;
+  border: 1.5px solid var(--paper-line);
+  border-radius: 6px;
+  background: #fffdf6;
+  color: var(--ink-2);
+  font: var(--fw-bold) var(--fs-xs) var(--font-number);
+  text-align: left;
+  cursor: default;
+}
+
+.set {
+  border-color: var(--gold-dark);
+}
+
+/* 행동마다 다른 도장 바탕 */
+.FLASHCARD {
+  --stamp-paper: #cfe0c4;
+}
+
+.TRUE_FALSE {
+  --stamp-paper: #f0dca8;
+}
+
+.MULTIPLE_CHOICE {
+  --stamp-paper: #e9cbb0;
+}
+
+.SUBJECTIVE {
+  --stamp-paper: #d8cce6;
+}
+
+.REST {
+  --stamp-paper: #c7dde3;
+}
+
+.stamp {
+  position: absolute;
+  inset: 21px 12px 9px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  opacity: 0;
+}
+
+.stamp > span {
+  filter: drop-shadow(0 3px 1.5px #0004);
+}
+
+.set .stamp {
+  background: var(--stamp-paper);
+  opacity: 1;
+}
+
+.ribbon {
+  position: absolute;
+  top: -1.5px;
+  right: 7.5px;
+  width: 13.5px;
+  height: 30px;
+  background: var(--subject);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+}
+
+.done .stamp {
+  filter: grayscale(0.5) brightness(0.9);
+}
+
+.done::after {
+  content: '✓';
+  position: absolute;
+  top: 1.5px;
+  right: 7.5px;
+  color: var(--good);
+  font: var(--fw-extrabold) var(--fs-sm) / 1 var(--font-title);
+}
+
+.current {
+  box-shadow: 0 0 0 3px var(--mint);
+}
+
+.editable {
+  cursor: pointer;
+}
+
+.editable:hover {
+  outline: 3px dashed var(--bad);
+  outline-offset: -4.5px;
+}
+
+/* 도장이 1일부터 차례로 찍히고, 찍힌 순간 테두리와 리본이 생긴다. */
+.stamping {
+  animation: thud 0.16s ease-out calc(var(--delay) + var(--stamp) * 0.55) both;
+}
+
+.stamping .stamp {
+  animation: sink var(--stamp) linear var(--delay) both;
+}
+
+.stamping .ribbon {
+  animation: show 0.01s linear calc(var(--delay) + var(--stamp) * 0.55) both;
+}
+
+@keyframes sink {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+    animation-timing-function: cubic-bezier(0.3, 0.6, 0.5, 1);
+  }
+
+  55% {
+    opacity: 1;
+    transform: scale(1.16);
+    animation-timing-function: ease-out;
+  }
+
+  78% {
+    transform: scale(0.95);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes thud {
+  0% {
+    border-color: var(--paper-line);
+    transform: none;
+  }
+
+  40% {
+    border-color: var(--gold-dark);
+    transform: translateY(3px) scale(0.97);
+  }
+
+  100% {
+    border-color: var(--gold-dark);
+    transform: none;
+  }
+}
+
+@keyframes show {
+  from {
+    opacity: 0;
+  }
+}

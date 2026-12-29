@@ -1,0 +1,44 @@
+.board {
+  position: absolute;
+  left: 450px;
+  top: 156px;
+  width: 1020px;
+  height: 805.5px;
+  background: url('../../../assets/images/props/BD-01.webp') 0 0 / 100% 100% no-repeat;
+}
+
+.slot {
+  position: absolute;
+  display: flex;
+  align-items: flex-end;
+  height: 33px;
+}
+
+.name {
+  width: 100%;
+  padding: 0 var(--space-4) 1.5px;
+  overflow: hidden;
+  font: var(--fw-bold) var(--fs-15) / 1.2 var(--font-body);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mine {
+  color: var(--fest-name);
+  font-weight: var(--fw-extrabold);
+}
+
+.out {
+  opacity: 0.4;
+  text-decoration: line-through;
+}
+
+.current {
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  background: var(--fest-now);
+}
+
+.champion {
+  color: var(--fest-name);
+  font: var(--fw-extrabold) var(--fs-xl) / 1.2 var(--font-title);
+}

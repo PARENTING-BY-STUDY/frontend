@@ -1,0 +1,24 @@
+.viewport {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* 창 비율이 무대와 다를 때 무대 밖 여백을 채우는 배경 */
+.backdrop {
+  position: absolute;
+  inset: calc(var(--space-40) * -1);
+  background: url('../assets/images/backgrounds/BG-04.webp') center / cover;
+  filter: blur(24px) brightness(0.45);
+}
+
+.stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--size-stage-width);
+  height: var(--size-stage-height);
+  overflow: hidden;
+  background: var(--stage-bg);
+  box-shadow: var(--shadow-stage);
+}

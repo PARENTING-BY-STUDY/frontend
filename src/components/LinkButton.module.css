@@ -1,0 +1,13 @@
+.link {
+  padding: var(--space-6) var(--space-4);
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  text-decoration: underline;
+  text-underline-offset: 4.5px;
+}
+
+.link[aria-disabled='true'] {
+  cursor: default;
+}

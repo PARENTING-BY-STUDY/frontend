@@ -1,0 +1,160 @@
+.screen {
+  position: absolute;
+  inset: 0;
+}
+
+.book {
+  position: absolute;
+  left: 30px;
+  top: 87px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 5.6%;
+  width: 1500px;
+  height: 1045.5px;
+  padding: 3.4% 5.2% 4.6%;
+  color: var(--ink);
+  isolation: isolate;
+}
+
+/* 책갈피가 책 뒤에 꽂히도록 책 그림을 따로 그린다. */
+.book::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: url('../../../assets/images/props/BK-02.webp') center / 100% 100% no-repeat;
+  filter: drop-shadow(0 27px 42px #0008);
+  pointer-events: none;
+}
+
+.page {
+  position: relative;
+  z-index: 2;
+  padding: 21px 9px;
+  overflow: hidden;
+}
+
+.heading {
+  margin-bottom: 21px;
+  font: var(--fw-extrabold) var(--fs-2xl) var(--font-title);
+}
+
+.activities {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.activity {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 15px;
+  border: 3px solid var(--paper-line);
+  border-radius: var(--radius-md);
+  background: var(--sign-field);
+  color: var(--ink);
+  text-align: left;
+}
+
+.activity:disabled {
+  opacity: var(--opacity-disabled);
+}
+
+.activity small {
+  display: block;
+  color: var(--ink-2);
+  font-size: var(--fs-2xs);
+}
+
+.count {
+  color: var(--ink-2);
+  font: var(--fw-extrabold) var(--fs-xs) var(--font-number);
+}
+
+.hint {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 15px 0 9px;
+  padding-top: 12px;
+  border-top: 1.5px solid var(--paper-line);
+  color: var(--ink-2);
+  font: var(--fw-extrabold) var(--fs-md) var(--font-title);
+}
+
+.hint > span:last-child {
+  font-family: var(--font-number);
+}
+
+.warning {
+  color: var(--bad);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+}
+
+.month {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  margin-bottom: 12px;
+}
+
+.month b {
+  color: var(--leather);
+  font: var(--fw-extrabold) var(--fs-4xl) var(--font-title);
+}
+
+.month span {
+  color: var(--ink-2);
+}
+
+.month strong {
+  font-weight: var(--fw-extrabold);
+}
+
+.periods {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.periods > span {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 9px;
+  border: 1.5px solid var(--paper-line);
+  border-radius: var(--radius-pill);
+  color: var(--ink-2);
+  font-size: var(--fs-xs);
+}
+
+.periods > .filled {
+  background: var(--sign-field);
+  color: var(--ink);
+  font-weight: var(--fw-bold);
+}
+
+.periods i {
+  display: inline-block;
+  width: 12px;
+  height: 21px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 15px;
+  margin-top: 21px;
+}
+
+.hidden {
+  visibility: hidden;
+}

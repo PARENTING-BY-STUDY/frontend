@@ -1,0 +1,125 @@
+/* 1920x1140 무대 기준 디자인 토큰. 원칙은 design/DESIGN.md 참고 */
+:root {
+  /* primitives */
+  --font-body: 'Gowun Batang', serif;
+  --font-title: 'Nanum Myeongjo', serif;
+  --font-number: 'Nanum Myeongjo', serif;
+  --font-hand: 'Nanum Pen Script', cursive;
+  --fw-regular: 400;
+  --fw-bold: 700;
+  --fw-extrabold: 800;
+  --fs-2xs: 15px;
+  --fs-xs: 18px;
+  --fs-sm: 19.5px;
+  --fs-md: 21px;
+  --fs-lg: 24px;
+  --fs-xl: 27px;
+  --fs-2xl: 30px;
+  --fs-3xl: 36px;
+  --fs-4xl: 48px;
+  --fs-5xl: 72px;
+  --fs-6xl: 96px;
+  --fs-9: 13.5px;
+  --fs-11: 16.5px;
+  --fs-15: 22.5px;
+  --fs-17: 25.5px;
+  --fs-19: 28.5px;
+  --fs-21: 31.5px;
+  --fs-22: 33px;
+  --fs-23: 34.5px;
+  --fs-25: 37.5px;
+  --fs-26: 39px;
+  --fs-28: 42px;
+  --fs-30: 45px;
+  --fs-34: 51px;
+  --fs-36: 54px;
+  --fs-40: 60px;
+  --fs-44: 66px;
+  --fs-110: 165px;
+  --lh-tight: 1.2;
+  --lh-normal: 1.5;
+  --lh-relaxed: 1.7;
+  --space-2: 3px;
+  --space-4: 6px;
+  --space-6: 9px;
+  --space-8: 12px;
+  --space-10: 15px;
+  --space-12: 18px;
+  --space-14: 21px;
+  --space-16: 24px;
+  --space-20: 30px;
+  --space-24: 36px;
+  --space-28: 42px;
+  --space-32: 48px;
+  --space-40: 60px;
+  --space-48: 72px;
+  --space-64: 96px;
+  --radius-xs: 4.5px;
+  --radius-sm: 6px;
+  --radius-md: 9px;
+  --radius-lg: 12px;
+  --radius-xl: 18px;
+  --radius-pill: 999px;
+  --radius-round: 50%;
+  --size-stage-width: 1920px;
+  --size-stage-height: 1140px;
+  --size-icon-sm: 36px;
+  --size-icon-md: 60px;
+  --size-icon-lg: 96px;
+  --size-icon-xl: 144px;
+  --size-control-sm: 48px;
+  --size-control-md: 60px;
+  --size-control-lg: 72px;
+  --size-daughter-age-1: 60%;
+  --size-daughter-age-2: 75%;
+  --size-daughter-age-3: 90%;
+  --shadow-paper: 0 6px 0 #0002, 0 18px 45px #0005;
+  --shadow-object: 0 9px 18px #0005;
+  --shadow-lift: 0 15px 30px #0006;
+  --shadow-stage: 0 15px 60px #000a;
+  --shadow-inset-gold: inset 0 0 0 4.5px #c99a45;
+  --border-width-thin: 1.5px;
+  --border-width-md: 3px;
+  --border-width-thick: 4.5px;
+  --border-style-hatch: dashed;
+  --opacity-disabled: 0.55;
+  --opacity-muted: 0.7;
+  --ease-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-stamp: cubic-bezier(0.3, 1.6, 0.5, 1);
+  --dur-fast: 120ms;
+  --dur-base: 220ms;
+  --dur-slow: 400ms;
+  --dur-page: 600ms;
+  --dur-day-fill: 90ms;
+  --z-stage: 0;
+  --z-object: 5;
+  --z-panel: 10;
+  --z-modal: 20;
+  --z-header: 30;
+  --z-toast: 40;
+  --z-busy: 950;
+  /* colors */
+  --wood: #5a3a22; --wood-dark: #3f2716; --wood-light: #7a5233; --leather: #6e2430; --leather-dark: #4d1820;  /* 나무·가죽 */
+  --paper: #f6ead0; --paper-2: #ecdcb7; --paper-hi: #fbf3e0; --paper-line: #dcc59a;  /* 종이 */
+  --ink: #3b2a1c; --ink-2: #7b6550; --on-dark: #f3e6cf;  /* 글자 */
+  --gold: #c99a45; --gold-dark: #8f6a2a; --gold-light: #f6d88a; --mint: #8fd3bf; --mint-soft: #d7f1e8; --mint-dark: #3fae90; --wax: #b3332f;  /* 금장·포인트 */
+  --stat-love: #c2304f; --stat-know: #2f63c4; --stat-logic: #6b4bb5; --stat-quick: #d07a1f; --stat-sense: #2d7d4f; --stat-stress: #4d4650;  /* 스탯 */
+  --act-edu: #2f63c4; --act-job: #8a4b12; --act-rest: #2d7d4f;  /* 행동 */
+  --mood-happy: #c2304f; --mood-normal: #7a6a3a; --mood-sad: #4d4650; --mood-angry: #b3332f;  /* 감정 상태 */
+  --good: #2d7d4f; --bad: #c64c4c; --locked: #8a7a66;  /* 결과 */
+  --grade-s: #c99a45; --grade-a: #8fd3bf; --grade-b: #2f63c4; --grade-c: #7b6550; --grade-d: #8a4b12; --grade-e: #6b5a48; --grade-f: #4d4650;  /* 등급 */
+  --overlay: rgba(43,29,19,0.62); --hatch: rgba(0,0,0,0.15);  /* 기타 */
+  --backdrop: #22170f; --overlay-soft: rgba(40,26,12,0.12); --on-gold: #fff8ea;  /* 무대 밖·로딩·금색 버튼 글자 */
+  --stage-bg: #3a2616; --knob-line: #d2a95a; --hatch-line: #9c8463; --dialog-overlay: #0007; --retry: #b3261e;  /* 무대·원형 버튼·빗금 칸·대화상자·다시 시도 */
+  --wall: #e8d9c4; --sign-title: #fff4dc; --sign-title-sub: #fbe9c6; --sign-text: #fff4dc; --sign-label: #fff1d2; --sign-shade: #4a2c16;  /* 집 벽·나무 팻말 */
+  --sign-line: #6e4527; --sign-field: #fffaf0; --sign-field-ink: #2d2117; --sign-placeholder: #8a7660; --sign-focus: #2f7a5b; --sign-ring: #9fd6bb;
+  --sign-msg: #ffb4a8; --sign-msg-strong: #ff5a4a; --sign-go-hi: #d0574f; --sign-go: #9a2b28; --sign-go-edge: #5a1a18;
+  --social: #f4e7c8; --social-ink: #4a3826;
+  --pen: #2f3a5a; --answer-ink: #2f3f63; --hint-paper: #fffbe9; --news: #fff3d6; --news-line: #e3c97a;  /* 손글씨 잉크·힌트 쪽지·마을 소식 */
+  --on-mint: #ffffff; --book-blue: #3d4f6e; --book-green: #3f5e45;  /* 민트 배지 글자·책등 */
+  --cell: #fff8e61f; --cell-line: #8f6a2a59; --cell-hover: #f6d88a40; --miss: #c0392b; --miss-soft: #c0392b40;  /* 경기판 칸 */
+  --fest-banner: #b8463f; --fest-red: #8a2626; --fest-cream: #fbe7d8; --fest-name: #8a5a00; --fest-now: #cfeee0;  /* 수확제 현수막·대진표 */
+  --fest-board: #4a2e1a; --fest-board-dark: #2c1a0e; --fest-track: #0006; --fest-time: #0002; --fest-bell: #fff3c4; --fest-blank: #fff8;  /* 수확제 점수판·경기 */
+  --fest-win: #d9a636; --fest-win-dark: #9a6a12; --fest-lose: #6b6b6b; --fest-lose-dark: #3a3a3a;  /* 승패 도장 */
+  color-scheme: light;
+}

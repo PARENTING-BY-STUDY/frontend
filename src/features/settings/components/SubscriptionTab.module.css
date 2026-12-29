@@ -1,0 +1,46 @@
+.heading {
+  margin-bottom: var(--space-14);
+  font: var(--fw-extrabold) var(--fs-2xl) var(--font-title);
+}
+
+.plans {
+  --plan-paper: #fffaf0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-16);
+  margin-top: var(--space-10);
+}
+
+.plan {
+  padding: var(--space-16) 27px;
+  border: var(--border-width-md) solid var(--paper-line);
+  border-radius: var(--radius-lg);
+  background: var(--plan-paper);
+}
+
+.paid {
+  border-color: var(--mint-dark);
+  background: var(--mint-soft);
+}
+
+.plan h3 {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--space-6);
+  font-size: var(--fs-xl);
+}
+
+.plan ul {
+  margin: 0 0 var(--space-10);
+  padding-left: 27px;
+}
+
+.plan li {
+  margin: var(--space-4) 0;
+  font-size: var(--fs-md);
+}
+
+.plan .now {
+  background: var(--mint-dark);
+  color: var(--on-mint);
+}

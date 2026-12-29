@@ -1,0 +1,113 @@
+.screen {
+  position: absolute;
+  inset: 0;
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  background: var(--overlay);
+  opacity: 0;
+  transition: opacity 0.6s;
+  pointer-events: none;
+}
+
+.screen[data-step='open'] .shade {
+  opacity: 1;
+}
+
+.screen .figure {
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.screen[data-step='born'] .figure {
+  opacity: 1;
+}
+
+.certificate {
+  position: absolute;
+  top: 105px;
+  left: 480px;
+  z-index: 3;
+  width: 960px;
+  height: 930px;
+  padding: 45px 78px;
+  transform-origin: 0 0;
+  transition:
+    transform 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.5s,
+    filter 0.3s;
+}
+
+.screen[data-step='empty'] .certificate {
+  opacity: 0;
+  transform: translateY(36px) scale(0.96);
+}
+
+.screen[data-step='born'] .certificate {
+  opacity: 0;
+  transform: translateY(-45px) scale(0.96);
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-14);
+  margin: 0 60px 21px;
+  padding: var(--space-6) var(--space-2);
+  border-bottom: 3px dotted color-mix(in srgb, var(--gold-dark) 60%, transparent);
+  color: var(--ink-2);
+  font: var(--fw-extrabold) var(--fs-md) var(--font-title);
+  white-space: nowrap;
+  transition: border-color var(--dur-fast);
+}
+
+
+.name.invalid {
+  border-color: var(--bad);
+  animation: shake 0.3s;
+}
+
+.name input {
+  flex: 1;
+  padding: var(--space-6) 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--pen);
+  font: var(--fw-regular) var(--fs-40) / 1 var(--font-hand);
+}
+
+.sign {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--space-10);
+}
+
+.birthday {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.birthday b {
+  color: var(--pen);
+  font: var(--fw-regular) var(--fs-30) var(--font-hand);
+}
+
+.problem {
+  color: var(--bad);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+}
+
+@keyframes shake {
+  25% {
+    transform: translateX(-6px);
+  }
+  75% {
+    transform: translateX(6px);
+  }
+}

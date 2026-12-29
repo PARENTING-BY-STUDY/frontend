@@ -1,0 +1,16 @@
+.ledger {
+  position: absolute;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 5.6%;
+  padding: 3.4% 5.2% 4.6%;
+  background: url('../assets/images/props/BK-02.webp') center / 100% 100% no-repeat;
+  color: var(--ink);
+  filter: drop-shadow(0 27px 42px #0008);
+}
+
+.page {
+  position: relative;
+  padding: var(--space-28) 45px;
+  overflow: hidden;
+}

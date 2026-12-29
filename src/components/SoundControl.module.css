@@ -1,0 +1,42 @@
+.root {
+  display: flex;
+}
+
+/* 헤더 오른쪽 끝을 기준으로 놓는다. */
+.panel {
+  position: absolute;
+  top: 90px;
+  right: 84px;
+  width: 330px;
+  padding: var(--space-12) var(--space-14);
+  border-radius: var(--radius-md);
+  background: var(--paper);
+  box-shadow: var(--shadow-paper);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin: var(--space-4) 0;
+}
+
+.row input {
+  flex: 1;
+  height: 24px;
+  margin: 3px;
+  accent-color: var(--mint-dark);
+}
+
+.mute {
+  display: grid;
+  place-items: center;
+  padding: var(--space-2);
+  border: 0;
+  border-radius: var(--radius-round);
+  background: none;
+}
+
+.off {
+  opacity: 0.35;
+}

@@ -1,0 +1,90 @@
+.board {
+  position: absolute;
+  left: 450px;
+  top: 165px;
+  display: flex;
+  flex-direction: column;
+  width: 1020px;
+  height: 930px;
+  padding: var(--space-20) 39px;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  margin-bottom: var(--space-10);
+}
+
+.title {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-8);
+  font-size: var(--fs-2xl);
+}
+
+.counter {
+  color: var(--ink-2);
+  font: var(--fw-extrabold) var(--fs-md) var(--font-number);
+}
+
+.middle {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.forfeit {
+  position: absolute;
+  right: 45px;
+  bottom: 45px;
+  z-index: 22;
+}
+
+.stamp {
+  position: absolute;
+  left: 960px;
+  top: 540px;
+  z-index: var(--z-modal);
+  padding: 27px 66px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-stage);
+  color: var(--on-mint);
+  font: var(--fw-extrabold) var(--fs-6xl) var(--font-title);
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, -50%) rotate(-8deg);
+  animation: stamp 0.5s var(--ease-stamp) backwards;
+}
+
+.win {
+  background: linear-gradient(180deg, var(--fest-win), var(--fest-win-dark));
+}
+
+.lose {
+  background: linear-gradient(180deg, var(--fest-lose), var(--fest-lose-dark));
+}
+
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-8deg) scale(2.2);
+  }
+}
+
+.after {
+  position: absolute;
+  left: 960px;
+  top: 705px;
+  z-index: 21;
+  transform: translateX(-50%);
+  animation: show 0s 0.7s backwards;
+}
+
+@keyframes show {
+  from {
+    visibility: hidden;
+  }
+}

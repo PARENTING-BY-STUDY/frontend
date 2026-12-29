@@ -1,0 +1,44 @@
+.choices {
+  display: grid;
+  gap: var(--space-10);
+}
+
+.choices button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  min-height: 84px;
+  padding: var(--space-8) var(--space-14);
+  border: var(--border-width-thin) solid color-mix(in srgb, var(--gold-dark) 35%, transparent);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--on-gold) 12%, transparent);
+  text-align: left;
+}
+
+.choices button:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--gold-light) 25%, transparent);
+}
+
+.choices button:disabled {
+  cursor: default;
+}
+
+.choices kbd {
+  display: inline-grid;
+  place-items: center;
+  width: 45px;
+  height: 45px;
+  border: var(--border-width-thin) solid color-mix(in srgb, var(--gold-dark) 50%, transparent);
+  border-radius: var(--radius-round);
+  font: var(--fw-extrabold) var(--fs-md) var(--font-number);
+}
+
+.choices .good {
+  border-color: var(--good);
+  background: color-mix(in srgb, var(--mint-dark) 14%, transparent);
+}
+
+.choices .bad {
+  border-color: var(--bad);
+  background: color-mix(in srgb, var(--bad) 12%, transparent);
+}

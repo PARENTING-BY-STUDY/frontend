@@ -1,0 +1,105 @@
+/* 태그를 붙여 공용 종이의 기본값보다 먼저 적용한다. */
+div.book {
+  position: absolute;
+  left: 45px;
+  top: 45px;
+  display: flex;
+  flex-direction: column;
+  width: 1140px;
+  height: 1050px;
+  padding: var(--space-20) var(--space-24);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  margin-bottom: var(--space-8);
+}
+
+.title {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-8);
+  font-size: var(--fs-2xl);
+}
+
+.news {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin-bottom: var(--space-8);
+  padding: var(--space-6) var(--space-10);
+  border: var(--border-width-thin) solid var(--news-line);
+  border-radius: var(--radius-md);
+  background: var(--news);
+  font-size: var(--fs-sm);
+}
+
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin: var(--space-8) 0;
+}
+
+.topics button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  min-height: 60px;
+  padding: 0 var(--space-12);
+  border: var(--border-width-thin) solid color-mix(in srgb, var(--gold-dark) 35%, transparent);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--on-gold) 12%, transparent);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+}
+
+.topics button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.form {
+  display: flex;
+  gap: var(--space-8);
+}
+
+.form input {
+  flex: 1;
+  min-height: 72px;
+  padding: 0 var(--space-14);
+  border: var(--border-width-thin) solid color-mix(in srgb, var(--gold-dark) 35%, transparent);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--on-gold) 12%, transparent);
+  font-size: var(--fs-md);
+}
+
+.form input:focus {
+  outline: 0;
+}
+
+.form input:disabled {
+  color: var(--ink-2);
+}
+
+.count {
+  display: flex;
+  align-self: center;
+}
+
+.count > span {
+  min-width: 51px;
+  text-align: center;
+}
+
+.none {
+  opacity: 0.55;
+}
+
+.top .later {
+  background: #2f4f6a;
+  color: #e6eef5;
+}

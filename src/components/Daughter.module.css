@@ -1,0 +1,14 @@
+.daughter {
+  position: absolute;
+  pointer-events: none;
+  transition: opacity var(--dur-base);
+}
+
+.daughter img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 100%;
+}

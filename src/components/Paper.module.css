@@ -1,0 +1,7 @@
+.paper {
+  border: 45px solid transparent;
+  background: url('../assets/images/props/PA-02.webp') 0 0 / 100% 100% no-repeat;
+  background-origin: border-box;
+  color: var(--ink);
+  filter: drop-shadow(0 18px 33px #0007);
+}

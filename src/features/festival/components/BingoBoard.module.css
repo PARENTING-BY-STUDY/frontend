@@ -1,0 +1,70 @@
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-12);
+  width: 810px;
+  margin: 0 auto;
+}
+
+.cell {
+  position: relative;
+  height: 165px;
+  border: var(--border-width-thin) solid var(--cell-line);
+  border-radius: var(--radius-md);
+  background: var(--cell);
+  font: var(--fw-extrabold) var(--fs-xl) var(--font-title);
+}
+
+.cell:disabled {
+  color: var(--ink);
+  cursor: default;
+}
+
+.hit::after {
+  content: '';
+  position: absolute;
+  inset: 21px;
+  border: 7.5px solid var(--wax);
+  border-radius: var(--radius-round);
+  opacity: 0.7;
+}
+
+.lined::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border: 6px solid var(--gold-dark);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.missed {
+  animation: shake 0.3s;
+}
+
+.missed::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border: 6px solid var(--miss);
+  border-radius: inherit;
+  background: var(--miss-soft);
+  pointer-events: none;
+  animation: blink 1s infinite;
+}
+
+@keyframes shake {
+  25% {
+    transform: translateX(-9px);
+  }
+
+  75% {
+    transform: translateX(9px);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.35;
+  }
+}
