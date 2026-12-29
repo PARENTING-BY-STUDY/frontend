@@ -1,6 +1,6 @@
-import ScreenPlaceholder from '../../../app/ScreenPlaceholder'
+import QuizScreen from '../components/QuizScreen'
+import ShortAnswerBody from '../components/ShortAnswerBody'
 
-// 임시 화면
 export default function ShortAnswerPage() {
-  return <ScreenPlaceholder code="C4" name="주관식" />
+  return <QuizScreen type="SUBJECTIVE" Body={ShortAnswerBody} />
 }

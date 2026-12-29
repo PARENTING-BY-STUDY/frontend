@@ -1,0 +1,14 @@
+.button {
+  min-width: 87px;
+  min-height: 60px;
+  padding: 0 var(--space-12);
+  border: var(--border-width-md) solid var(--gold-dark);
+  border-radius: var(--radius-pill);
+  background: var(--sign-field);
+  font-weight: var(--fw-bold);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

@@ -1,6 +1,6 @@
-import ScreenPlaceholder from '../../../app/ScreenPlaceholder'
+import QuizScreen from '../components/QuizScreen'
+import TrueFalseBody from '../components/TrueFalseBody'
 
-// 임시 화면
 export default function TrueFalsePage() {
-  return <ScreenPlaceholder code="C2" name="타이머 O/X" />
+  return <QuizScreen type="TRUE_FALSE" Body={TrueFalseBody} />
 }

@@ -1,6 +1,6 @@
-import ScreenPlaceholder from '../../../app/ScreenPlaceholder'
+import MultipleChoiceBody from '../components/MultipleChoiceBody'
+import QuizScreen from '../components/QuizScreen'
 
-// 임시 화면
 export default function MultipleChoicePage() {
-  return <ScreenPlaceholder code="C3" name="4지선다" />
+  return <QuizScreen type="MULTIPLE_CHOICE" Body={MultipleChoiceBody} />
 }
