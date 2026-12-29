@@ -1,6 +1,7 @@
-import ScreenPlaceholder from '../../../app/ScreenPlaceholder'
+import { getSpeedBell } from '../api/festivalApi'
+import MatchScreen from '../components/MatchScreen'
+import SpeedBellPlay from '../components/SpeedBellPlay'
 
-// 임시 화면
 export default function SpeedBellPage() {
-  return <ScreenPlaceholder code="E4" name="스피드벨" />
+  return <MatchScreen eventType="SPEED_BELL" getContent={getSpeedBell} Play={SpeedBellPlay} />
 }
