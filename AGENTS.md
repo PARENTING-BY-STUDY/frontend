@@ -32,7 +32,7 @@
 ## 4. API 연동
 
 - 인증은 `Authorization: Bearer {accessToken}`을 사용한다. 쿠키와 refresh API는 사용하지 않는다.
-- 토큰 저장 위치는 미정이다. 로그인 구현 전에 사용자에게 확인한다.
+- 토큰은 `sessionStorage`에 저장한다. 새로고침해도 유지되고 탭을 닫으면 지워진다.
 - 오류는 `businessCode`로 구분한다. 형식은 `{ statusCode, businessCode, message, fieldErrors? }`다.
 - `AUTHENTICATION_REQUIRED`, `AUTH_TOKEN_INVALID`, `AUTH_TOKEN_EXPIRED`, `SESSION_REPLACED`를 받으면 토큰을 지우고 로그인으로 이동한다.
 - `INVALID_CREDENTIALS`도 401이지만 로그인 폼 오류로 표시한다.
@@ -46,7 +46,8 @@
 - 첫 화면을 만들기 전에 `design/`에 색, 글꼴, 레이아웃 원칙을 정하고 `src/styles` 토큰으로 옮긴다.
 - 토큰에 없는 색과 글자 크기를 임의로 추가하지 않는다.
 - 데이터를 불러오는 화면은 로딩, 빈 상태, 오류, 성공을 모두 구현한다.
-- 모바일 폭, 키보드 포커스, 모션 감소 설정을 지원한다.
+- 화면은 1920×1140 무대를 기준으로 만들고 모바일 폭은 지원하지 않는다.
+- 키보드 포커스와 모션 감소 설정을 지원한다.
 - 버튼은 "제출"보다 "딸 만나기"처럼 결과가 보이는 말로 쓴다.
 
 ## 6. 완료 기준
