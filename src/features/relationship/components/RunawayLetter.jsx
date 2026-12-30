@@ -25,9 +25,11 @@ export default function RunawayLetter({ name, month, busy, failed, onNext, onRet
           </Button>
         </div>
       </div>
-      <div className={styles.month} role="status">
-        {month}
-        <small>월</small>
+      <div className={styles.monthPanel}>
+        <div className={styles.month} role="status">
+          {month}
+          <small>월</small>
+        </div>
       </div>
     </>
   )
