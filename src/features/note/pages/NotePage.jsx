@@ -10,7 +10,6 @@ import RetryNotice from '../../../components/RetryNotice'
 import { EMOTIONS } from '../../../constants/game'
 import { useDocuments, useGame } from '../../../hooks/useGame'
 import { useNoteStore } from '../../../store/noteStore'
-import { chapterTitle } from '../api/noteMock'
 import { ChapterTabs, SubjectTabs } from '../components/BookTabs'
 import NoteBlock, { QuestionRow } from '../components/NoteBlock'
 import blockStyles from '../components/NoteBlock.module.css'
@@ -193,7 +192,6 @@ function Notebook({ gameId, daughter, face, subjects, hasLocked, firstId }) {
     .map((link) => ({ ...link, no: chapters.find(({ chapterId }) => chapterId === link.chapterId)?.no }))
     // 열 수 없는 장으로 가는 연결은 보여 주지 않는다.
     .filter(({ no }) => no !== undefined)
-  const titleOf = (no) => chapterTitle(subject, no)
 
   const header = {
     keep: (
@@ -208,9 +206,10 @@ function Notebook({ gameId, daughter, face, subjects, hasLocked, firstId }) {
       <>
         <h2 className={styles.title}>목차</h2>
         <div className={styles.index}>
-          {chapters.map(({ no }) => (
+          {/* title은 서버가 보내 주는 장(소주제) 제목이다. (DOC-API-015, 보관된 노트는 DOC-API-008) */}
+          {chapters.map(({ no, title }) => (
             <button key={no} type="button" onClick={() => openTab(no)}>
-              {no}. {titleOf(no)}
+              {no}. {title}
             </button>
           ))}
         </div>
@@ -226,7 +225,8 @@ function Notebook({ gameId, daughter, face, subjects, hasLocked, firstId }) {
       </p>
     ) : chapter && (
       <>
-        <h2 className={styles.title}>{titleOf(chapter.no)}</h2>
+        {/* 지금 펼친 장의 제목. 배우는 노트와 보관된 노트가 같은 자리를 함께 쓴다. */}
+        <h2 className={styles.title}>{chapter.title}</h2>
         <div className={styles.subtitle}>{subject}</div>
         {links.length > 0 && (
           <div className={styles.links} role="group" aria-label="이전 단원 연결">
@@ -303,7 +303,8 @@ function Notebook({ gameId, daughter, face, subjects, hasLocked, firstId }) {
         onDelete={() => setDeleting(true)}
       />
       <ChapterTabs
-        chapters={chapters.map(({ no }) => ({ no, name: `${subject} ${no}. ${titleOf(no)}` }))}
+        // 장 책갈피에 마우스를 올리면 보이는 이름: 과목 이름, 장 번호, 장 제목
+        chapters={chapters.map(({ no, title }) => ({ no, name: `${subject} ${no}. ${title}` }))}
         selected={page}
         showIndex={showIndex}
         keptCount={keptCount}
