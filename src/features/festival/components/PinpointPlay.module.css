@@ -30,6 +30,13 @@
   box-shadow: inset 0 0 0 1.5px var(--wax);
 }
 
+/* 채점 뒤에 알려 주는 틀린 문장. 고른 표시보다 뒤에 두어 정답 색이 이긴다. */
+.sentence[data-answer] {
+  border-color: var(--mint-dark);
+  background: var(--cell-hover);
+  box-shadow: inset 0 0 0 3px var(--mint-dark);
+}
+
 .section {
   margin: var(--space-10) 0 var(--space-6);
   padding-top: var(--space-8);
@@ -94,6 +101,29 @@
 
 .source small {
   display: block;
+  color: var(--ink-2);
+  font-weight: var(--fw-extrabold);
+}
+
+/* 채점 뒤에 보여 주는 정답 근거와 해설. 길면 이 칸 안에서 스크롤한다. */
+.note {
+  display: grid;
+  gap: var(--space-10);
+  max-height: 360px;
+  padding: var(--space-12) var(--space-14);
+  overflow-y: auto;
+  border: var(--border-width-md) solid var(--mint-dark);
+  border-radius: var(--radius-md);
+  background: var(--cell);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}
+
+.note p {
+  margin: 0;
+}
+
+.note small {
   color: var(--ink-2);
   font-weight: var(--fw-extrabold);
 }
