@@ -1,4 +1,6 @@
 import { STAGE_HEIGHT } from '../constants/stage'
+import { useDebugStore } from '../store/debugStore'
+import { useIsDeveloper } from '../utils/developer'
 import { layersOf, PART_HEIGHT, PART_WIDTH, specOf } from './daughterParts'
 import styles from './Daughter.module.css'
 
@@ -18,7 +20,17 @@ export default function Daughter({
   style,
   ref,
 }) {
-  const { top, height: bodyRatio } = specOf(age)
+  const developer = useIsDeveloper()
+  const look = useDebugStore((state) => state.look)
+  const usePreview = import.meta.env.DEV && developer
+
+  const shownAge = usePreview && look.age !== null ? look.age : age
+  const shownWear = usePreview && look.wear !== null ? look.wear : wear
+  const shownHair = usePreview && look.hair !== null ? look.hair : hair
+  const shownFace = usePreview && look.face !== null ? look.face : face
+  const shownBag = usePreview && look.bag !== null ? look.bag : bag
+
+  const { top, height: bodyRatio } = specOf(shownAge)
   const scale = (STAGE_HEIGHT * bodyRatio) / (PART_HEIGHT * (1 - top))
   const width = PART_WIDTH * scale
   const height = PART_HEIGHT * scale
@@ -29,7 +41,13 @@ export default function Daughter({
       className={`${styles.daughter} ${className}`}
       style={{ left: x - width / 2, top: FLOOR - height, width, height, ...style }}
     >
-      {layersOf({ age, wear, hair, face, bag }).map((src) => (
+      {layersOf({
+        age: shownAge,
+        wear: shownWear,
+        hair: shownHair,
+        face: shownFace,
+        bag: shownBag,
+      }).map((src) => (
         <img key={src} src={src} alt="" />
       ))}
     </div>
