@@ -93,6 +93,8 @@
 .result {
   display: flex;
   justify-content: center;
+  align-items: baseline;
+  gap: var(--space-20);
   min-height: 60px;
   margin-top: 9px;
   font: var(--fw-extrabold) var(--fs-2xl) var(--font-title);
@@ -104,4 +106,10 @@
 
 .bad {
   color: var(--bad);
+}
+
+/* 결과 글자 옆에 작게 붙는 '맞는 짝 / 틀린 짝' */
+.pair {
+  color: var(--ink-2);
+  font-size: var(--fs-md);
 }

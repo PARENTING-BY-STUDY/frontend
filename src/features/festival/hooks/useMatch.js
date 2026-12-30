@@ -53,7 +53,8 @@ const END_LINES = {
 }
 
 // 네 종목이 함께 쓰는 경기 진행: 대사, 답 보내기, 승패
-export function useMatchPlay({ match, submit, opening }) {
+// onRejected: 서버가 답을 받지 않았을 때 까닭을 알려 주고 싶은 종목만 넣는다. (스피드벨)
+export function useMatchPlay({ match, submit, opening, onRejected }) {
   const { ids } = match
   const { after, cancelAll } = useTimers()
   const { lines, say } = useLines(opening)
@@ -68,7 +69,9 @@ export function useMatchPlay({ match, submit, opening }) {
       if (!over.current) onSuccess(response)
     },
     onError: (error) => {
-      if (!over.current && !error.retryable) match.reload()
+      if (over.current || error.retryable) return
+      onRejected?.(error)
+      match.reload()
     },
   })
 
