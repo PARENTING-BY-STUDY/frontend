@@ -9,6 +9,8 @@ import { pace } from '../../../store/paceStore'
 import styles from './SpeedBellPlay.module.css'
 
 const OPENING = { mine: '종은 내가 먼저 친다.', theirs: '손이 느리면 끝이야.', delay: 300 }
+// 서버가 잰 시간과 0.5초 넘게 차이 나서 종 친 것이 거절됐을 때의 대사
+const REJECTED_LINE = '어? 신호가 늦어서 방금 친 건 무효래.'
 const LIMIT_MS = 3000
 const SHOW_MS = 900
 const LAST_MS = 600
@@ -33,7 +35,16 @@ function readResult(before, { matched, myScore, opponentScore }) {
 export default function SpeedBellPlay({ match }) {
   const { content, contentAt, ids } = match
   const { roundId, roundNo, totalRounds, visibleCards } = content
-  const play = useMatchPlay({ match, submit: strikeSpeedBell, opening: OPENING })
+  const play = useMatchPlay({
+    match,
+    submit: strikeSpeedBell,
+    opening: OPENING,
+    // 거절되면 같은 카드가 다시 나온다. 까닭을 모르면 고장처럼 보이므로 딸이 말해 준다.
+    // 이미 답한 카드 같은 다른 오류는 지금 카드로 맞추기만 하면 되어 말하지 않는다.
+    onRejected: ({ businessCode }) => {
+      if (businessCode === 'INVALID_INPUT') play.say({ mine: REJECTED_LINE })
+    },
+  })
   // 이번 카드에 보낸 답과 결과. at이 지금 조회와 다르면 지난 카드의 것이다.
   const [turn, setTurn] = useState({ at: null })
   const [ringing, setRinging] = useState(false)
@@ -56,6 +67,8 @@ export default function SpeedBellPlay({ match }) {
       score: { my: response.myScore, opponent: response.opponentScore },
     })
     if (result?.theirs) play.say({ theirs: result.theirs })
+    // 답이 받아들여졌으면 '무효' 대사를 거둔다. 그대로 두면 다음 카드까지 남아 헷갈린다.
+    if (play.lines.mine.text === REJECTED_LINE) play.say({ mine: OPENING.mine })
 
     // 종을 쳤으면 3초가 찰 때까지, 안 쳤으면 결과를 읽을 만큼 보여 준다.
     const showMs = action === 'STRIKE' ? leftMs : result ? pace(SHOW_MS) : 0
