@@ -165,6 +165,8 @@ function Notebook({ gameId, daughter, face, subjects, firstId }) {
           <KeptCard
             card={card}
             failed={removeCard.isError && removeCard.variables === card.cardId}
+            // 한 장을 지우는 동안에는 모든 카드의 삭제 버튼을 잠가 요청이 겹치지 않게 한다.
+            deleting={removeCard.isPending}
             onDelete={() => removeCard.mutate(card.cardId)}
           />
         ),
@@ -303,13 +305,14 @@ function Notebook({ gameId, daughter, face, subjects, firstId }) {
   )
 }
 
-function KeptCard({ card, failed, onDelete }) {
+// 보관함의 카드 한 장. failed면 '다시 시도'를 보여 주고, deleting이면 삭제 버튼을 누를 수 없다.
+function KeptCard({ card, failed, deleting, onDelete }) {
   return (
     <div className={blockStyles.questions}>
       <QuestionRow item={{ question: card.term, core: card.meaning }}>
         {card.source?.locator && <span className={blockStyles.source}>{locatorText(card.source.locator)}</span>}
         <span className={styles.cardSubject}>{card.subject}</span>
-        <button type="button" className={styles.cardDelete} onClick={onDelete}>
+        <button type="button" className={styles.cardDelete} disabled={deleting} onClick={onDelete}>
           삭제
         </button>
         {failed && <RetryNotice onRetry={onDelete} />}
