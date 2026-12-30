@@ -1,10 +1,9 @@
 import { useRef, useState } from 'react'
 import Button from '../../../components/Button'
 import Icon from '../../../components/Icon'
+import { ACCEPT } from '../uploadProblem'
 import styles from './DropZone.module.css'
 import SubscribeBadge from './SubscribeBadge'
-
-const ACCEPT = '.pdf,.txt,.doc,.docx,.hwp,.hwpx,.md'
 
 // 파일을 끌어오거나 고르는 칸. locked면 보관 칸이 다 찬 상태
 export default function DropZone({ locked, onFile, onSubscribe }) {

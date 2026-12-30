@@ -14,6 +14,7 @@ import { useStepProgress } from '../hooks/useStepProgress'
 
 const STEP_SAYS = ['아빠가 준 자료 읽는 중…', '개념끼리 실로 잇는 중!', '노트 쓰는 중이야. 조금만!']
 const FAILED_SAY = '아빠… 뭔가 꼬였나 봐.'
+const REPLACE_SAY = '아빠, 이 파일은 못 읽겠어… 다른 걸로 줄래?'
 const DONE_SAY = '아빠, 이거 다 배우는 거야? 기대돼!'
 
 export default function CurriculumPage() {
@@ -27,7 +28,7 @@ export default function CurriculumPage() {
   const retry = useRetryDocument()
   const retryKey = useRef(null)
   const figureRef = useRef(null)
-  const { status, curriculum, failedStep } = document.data ?? {}
+  const { status, curriculum, failedStep, recoveryAction } = document.data ?? {}
   const { step, percent, done, restart } = useStepProgress(status, failedStep)
 
   if (!documentId) return <Navigate to="/documents" replace />
@@ -40,7 +41,11 @@ export default function CurriculumPage() {
   }
 
   const failed = status === 'FAILED'
-  const say = failed ? FAILED_SAY : done ? DONE_SAY : STEP_SAYS[Math.min(step, 2)]
+  // 실패했을 때 할 일은 서버가 정해 준다. (DOC-API-017)
+  // RETRY: 같은 파일로 다시 시도한다. REPLACE_FILE: 파일을 읽을 수 없어 다른 파일을 올려야 한다.
+  // REPLACE_FILE인데 다시 시도하면 서버가 409로 거절하므로 그 버튼을 보여 주지 않는다.
+  const needsNewFile = failed && recoveryAction === 'REPLACE_FILE'
+  const say = needsNewFile ? REPLACE_SAY : failed ? FAILED_SAY : done ? DONE_SAY : STEP_SAYS[Math.min(step, 2)]
 
   const retryProcessing = () => {
     if (retry.isPending) return
@@ -58,6 +63,12 @@ export default function CurriculumPage() {
       },
     )
   }
+
+  // 다시 시도가 거절되거나 연결이 끊기면 서버가 준 이유를 창에 보여 준다. (DOC-API-003, 예: 보관 한도 초과)
+  const failedWarning = retry.error?.message ?? '자료를 처리하는 중 문제가 생겼습니다.'
+
+  // 자료 화면으로 돌아가 다른 파일을 고른다. 편성에서 왔다면 돌아갈 곳도 그대로 전달한다.
+  const chooseOther = () => navigate(fromSchedule ? '/documents?from=schedule' : '/documents')
 
   // 편성에서 새 과목을 더했을 때 자동 넘김이면 바로 첫 장, 아니면 메인에서 딸이 안내한다.
   const start = () => {
@@ -86,14 +97,19 @@ export default function CurriculumPage() {
       {failed && (
         <Dialog
           title="자료 처리 실패"
-          warning="자료를 처리하는 중 문제가 생겼습니다."
-          actions={[
-            { label: '다시 시도', primary: true, onClick: retryProcessing },
-            {
-              label: '다른 자료',
-              onClick: () => navigate(fromSchedule ? '/documents?from=schedule' : '/documents'),
-            },
-          ]}
+          warning={
+            needsNewFile
+              ? '이 파일에서는 배울 내용을 읽을 수 없습니다. 다른 PDF를 올려 주세요.'
+              : failedWarning
+          }
+          actions={
+            needsNewFile
+              ? [{ label: '다른 파일 올리기', primary: true, onClick: chooseOther }]
+              : [
+                  { label: '다시 시도', primary: true, onClick: retryProcessing },
+                  { label: '다른 자료', onClick: chooseOther },
+                ]
+          }
         />
       )}
     </>
