@@ -38,6 +38,12 @@
   height: 78px;
 }
 
+/* 금화 그림과 숫자의 가운데 높이를 맞춘다. */
+.gold {
+  display: flex;
+  align-items: center;
+}
+
 .event {
   display: grid;
 }

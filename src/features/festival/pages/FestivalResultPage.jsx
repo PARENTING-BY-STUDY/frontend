@@ -59,7 +59,7 @@ export default function FestivalResultPage() {
           <b>
             {event.stat} +{result.statBonus}
           </b>
-          <b>
+          <b className={styles.gold}>
             <Icon id="IC-85" size="sm" className={styles.icon} />
             {result.gold}
           </b>
