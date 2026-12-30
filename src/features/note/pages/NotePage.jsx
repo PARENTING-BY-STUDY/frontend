@@ -15,6 +15,7 @@ import { ChapterTabs, SubjectTabs } from '../components/BookTabs'
 import NoteBlock, { QuestionRow } from '../components/NoteBlock'
 import blockStyles from '../components/NoteBlock.module.css'
 import NoteBook from '../components/NoteBook'
+import NoteErrorDialog from '../components/NoteErrorDialog'
 import {
   useArchivedNote,
   useArchivedNotes,
@@ -64,12 +65,14 @@ export default function NotePage() {
       daughter={game.daughter}
       face={EMOTIONS[game.emotion].face}
       subjects={subjects}
+      // 구독이 끝나 잠긴 과목이 있는지. 열 수 있는 노트가 없을 때 그 까닭을 바르게 알려 주려고 넘긴다.
+      hasLocked={documents.data.documents.some(({ locked }) => locked)}
       firstId={(asked ?? subjects[0])?.id ?? null}
     />
   )
 }
 
-function Notebook({ gameId, daughter, face, subjects, firstId }) {
+function Notebook({ gameId, daughter, face, subjects, hasLocked, firstId }) {
   const navigate = useNavigate()
   const entering = useLocation().state?.seamless === true
   const markRead = useNoteStore((state) => state.markRead)
@@ -94,6 +97,7 @@ function Notebook({ gameId, daughter, face, subjects, firstId }) {
     name: subject,
   }))
   const source = selected.archived ? archivedNote : note
+  const failed = source.isError && !source.data // 보여 줄 노트가 하나도 없는 실패
   const subject = (selected.archived ? archived : subjects).find(({ id }) => id === selected.id)?.name ?? ''
   const chapters = useMemo(
     () => [...(source.data?.chapters ?? [])].sort((a, b) => a.no - b.no),
@@ -144,7 +148,8 @@ function Notebook({ gameId, daughter, face, subjects, firstId }) {
   }
 
   useEffect(() => {
-    if (deleting) return undefined
+    // 창이 떠 있는 동안에는 뒤의 노트가 키보드로 넘어가거나 닫히지 않게 한다.
+    if (deleting || failed) return undefined
     const onKeyDown = (event) => {
       if (event.key === 'ArrowRight') bookRef.current?.turn(1)
       if (event.key === 'ArrowLeft') bookRef.current?.turn(-1)
@@ -181,9 +186,13 @@ function Notebook({ gameId, daughter, face, subjects, firstId }) {
     }))
   }
 
-  // 이어지는 단원은 지금 배우는 장에 대해서만 내려온다.
-  const links = chapter && chapter === current ? (source.data?.links ?? []) : []
-  const linked = chapters.filter(({ chapterId }) => links.some((link) => link.chapterId === chapterId))
+  // 이전 단원 연결(DOC-011)은 지금 배우는 장에 대해서만 내려온다. 보관된 노트에는 links가 없다.
+  // 한 장에 연결이 여러 개일 수 있으므로 장이 아니라 연결마다 한 줄씩 보여 준다.
+  const links = (chapter && chapter === current ? (source.data?.links ?? []) : [])
+    // 연결에는 장 ID만 있어, 눌렀을 때 옮겨 갈 장 번호(no)를 찾아 붙인다.
+    .map((link) => ({ ...link, no: chapters.find(({ chapterId }) => chapterId === link.chapterId)?.no }))
+    // 열 수 없는 장으로 가는 연결은 보여 주지 않는다.
+    .filter(({ no }) => no !== undefined)
   const titleOf = (no) => chapterTitle(subject, no)
 
   const header = {
@@ -208,25 +217,46 @@ function Notebook({ gameId, daughter, face, subjects, firstId }) {
       </>
     ),
   }[page] ?? (
-    chapter && (
+    // 열 수 있는 과목이 없으면 빈 책 대신 안내를 보여 준다. 잠긴 과목 때문이면 구독 안내를 보여 준다.
+    selected.id === null ? (
+      <p className={styles.empty}>
+        {hasLocked ? '지금 볼 수 있는 정리 노트가 없어요.' : '아직 열린 정리 노트가 없어요.'}
+        <br />
+        {hasLocked ? '잠긴 자료는 구독하면 다시 볼 수 있어요.' : '자료를 배우기 시작하면 여기에 채워져요.'}
+      </p>
+    ) : chapter && (
       <>
         <h2 className={styles.title}>{titleOf(chapter.no)}</h2>
         <div className={styles.subtitle}>{subject}</div>
-        {linked.map(({ no }) => (
-          <button
-            key={no}
-            type="button"
-            className={`tip ${styles.link}`}
-            data-tip="이어지는 단원"
-            onClick={() => openTab(no)}
-          >
-            <Icon id="IC-114" size="sm" className={styles.linkIcon} />
-            {no}. {titleOf(no)}
-          </button>
-        ))}
+        {links.length > 0 && (
+          <div className={styles.links} role="group" aria-label="이전 단원 연결">
+            {links.map(({ chapterId, relation, description, no }) => (
+              // 같은 장이라도 관계 종류나 내용이 다르면 다른 연결이므로 셋을 묶어 key로 쓴다.
+              <button
+                key={`${chapterId}-${relation}-${description}`}
+                type="button"
+                className={styles.link}
+                onClick={() => openTab(no)}
+              >
+                <Icon id="IC-114" size="sm" className={styles.linkIcon} />
+                {/* 연결 내용은 서버가 만든 문장을 그대로 보여 준다. (DOC-API-015) */}
+                <span>
+                  {description} ({no}장)
+                </span>
+              </button>
+            ))}
+          </div>
+        )}
       </>
     )
   )
+
+  // 삭제 창을 닫는다. 지우는 중에는 결과를 보기 전에 창이 사라지지 않게 닫지 않는다.
+  const closeDeleting = () => {
+    if (removeNote.isPending) return
+    setDeleting(false)
+    removeNote.reset() // 창을 다시 열었을 때 지난 실패 표시가 남지 않게 한다.
+  }
 
   const deleteNote = () =>
     removeNote.mutate(selected.id, {
@@ -281,9 +311,14 @@ function Notebook({ gameId, daughter, face, subjects, firstId }) {
       />
       <Daughter x={1665} age={daughter.age} face={face} />
       {source.isLoading && <Loading />}
-      {source.isError && !source.data && (
+      {failed && (
         <div data-note-control="">
-          <ConnectionDialog onRetry={source.refetch} />
+          {/* close()는 읽음 표시까지 남기므로, 열지 못한 노트에서는 화면만 옮긴다. */}
+          <NoteErrorDialog
+            error={source.error}
+            onRetry={source.refetch}
+            onMain={() => navigate('/main')}
+          />
         </div>
       )}
       {deleting && (
@@ -291,10 +326,11 @@ function Notebook({ gameId, daughter, face, subjects, firstId }) {
           <Dialog
             title="정리 노트 삭제"
             warning={`${subject} · 되돌릴 수 없어요.`}
-            onClose={() => setDeleting(false)}
+            onClose={closeDeleting}
             actions={[
-              { label: '삭제', primary: true, onClick: deleteNote },
-              { label: '취소', onClick: () => setDeleting(false) },
+              // 지우는 동안에는 두 버튼을 모두 잠가 같은 삭제 요청이 두 번 가지 않게 한다.
+              { label: '삭제', primary: true, disabled: removeNote.isPending, onClick: deleteNote },
+              { label: '취소', disabled: removeNote.isPending, onClick: closeDeleting },
             ]}
           >
             {removeNote.isError && <RetryNotice onRetry={deleteNote} />}

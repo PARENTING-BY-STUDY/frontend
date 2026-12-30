@@ -199,6 +199,8 @@ export default function NoteBlock({ block, onSource }) {
       return (
         <div className={styles.summary}>
           <b>요약</b> {block.text}
+          {/* 요약도 다른 칸처럼 근거가 된 원문 위치를 보여 준다. (DOC-006) */}
+          {footer}
         </div>
       )
     case 'figure':
