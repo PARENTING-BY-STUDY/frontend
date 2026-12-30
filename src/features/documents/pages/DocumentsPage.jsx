@@ -19,7 +19,7 @@ import {
   useRetryDocument,
   useUploadDocument,
 } from '../hooks/useDocumentFiles'
-import { fileLimitOf, uploadProblem } from '../uploadProblem'
+import { fileLimitOf, isPdf, uploadProblem } from '../uploadProblem'
 import styles from './DocumentsPage.module.css'
 
 const toMegabytes = (bytes) => Math.round((bytes / 1048576) * 10) / 10
@@ -112,6 +112,13 @@ export default function DocumentsPage() {
 
   const addFile = (file) => {
     const draft = { id: crypto.randomUUID(), file, megabytes: toMegabytes(file.size) }
+    // PDF가 아니면 서버도 415로 거절한다. 큰 파일을 다 보낸 뒤에 거절당하지 않도록 보내기 전에 알려 준다.
+    if (!isPdf(file)) {
+      const problem = uploadProblem({ businessCode: 'FILE_TYPE_UNSUPPORTED' }, draft.megabytes, fileLimit)
+      setDrafts((current) => [...current, { ...draft, state: 'rejected', problem }])
+      speak(problem.say)
+      return
+    }
     setDrafts((current) => [...current, draft])
     send(draft)
   }
