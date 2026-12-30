@@ -15,6 +15,7 @@ import { ChapterTabs, SubjectTabs } from '../components/BookTabs'
 import NoteBlock, { QuestionRow } from '../components/NoteBlock'
 import blockStyles from '../components/NoteBlock.module.css'
 import NoteBook from '../components/NoteBook'
+import NoteErrorDialog from '../components/NoteErrorDialog'
 import {
   useArchivedNote,
   useArchivedNotes,
@@ -94,6 +95,7 @@ function Notebook({ gameId, daughter, face, subjects, firstId }) {
     name: subject,
   }))
   const source = selected.archived ? archivedNote : note
+  const failed = source.isError && !source.data // 보여 줄 노트가 하나도 없는 실패
   const subject = (selected.archived ? archived : subjects).find(({ id }) => id === selected.id)?.name ?? ''
   const chapters = useMemo(
     () => [...(source.data?.chapters ?? [])].sort((a, b) => a.no - b.no),
@@ -144,7 +146,8 @@ function Notebook({ gameId, daughter, face, subjects, firstId }) {
   }
 
   useEffect(() => {
-    if (deleting) return undefined
+    // 창이 떠 있는 동안에는 뒤의 노트가 키보드로 넘어가거나 닫히지 않게 한다.
+    if (deleting || failed) return undefined
     const onKeyDown = (event) => {
       if (event.key === 'ArrowRight') bookRef.current?.turn(1)
       if (event.key === 'ArrowLeft') bookRef.current?.turn(-1)
@@ -212,7 +215,14 @@ function Notebook({ gameId, daughter, face, subjects, firstId }) {
       </>
     ),
   }[page] ?? (
-    chapter && (
+    // 아직 배우기 시작한 과목이 없으면 빈 책 대신 안내를 보여 준다.
+    selected.id === null ? (
+      <p className={styles.empty}>
+        아직 열린 정리 노트가 없어요.
+        <br />
+        자료를 배우기 시작하면 여기에 채워져요.
+      </p>
+    ) : chapter && (
       <>
         <h2 className={styles.title}>{titleOf(chapter.no)}</h2>
         <div className={styles.subtitle}>{subject}</div>
@@ -299,9 +309,14 @@ function Notebook({ gameId, daughter, face, subjects, firstId }) {
       />
       <Daughter x={1665} age={daughter.age} face={face} />
       {source.isLoading && <Loading />}
-      {source.isError && !source.data && (
+      {failed && (
         <div data-note-control="">
-          <ConnectionDialog onRetry={source.refetch} />
+          {/* close()는 읽음 표시까지 남기므로, 열지 못한 노트에서는 화면만 옮긴다. */}
+          <NoteErrorDialog
+            error={source.error}
+            onRetry={source.refetch}
+            onMain={() => navigate('/main')}
+          />
         </div>
       )}
       {deleting && (

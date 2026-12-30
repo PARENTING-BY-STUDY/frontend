@@ -16,6 +16,13 @@
   font: var(--fw-regular) var(--fs-2xl) var(--font-hand);
 }
 
+/* 열린 노트가 없을 때의 안내 */
+.empty {
+  margin: 21px 0 0;
+  color: var(--ink-2);
+  font: var(--fw-regular) var(--fs-2xl) / 1.5 var(--font-hand);
+}
+
 /* 이전 단원 연결 목록. 연결이 많으면 이 칸 안에서 스크롤해 노트 본문 자리를 남긴다. */
 .links {
   display: grid;
