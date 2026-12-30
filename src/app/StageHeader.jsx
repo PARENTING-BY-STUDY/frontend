@@ -1,9 +1,10 @@
 import { useEffect, useEffectEvent, useState } from 'react'
-import { useLocation, useNavigate } from 'react-router'
+import { useNavigate } from 'react-router'
 import Dialog from '../components/Dialog'
 import Knob from '../components/Knob'
 import SoundControl from '../components/SoundControl'
 import { useLogout } from '../features/auth/hooks/useAuth'
+import { useDebugStore } from '../store/debugStore'
 import { useIsDeveloper } from '../utils/developer'
 import styles from './StageHeader.module.css'
 
@@ -13,16 +14,16 @@ export default function StageHeader({ exit }) {
   const [asking, setAsking] = useState(false)
   const logout = useLogout()
   const developer = useIsDeveloper()
-  const { pathname } = useLocation()
+  const debugOpen = useDebugStore((state) => state.open)
+  const toggleDebug = useDebugStore((state) => state.toggleOpen)
 
-  const toggleDebug = () => navigate(pathname === '/debug' ? '/main' : '/debug')
   const handleKeyDown = useEffectEvent((event) => {
     if (!event.ctrlKey || !event.shiftKey || event.code !== 'KeyD') return
     event.preventDefault()
     if (!event.repeat) toggleDebug()
   })
   useEffect(() => {
-    if (!developer) return undefined
+    if (!import.meta.env.DEV || !developer) return undefined
     const listen = (event) => handleKeyDown(event)
     document.addEventListener('keydown', listen)
     return () => document.removeEventListener('keydown', listen)
@@ -47,6 +48,7 @@ export default function StageHeader({ exit }) {
               type="button"
               className={styles.debug}
               data-bubble-avoid="6"
+              aria-pressed={debugOpen}
               aria-keyshortcuts="Control+Shift+D"
               onClick={toggleDebug}
             >

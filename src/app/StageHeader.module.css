@@ -27,3 +27,9 @@
     sans-serif;
   letter-spacing: 0.08em;
 }
+
+.debug[aria-pressed='true'] {
+  border-color: #2f5bd3;
+  background: #2f5bd3;
+  color: #fff;
+}
