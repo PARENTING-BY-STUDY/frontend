@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/react-query'
 import { getDocuments } from '../../../api/documentApi'
 import { gameKeys } from '../../../hooks/useGame'
 import { getDocumentStatus, retryDocument, uploadDocument } from '../api/documentsApi'
@@ -27,6 +27,30 @@ export function useDocumentStatus(documentId) {
     enabled: Boolean(documentId),
     refetchInterval: ({ state }) => (isWorking(state.data?.status) ? POLL_MS : false),
   })
+}
+
+// 처리에 실패한 자료마다 할 일을 조회한다. 결과는 { 자료 ID: 'RETRY' | 'REPLACE_FILE' }이다. (DOC-API-017)
+// 목록 API(DOC-API-001)에는 실패했다는 상태만 있고 할 일(recoveryAction)이 없어서, 실패한 자료만 따로 물어본다.
+export function useRecoveryActions(documents = []) {
+  const failedIds = documents
+    .filter(({ status }) => status === 'FAILED')
+    .map(({ documentId }) => documentId)
+  const results = useQueries({
+    queries: failedIds.map((documentId) => ({
+      queryKey: statusKey(documentId),
+      queryFn: () => getDocumentStatus(documentId),
+      // 같은 자료가 다시 실패하면 할 일이 바뀔 수 있어, 화면에 다시 나올 때마다 새로 조회한다.
+      staleTime: 0,
+    })),
+  })
+  return Object.fromEntries(
+    failedIds.map((documentId, index) => {
+      const { data, isError } = results[index]
+      // 조회하지 못했으면 다시 시도할 수 있게 둔다. 할 수 없는 자료면 서버가 거절하고 이유를 알려 준다.
+      const action = data?.status === 'FAILED' ? data.recoveryAction : isError ? 'RETRY' : undefined
+      return [documentId, action]
+    }),
+  )
 }
 
 function useRefreshSubjects() {

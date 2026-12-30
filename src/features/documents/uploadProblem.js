@@ -14,6 +14,20 @@ export const isPdf = (file) => file.name.toLowerCase().endsWith('.pdf')
 export const fileLimitOf = (maxCount) =>
   maxCount > 1 ? { pages: 500, megabytes: 50 } : { pages: 50, megabytes: 10 }
 
+// 처리 재시도가 안 됐을 때 딸이 하는 말 (DOC-API-003)
+export function retrySay(error) {
+  switch (error.businessCode) {
+    // 실패한 자료는 보관 개수에서 빠져 있다가 다시 시도하면 들어간다. 그사이 칸이 찼으면 거절된다.
+    case 'DOCUMENT_LIMIT_EXCEEDED':
+      return '아빠, 자료 칸이 꽉 차서 지금은 다시 못 해…'
+    // 이미 다시 처리 중이거나 파일을 바꿔야 하는 자료. 목록을 새로 불러와 지금 상태를 보여 준다.
+    case 'DOCUMENT_NOT_FAILED':
+      return '아빠, 이건 다시 시도할 수 없대. 목록을 다시 봐 줘!'
+    default:
+      return '아빠, 다시 시도가 잘 안 됐어… 조금 있다가 또 눌러 줄래?'
+  }
+}
+
 // 서버가 거절한 파일의 { reason, icon, limited, say }
 export function uploadProblem(error, megabytes, limit) {
   switch (error.businessCode) {

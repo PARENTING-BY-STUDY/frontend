@@ -16,10 +16,11 @@ import SubscribeBadge from '../components/SubscribeBadge'
 import {
   isWorking,
   useDocumentList,
+  useRecoveryActions,
   useRetryDocument,
   useUploadDocument,
 } from '../hooks/useDocumentFiles'
-import { fileLimitOf, isPdf, uploadProblem } from '../uploadProblem'
+import { fileLimitOf, isPdf, retrySay, uploadProblem } from '../uploadProblem'
 import styles from './DocumentsPage.module.css'
 
 const toMegabytes = (bytes) => Math.round((bytes / 1048576) * 10) / 10
@@ -43,6 +44,8 @@ export default function DocumentsPage() {
   const retryKeys = useRef(new Map())
 
   const documents = list.data?.documents
+  // 실패한 자료마다 다시 시도할지, 파일을 바꿔야 하는지
+  const recoveryActions = useRecoveryActions(documents)
   const isEmpty = documents?.length === 0
   const greeting = isEmpty && drafts.length === 0 ? '아빠, 뭐 공부할 거야?' : ''
   const [greeted, setGreeted] = useState(false)
@@ -130,8 +133,16 @@ export default function DocumentsPage() {
     retry.mutate(
       { idempotencyKey: keys.get(documentId), documentId },
       {
-        onSuccess: () => keys.delete(documentId),
-        onError: (error) => !error.retryable && keys.delete(documentId),
+        onSuccess: () => {
+          keys.delete(documentId)
+          // 앞에서 거절돼 나온 말풍선이 남아 있으면 지운다.
+          speak('')
+        },
+        onError: (error) => {
+          // 서버가 거절한 요청은 끝난 것이므로 다음에는 새 요청 키를 쓴다. 연결 오류면 같은 키로 다시 보낸다.
+          if (!error.retryable) keys.delete(documentId)
+          speak(retrySay(error))
+        },
       },
     )
   }
@@ -149,8 +160,12 @@ export default function DocumentsPage() {
     const working = isWorking(item.status)
     const selectable = canSelect(item)
     const row = { icon: 'IC-15', title: item.title, detail: size }
-    if (item.status === 'FAILED') Object.assign(row, { icon: 'IC-76', state: '처리 실패', failed: true })
-    else if (working && !selectable) Object.assign(row, { icon: 'IC-113', spinning: true, state: '처리 중' })
+    const recoveryAction = recoveryActions[item.documentId]
+    if (item.status === 'FAILED') {
+      // 파일을 바꿔야 하는 자료는 다시 시도해도 서버가 거절하므로, 버튼 대신 이유를 보여 준다.
+      const state = recoveryAction === 'REPLACE_FILE' ? '처리 실패 · 다른 파일 필요' : '처리 실패'
+      Object.assign(row, { icon: 'IC-76', state, failed: true })
+    } else if (working && !selectable) Object.assign(row, { icon: 'IC-113', spinning: true, state: '처리 중' })
     else if (item.locked) row.icon = 'IC-69'
     else if (isInUse(item)) {
       row.icon = 'IC-79'
@@ -163,7 +178,7 @@ export default function DocumentsPage() {
         selected={item.documentId === selectedId}
         onSelect={selectable ? () => setSelectedId(item.documentId) : undefined}
       >
-        {item.status === 'FAILED' && (
+        {recoveryAction === 'RETRY' && (
           <RowButton onClick={() => retryProcessing(item.documentId)}>다시 시도</RowButton>
         )}
         {/* 자료 삭제는 고도화 기능이라 자리만 두고 동작은 넣지 않는다. */}
