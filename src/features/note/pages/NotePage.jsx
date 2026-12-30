@@ -181,9 +181,13 @@ function Notebook({ gameId, daughter, face, subjects, firstId }) {
     }))
   }
 
-  // 이어지는 단원은 지금 배우는 장에 대해서만 내려온다.
-  const links = chapter && chapter === current ? (source.data?.links ?? []) : []
-  const linked = chapters.filter(({ chapterId }) => links.some((link) => link.chapterId === chapterId))
+  // 이전 단원 연결(DOC-011)은 지금 배우는 장에 대해서만 내려온다. 보관된 노트에는 links가 없다.
+  // 한 장에 연결이 여러 개일 수 있으므로 장이 아니라 연결마다 한 줄씩 보여 준다.
+  const links = (chapter && chapter === current ? (source.data?.links ?? []) : [])
+    // 연결에는 장 ID만 있어, 눌렀을 때 옮겨 갈 장 번호(no)를 찾아 붙인다.
+    .map((link) => ({ ...link, no: chapters.find(({ chapterId }) => chapterId === link.chapterId)?.no }))
+    // 열 수 없는 장으로 가는 연결은 보여 주지 않는다.
+    .filter(({ no }) => no !== undefined)
   const titleOf = (no) => chapterTitle(subject, no)
 
   const header = {
@@ -212,18 +216,25 @@ function Notebook({ gameId, daughter, face, subjects, firstId }) {
       <>
         <h2 className={styles.title}>{titleOf(chapter.no)}</h2>
         <div className={styles.subtitle}>{subject}</div>
-        {linked.map(({ no }) => (
-          <button
-            key={no}
-            type="button"
-            className={`tip ${styles.link}`}
-            data-tip="이어지는 단원"
-            onClick={() => openTab(no)}
-          >
-            <Icon id="IC-114" size="sm" className={styles.linkIcon} />
-            {no}. {titleOf(no)}
-          </button>
-        ))}
+        {links.length > 0 && (
+          <div className={styles.links} role="group" aria-label="이전 단원 연결">
+            {links.map(({ chapterId, relation, description, no }) => (
+              // 같은 장이라도 관계 종류나 내용이 다르면 다른 연결이므로 셋을 묶어 key로 쓴다.
+              <button
+                key={`${chapterId}-${relation}-${description}`}
+                type="button"
+                className={styles.link}
+                onClick={() => openTab(no)}
+              >
+                <Icon id="IC-114" size="sm" className={styles.linkIcon} />
+                {/* 연결 내용은 서버가 만든 문장을 그대로 보여 준다. (DOC-API-015) */}
+                <span>
+                  {description} ({no}장)
+                </span>
+              </button>
+            ))}
+          </div>
+        )}
       </>
     )
   )

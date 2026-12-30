@@ -16,6 +16,17 @@
   font: var(--fw-regular) var(--fs-2xl) var(--font-hand);
 }
 
+/* 이전 단원 연결 목록. 연결이 많으면 이 칸 안에서 스크롤해 노트 본문 자리를 남긴다. */
+.links {
+  display: grid;
+  justify-items: start;
+  max-height: 220px;
+  margin-bottom: 9px;
+  overflow-y: auto;
+  scrollbar-color: var(--locked) transparent;
+  scrollbar-width: thin;
+}
+
 .link {
   display: inline-flex;
   align-items: center;
@@ -27,9 +38,11 @@
   background: none;
   color: #6a5a46;
   font: var(--fw-regular) var(--fs-19) var(--font-hand);
+  text-align: left;
 }
 
 .link .linkIcon {
+  flex: none;
   width: 27px;
   height: 27px;
 }
