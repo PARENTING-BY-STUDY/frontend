@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import Button from '../../../components/Button'
 import Icon from '../../../components/Icon'
-import Paper from '../../../components/Paper'
 import RetryNotice from '../../../components/RetryNotice'
 import { locatorText } from '../../../utils/locator'
 import { submitPinpoint } from '../api/festivalApi'
@@ -77,33 +76,38 @@ export default function PinpointPlay({ match }) {
           ))}
         </div>
       </div>
-      <div className={styles.section}>{answer ? '정답과 해설' : '근거 · 정리 노트'}</div>
+      <div className={styles.section}>
+        {answer ? '정답과 해설' : '근거 · 정리 노트'}
+        {/* 아직 고르지 않은 것을 알려 반박 버튼이 꺼진 까닭을 알 수 있게 한다. 원문을 펼쳐도 가려지지 않는 자리다. */}
+        {!answer && !locked && (
+          <span className={styles.guide}>{guideText(sentenceId, evidenceId)}</span>
+        )}
+      </div>
       {/* 경기판 높이가 정해져 있어, 채점 뒤에는 근거 칸이 있던 자리에 정답과 해설을 보여 준다. */}
       {answer ? (
         <AnswerNote answer={answer} missedEvidence={missedEvidence} />
       ) : (
-        <>
-          <div className={styles.evidences}>
-            {content.evidences.map((evidence) => (
-              <EvidenceCard
-                key={evidence.evidenceId}
-                evidence={evidence}
-                selected={evidence.evidenceId === evidenceId}
-                sourceOpened={evidence.evidenceId === openedSource}
-                onSelect={() => choose({ evidenceId: evidence.evidenceId })}
-                onToggleSource={() => toggleSource(evidence.evidenceId)}
-              />
-            ))}
-          </div>
-          {source && (
-            <Paper className={styles.source}>
-              <small>{sourceName(source)}</small>
-              {source.sentence}
-            </Paper>
-          )}
-        </>
+        <div className={styles.evidences}>
+          {content.evidences.map((evidence) => (
+            <EvidenceCard
+              key={evidence.evidenceId}
+              evidence={evidence}
+              selected={evidence.evidenceId === evidenceId}
+              sourceOpened={evidence.evidenceId === openedSource}
+              onSelect={() => choose({ evidenceId: evidence.evidenceId })}
+              onToggleSource={() => toggleSource(evidence.evidenceId)}
+            />
+          ))}
+        </div>
       )}
       <div className={styles.actions}>
+        {/* 원문을 버튼 왼쪽에 펼친다. 버튼 위에 펼치면 버튼이 경기판 밖으로 밀려난다. */}
+        {!answer && source && (
+          <div className={styles.source} role="status" tabIndex={0}>
+            <small>{sourceName(source)}</small>
+            {source.sentence}
+          </div>
+        )}
         {play.failed && <RetryNotice onRetry={() => play.retry(handleAnswered)} />}
         {/* 채점이 끝나면 반박 버튼 자리에 다음으로 넘어가는 버튼을 둔다. */}
         {waiting ? (
@@ -129,6 +133,14 @@ export default function PinpointPlay({ match }) {
       )}
     </MatchFrame>
   )
+}
+
+// 주장과 근거 중 아직 고르지 않은 것을 안내한다. 둘 다 골랐으면 빈 글이다.
+const guideText = (sentenceId, evidenceId) => {
+  if (sentenceId === null && evidenceId === null) return '틀린 주장과 근거를 하나씩 골라 주세요.'
+  if (sentenceId === null) return '틀린 주장도 하나 골라 주세요.'
+  if (evidenceId === null) return '반박할 근거도 하나 골라 주세요.'
+  return ''
 }
 
 const sourceName = ({ documentName, locator }) =>
