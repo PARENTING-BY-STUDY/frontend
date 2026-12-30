@@ -45,10 +45,22 @@ export function useArchivedNote(archivedNoteId) {
   })
 }
 
+// 보관된 노트 한 권을 지운다. 다른 창에서 먼저 지워 이미 없는 노트(404)면 지운 것과 같으므로 성공으로 본다.
+async function removeArchivedNote(archivedNoteId) {
+  try {
+    await deleteArchivedNote(archivedNoteId)
+  } catch (error) {
+    // 그 밖의 오류는 그대로 던져 삭제 창에 '다시 시도'를 보여 준다.
+    if (error.businessCode !== 'ARCHIVED_NOTE_NOT_FOUND') throw error
+  }
+}
+
+// 보관된 노트 삭제(DOC-API-009)
 export function useDeleteArchivedNote() {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: deleteArchivedNote,
+    mutationFn: removeArchivedNote,
+    // 목록을 다 불러올 때까지 기다리므로 그동안 isPending이 true로 남아 삭제 버튼이 잠긴다.
     onSuccess: () => queryClient.invalidateQueries({ queryKey: keys.archivedList }),
   })
 }

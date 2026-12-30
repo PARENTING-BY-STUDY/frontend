@@ -239,6 +239,13 @@ function Notebook({ gameId, daughter, face, subjects, firstId }) {
     )
   )
 
+  // 삭제 창을 닫는다. 지우는 중에는 결과를 보기 전에 창이 사라지지 않게 닫지 않는다.
+  const closeDeleting = () => {
+    if (removeNote.isPending) return
+    setDeleting(false)
+    removeNote.reset() // 창을 다시 열었을 때 지난 실패 표시가 남지 않게 한다.
+  }
+
   const deleteNote = () =>
     removeNote.mutate(selected.id, {
       onSuccess: () => {
@@ -302,10 +309,11 @@ function Notebook({ gameId, daughter, face, subjects, firstId }) {
           <Dialog
             title="정리 노트 삭제"
             warning={`${subject} · 되돌릴 수 없어요.`}
-            onClose={() => setDeleting(false)}
+            onClose={closeDeleting}
             actions={[
-              { label: '삭제', primary: true, onClick: deleteNote },
-              { label: '취소', onClick: () => setDeleting(false) },
+              // 지우는 동안에는 두 버튼을 모두 잠가 같은 삭제 요청이 두 번 가지 않게 한다.
+              { label: '삭제', primary: true, disabled: removeNote.isPending, onClick: deleteNote },
+              { label: '취소', disabled: removeNote.isPending, onClick: closeDeleting },
             ]}
           >
             {removeNote.isError && <RetryNotice onRetry={deleteNote} />}
