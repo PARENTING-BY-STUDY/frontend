@@ -64,6 +64,9 @@ export default function CurriculumPage() {
     )
   }
 
+  // 다시 시도가 거절되거나 연결이 끊기면 서버가 준 이유를 창에 보여 준다. (DOC-API-003, 예: 보관 한도 초과)
+  const failedWarning = retry.error?.message ?? '자료를 처리하는 중 문제가 생겼습니다.'
+
   // 자료 화면으로 돌아가 다른 파일을 고른다. 편성에서 왔다면 돌아갈 곳도 그대로 전달한다.
   const chooseOther = () => navigate(fromSchedule ? '/documents?from=schedule' : '/documents')
 
@@ -97,7 +100,7 @@ export default function CurriculumPage() {
           warning={
             needsNewFile
               ? '이 파일에서는 배울 내용을 읽을 수 없습니다. 다른 PDF를 올려 주세요.'
-              : '자료를 처리하는 중 문제가 생겼습니다.'
+              : failedWarning
           }
           actions={
             needsNewFile
