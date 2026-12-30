@@ -65,12 +65,14 @@ export default function NotePage() {
       daughter={game.daughter}
       face={EMOTIONS[game.emotion].face}
       subjects={subjects}
+      // 구독이 끝나 잠긴 과목이 있는지. 열 수 있는 노트가 없을 때 그 까닭을 바르게 알려 주려고 넘긴다.
+      hasLocked={documents.data.documents.some(({ locked }) => locked)}
       firstId={(asked ?? subjects[0])?.id ?? null}
     />
   )
 }
 
-function Notebook({ gameId, daughter, face, subjects, firstId }) {
+function Notebook({ gameId, daughter, face, subjects, hasLocked, firstId }) {
   const navigate = useNavigate()
   const entering = useLocation().state?.seamless === true
   const markRead = useNoteStore((state) => state.markRead)
@@ -215,12 +217,12 @@ function Notebook({ gameId, daughter, face, subjects, firstId }) {
       </>
     ),
   }[page] ?? (
-    // 아직 배우기 시작한 과목이 없으면 빈 책 대신 안내를 보여 준다.
+    // 열 수 있는 과목이 없으면 빈 책 대신 안내를 보여 준다. 잠긴 과목 때문이면 구독 안내를 보여 준다.
     selected.id === null ? (
       <p className={styles.empty}>
-        아직 열린 정리 노트가 없어요.
+        {hasLocked ? '지금 볼 수 있는 정리 노트가 없어요.' : '아직 열린 정리 노트가 없어요.'}
         <br />
-        자료를 배우기 시작하면 여기에 채워져요.
+        {hasLocked ? '잠긴 자료는 구독하면 다시 볼 수 있어요.' : '자료를 배우기 시작하면 여기에 채워져요.'}
       </p>
     ) : chapter && (
       <>
