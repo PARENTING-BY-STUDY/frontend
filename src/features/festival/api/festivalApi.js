@@ -20,6 +20,9 @@ export const getBracket = (festival) => get(`${festivalUrl(festival)}/bracket`)
 export const retryContent = (festival, key) =>
   post(`${festivalUrl(festival)}/content-retries`, undefined, key)
 
+// FES-API-011: 진행 중인 경기를 그만둔다. 보낼 내용은 없고 요청 키만 보낸다.
+export const forfeitMatch = (match, key) => post(`${matchUrl(match)}/forfeits`, undefined, key)
+
 // FES-API-013, 002
 export const getSpeedBingo = (match) => get(`${matchUrl(match)}/speed-bingo`)
 export const submitSpeedBingo = (match, body, key) =>

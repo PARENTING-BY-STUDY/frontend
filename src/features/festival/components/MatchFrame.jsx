@@ -1,6 +1,8 @@
+import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import Badge from '../../../components/Badge'
 import Button from '../../../components/Button'
+import Dialog from '../../../components/Dialog'
 import Icon from '../../../components/Icon'
 import Paper from '../../../components/Paper'
 import { EVENTS, ROUNDS } from '../constants'
@@ -18,6 +20,8 @@ export default function MatchFrame({ eventType, match, play, score, counter, asi
   const event = EVENTS[eventType]
   const { daughter, rival, round } = match
   const { lines, ended, outcome } = play
+  // 기권 버튼을 눌러 확인 창이 열려 있는지
+  const [asking, setAsking] = useState(false)
 
   const goBracket = () => {
     clearFestival()
@@ -53,13 +57,34 @@ export default function MatchFrame({ eventType, match, play, score, counter, asi
         no={lines.mine.no}
       />
       <RivalSpeaker rival={rival} line={lines.theirs.text} no={lines.theirs.no} />
-      {/* 기권은 고도화 기능이라 자리만 두고 동작은 넣지 않는다. */}
+      {/* 기권하면 되돌릴 수 없으므로 바로 보내지 않고 한 번 더 묻는다. */}
       {!ended && (
         <div className={styles.forfeit}>
-          <Button data-bubble-avoid="" aria-disabled="true">
+          <Button data-bubble-avoid="" onClick={() => setAsking(true)}>
             기권
           </Button>
         </div>
+      )}
+      {/* 묻는 동안에도 경기 시간은 흐른다. 그 사이 경기가 끝나면 창을 닫는다.
+          창이 열리면 첫 버튼이 선택되므로, 실수로 기권하지 않게 '계속하기'를 먼저 둔다. */}
+      {asking && !ended && (
+        <Dialog
+          title="경기를 기권할까요?"
+          warning="기권하면 이 경기는 패배로 끝나며 되돌릴 수 없습니다."
+          onClose={() => setAsking(false)}
+          actions={[
+            { label: '계속하기', onClick: () => setAsking(false) },
+            {
+              label: play.forfeiting ? '기권하는 중' : '기권하기',
+              primary: true,
+              onClick: () => play.forfeit(goBracket),
+            },
+          ]}
+        >
+          {play.forfeitFailed && !play.forfeiting && (
+            <p role="alert">기권하지 못했어요. 잠시 뒤 다시 눌러 주세요.</p>
+          )}
+        </Dialog>
       )}
       {outcome && (
         <>
