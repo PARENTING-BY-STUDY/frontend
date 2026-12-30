@@ -15,7 +15,8 @@ const LAST_MS = 600
 const RING_MS = 150
 
 // 점수가 어떻게 바뀌었는지로 이번 카드의 결과를 읽는다.
-function readResult(before, { myScore, opponentScore }) {
+// matched: 두 카드가 맞는 짝이었는지. 답을 보낸 뒤에만 서버가 알려 준다. (FES-API-004)
+function readResult(before, { matched, myScore, opponentScore }) {
   if (myScore > before.my) return { text: '딩!', good: true }
   if (myScore < before.my) return { text: '오타격', good: false }
   if (opponentScore > before.opponent) {
@@ -24,7 +25,9 @@ function readResult(before, { myScore, opponentScore }) {
   if (opponentScore < before.opponent) {
     return { text: '상대 오타격', good: true, theirs: '앗, 손이 미끄러졌어.' }
   }
-  return null
+  // 점수가 그대로면 틀린 짝에 아무도 종을 치지 않은 것이다. 잘 참았다고 알려 준다.
+  // 맞는 짝은 반드시 한쪽이 점수를 얻으므로 보통 여기까지 오지 않는다.
+  return matched ? null : { text: '잘 참았어!', good: true }
 }
 
 export default function SpeedBellPlay({ match }) {
@@ -48,6 +51,8 @@ export default function SpeedBellPlay({ match }) {
       at: contentAt,
       action,
       result,
+      // 맞는 짝이었는지도 함께 적어 두었다가 결과 옆에 보여 준다.
+      matched: response.matched,
       score: { my: response.myScore, opponent: response.opponentScore },
     })
     if (result?.theirs) play.say({ theirs: result.theirs })
@@ -121,7 +126,11 @@ export default function SpeedBellPlay({ match }) {
       <div className={styles.key}>스페이스</div>
       <div className={styles.result} role="status">
         {now.result && (
-          <b className={now.result.good ? styles.good : styles.bad}>{now.result.text}</b>
+          <>
+            <b className={now.result.good ? styles.good : styles.bad}>{now.result.text}</b>
+            {/* 왜 이런 결과가 나왔는지 알 수 있게 두 카드가 맞는 짝이었는지 알려 준다. */}
+            <span className={styles.pair}>{now.matched ? '맞는 짝' : '틀린 짝'}</span>
+          </>
         )}
         {play.failed && <RetryNotice onRetry={() => play.retry(handleAnswered(now.action))} />}
       </div>
