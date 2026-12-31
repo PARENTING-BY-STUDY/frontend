@@ -15,6 +15,7 @@ import NoteBlock, { QuestionRow } from '../components/NoteBlock'
 import blockStyles from '../components/NoteBlock.module.css'
 import NoteBook from '../components/NoteBook'
 import NoteErrorDialog from '../components/NoteErrorDialog'
+import OpeningBook, { OPENING_MS } from '../components/OpeningBook'
 import {
   useArchivedNote,
   useArchivedNotes,
@@ -28,6 +29,7 @@ import { pace } from '../../../store/paceStore'
 import styles from './NotePage.module.css'
 
 const FADE_MS = 300
+const APPEAR_MS = 450 // 펼친 뒤 글이 나타나는 시간. NoteBook.module.css의 appear와 같다
 const INDEX_FROM = 6 // 장이 이만큼 많아지면 목차가 생긴다
 
 export default function NotePage() {
@@ -74,6 +76,13 @@ export default function NotePage() {
 function Notebook({ gameId, daughter, face, subjects, hasLocked, firstId }) {
   const navigate = useNavigate()
   const entering = useLocation().state?.seamless === true
+  // 노트를 여는 연출의 단계: 'opening'(책이 펼쳐짐) → 'appearing'(글이 나타남) → null(끝)
+  // 새 내용이 도착한 화면에서 넘어왔으면(entering) 책이 이미 펼쳐졌으므로 다시 펼치지 않는다.
+  // 움직임을 줄이도록 설정한 사용자에게도 펼치는 모습 없이 바로 보여 준다.
+  const [phase, setPhase] = useState(() =>
+    entering || window.matchMedia('(prefers-reduced-motion: reduce)').matches ? null : 'opening',
+  )
+  const opening = phase === 'opening'
   const markRead = useNoteStore((state) => state.markRead)
   const bookRef = useRef(null)
   const [selected, setSelected] = useState({ archived: false, id: firstId })
@@ -109,6 +118,16 @@ function Notebook({ gameId, daughter, face, subjects, hasLocked, firstId }) {
   const chapter = showing === null ? current : chapters.find(({ no }) => no === showing)
   const showIndex = chapters.length >= INDEX_FROM
   const page = showing === 'keep' || showing === 'index' ? showing : (chapter?.no ?? null)
+
+  // 정해진 시간이 지나면 다음 단계로 넘어간다. 책을 눌러 건너뛰면 남은 시간은 취소된다.
+  useEffect(() => {
+    if (!phase) return undefined
+    const timer = setTimeout(
+      () => setPhase(opening ? 'appearing' : null),
+      pace(opening ? OPENING_MS : APPEAR_MS),
+    )
+    return () => clearTimeout(timer)
+  }, [phase, opening])
 
   const close = () => {
     subjects
@@ -274,44 +293,56 @@ function Notebook({ gameId, daughter, face, subjects, hasLocked, firstId }) {
         if (!event.target.closest('[data-note-control]')) close()
       }}
     >
-      <div data-note-control="">
-        <NoteBook
-          key={`${selected.archived}-${selected.id}-${page}`}
-          ref={bookRef}
-          header={header}
-          units={buildUnits()}
-          startAtEnd={startAtEnd}
-          fading={fading}
-          entering={entering}
-          hasPrevious={neighbor(-1) !== null}
-          hasNext={neighbor(1) !== null}
-          onEdge={(direction) => openTab(neighbor(direction), direction < 0)}
-        >
-          {evidence && (
-            <div className={styles.evidence} data-note-control="">
-              {selected.archived && <small>삭제된 자료 · {evidence.page}</small>}
-              {evidence.excerpt}
-            </div>
-          )}
-        </NoteBook>
-      </div>
-      <SubjectTabs
-        subjects={subjects}
-        archived={archived}
-        selected={selected}
-        onSelect={openSubject}
-        onDelete={() => setDeleting(true)}
-      />
-      <ChapterTabs
-        // 장 책갈피에 마우스를 올리면 보이는 이름: 과목 이름, 장 번호, 장 제목
-        chapters={chapters.map(({ no, title }) => ({ no, name: `${subject} ${no}. ${title}` }))}
-        selected={page}
-        showIndex={showIndex}
-        keptCount={keptCount}
-        onSelect={openTab}
-      />
+      {opening ? (
+        // 노트 내용은 책이 펼쳐지는 동안 미리 불러온다.
+        <div data-note-control="">
+          <OpeningBook onSkip={() => setPhase('appearing')} />
+        </div>
+      ) : (
+        <>
+          <div data-note-control="">
+            <NoteBook
+              key={`${selected.archived}-${selected.id}-${page}`}
+              ref={bookRef}
+              header={header}
+              units={buildUnits()}
+              startAtEnd={startAtEnd}
+              fading={fading}
+              entering={entering || phase === 'appearing'}
+              hasPrevious={neighbor(-1) !== null}
+              hasNext={neighbor(1) !== null}
+              onEdge={(direction) => openTab(neighbor(direction), direction < 0)}
+            >
+              {evidence && (
+                <div className={styles.evidence} data-note-control="">
+                  {selected.archived && <small>삭제된 자료 · {evidence.page}</small>}
+                  {evidence.excerpt}
+                </div>
+              )}
+            </NoteBook>
+          </div>
+          {/* 책갈피는 책이 다 펼쳐진 뒤 글과 함께 나타난다. */}
+          <div className={phase === 'appearing' ? styles.appearing : undefined}>
+            <SubjectTabs
+              subjects={subjects}
+              archived={archived}
+              selected={selected}
+              onSelect={openSubject}
+              onDelete={() => setDeleting(true)}
+            />
+            <ChapterTabs
+              // 장 책갈피에 마우스를 올리면 보이는 이름: 과목 이름, 장 번호, 장 제목
+              chapters={chapters.map(({ no, title }) => ({ no, name: `${subject} ${no}. ${title}` }))}
+              selected={page}
+              showIndex={showIndex}
+              keptCount={keptCount}
+              onSelect={openTab}
+            />
+          </div>
+        </>
+      )}
       <Daughter x={1665} age={daughter.age} face={face} />
-      {source.isLoading && <Loading />}
+      {source.isLoading && !opening && <Loading />}
       {failed && (
         <div data-note-control="">
           {/* close()는 읽음 표시까지 남기므로, 열지 못한 노트에서는 화면만 옮긴다. */}
