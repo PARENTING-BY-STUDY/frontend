@@ -9,6 +9,9 @@ const EVENTS = [
   { icon: 'IC-43', name: '워드 퍼즐', stat: '감수성' },
 ]
 
+// 표지를 따라 넘어가는 속지 수. 바꾸면 RecordBook.module.css의 --last도 함께 바꾼다.
+const LEAVES = 5
+
 // 기록장. 왼쪽은 스탯, 오른쪽은 수확제 기록과 최근 이야기
 export default function RecordBook({ open, stats, festivalRecords, stories, ref }) {
   return (
@@ -54,6 +57,10 @@ export default function RecordBook({ open, stats, festivalRecords, stories, ref 
           ))}
         </div>
       </div>
+      {/* 표지를 따라 차례로 넘어가는 속지. order가 작을수록 위에 있어서 먼저 넘어간다. */}
+      {Array.from({ length: LEAVES }, (_, order) => (
+        <i key={order} className={styles.leaf} style={{ '--order': order }} />
+      ))}
       <i className={styles.cover} />
     </div>
   )
