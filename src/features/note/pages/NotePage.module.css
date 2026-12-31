@@ -4,6 +4,17 @@
   cursor: pointer;
 }
 
+/* 책이 펼쳐진 뒤 책갈피가 서서히 나타난다. */
+.appearing {
+  animation: appear 0.45s ease-out both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
 .title {
   margin: 6px 0 0;
   color: #5a1f24;

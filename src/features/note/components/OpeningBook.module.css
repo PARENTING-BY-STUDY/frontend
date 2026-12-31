@@ -1,0 +1,102 @@
+/* 자리와 크기는 NoteBook의 펼친 책과 같다. 달라지면 노트로 바뀔 때 책이 움직여 보인다. */
+.book {
+  position: absolute;
+  left: 75px;
+  top: 109.5px;
+  width: 1320px;
+  height: 919.5px;
+  padding: 0;
+  border: 0;
+  background: none;
+  perspective: 18000px;
+}
+
+.base {
+  position: absolute;
+  left: 660px;
+  top: 0;
+  width: 660px;
+  height: 919.5px;
+  background: url('../../../assets/images/props/BK-02.webp') -660px 0 / 1320px 919.5px no-repeat;
+}
+
+/* 표지와 속지는 책 가운데를 축으로 왼쪽으로 넘어간다. */
+.leaf,
+.cover {
+  position: absolute;
+  left: 660px;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+}
+
+/* 넘어가기 전에는 먼저 넘어갈 속지가 위에, 넘어간 뒤에는 나중에 넘어간 속지가 위에 온다. */
+.leaf {
+  --delay: calc(0.3s + var(--order) * 0.08s);
+
+  top: 18px;
+  z-index: calc(10 - var(--order));
+  width: 597px;
+  height: 868.5px;
+  animation:
+    flip 0.36s ease-in-out var(--delay) forwards,
+    turned 0s calc(var(--delay) + 0.18s) forwards;
+}
+
+.cover {
+  top: 0;
+  z-index: 20;
+  width: 660px;
+  height: 919.5px;
+  animation:
+    flip 0.45s ease-in-out 0.15s forwards,
+    cover-turned 0s 0.375s forwards;
+}
+
+.leaf i,
+.cover i {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+
+/* 속지 앞뒤는 펼친 책 그림에서 종이 부분만 잘라 쓴다. */
+.leaf .front {
+  background: url('../../../assets/images/props/BK-02.webp') -660px -18px / 1320px 919.5px no-repeat;
+  mask: url('../../../assets/images/props/page-front-mask.png') 0 0 / 100% 100% no-repeat;
+}
+
+.leaf .back {
+  background: url('../../../assets/images/props/BK-02.webp') -63px -18px / 1320px 919.5px no-repeat;
+  mask: url('../../../assets/images/props/page-back-mask.png') 0 0 / 100% 100% no-repeat;
+  transform: rotateY(180deg);
+}
+
+.cover .front {
+  background: url('../../../assets/images/props/BK-01.webp') -6.15px -3.15px / 669.3px 954.15px
+    no-repeat;
+}
+
+/* 표지 안쪽은 펼친 책의 왼쪽 절반이다. */
+.cover .back {
+  background: url('../../../assets/images/props/BK-02.webp') 0 0 / 1320px 919.5px no-repeat;
+  transform: rotateY(180deg);
+}
+
+@keyframes flip {
+  to {
+    transform: rotateY(-180deg);
+  }
+}
+
+@keyframes turned {
+  to {
+    z-index: calc(30 + var(--order));
+  }
+}
+
+/* 넘어간 표지는 왼쪽에 쌓이는 속지보다 아래에 놓인다. */
+@keyframes cover-turned {
+  to {
+    z-index: 25;
+  }
+}
