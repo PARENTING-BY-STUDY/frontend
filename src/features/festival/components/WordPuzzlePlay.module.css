@@ -47,10 +47,18 @@
   opacity: 0.35;
 }
 
+/* 점수 규칙과 채점 결과를 알려 주는 글. 아래 .actions의 위 여백과 합쳐 전체 높이를 예전과 비슷하게 둔다. */
+.guide {
+  margin: var(--space-14) 0 0;
+  color: var(--wax);
+  font: var(--fw-extrabold) var(--fs-md) / 1.5 var(--font-title);
+  text-align: center;
+}
+
 .actions {
   display: flex;
   align-items: center;
   justify-content: flex-end;
   gap: var(--space-10);
-  margin-top: 45px;
+  margin-top: var(--space-14);
 }
