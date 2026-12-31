@@ -6,120 +6,224 @@
 }
 
 .title {
-  margin-bottom: 21px;
-  font: var(--fw-extrabold) var(--fs-2xl) var(--font-title);
+  font: var(--fw-extrabold) var(--fs-3xl) var(--font-title);
 }
 
 .years {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  margin: var(--space-24) 0 0;
+  padding: 0;
+  list-style: none;
+  font: var(--fw-extrabold) var(--fs-sm) var(--font-title);
+  text-align: center;
+}
+
+.years li {
+  position: relative;
+  padding-top: var(--space-28);
+  white-space: nowrap;
+}
+
+.years li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  width: 100%;
+  height: var(--border-width-md);
+  background: var(--gold);
+}
+
+.years li::after {
+  content: '';
+  position: absolute;
+  top: 16.5px;
+  left: 50%;
+  width: 15px;
+  height: 15px;
+  transform: translate(-50%, -50%);
+  border: var(--border-width-md) solid var(--gold);
+  border-radius: 50%;
+  background: var(--paper-hi);
+}
+
+.years [aria-current] {
+  color: var(--sign-focus);
+  font-size: var(--fs-md);
+}
+
+.years [aria-current]::after {
+  width: 33px;
+  height: 33px;
+  border: var(--space-6) solid var(--sign-focus);
+}
+
+/* 시안의 3열 × 2행에서 각 그림의 344 × 246 영역만 표시한다.
+   아래쪽 책과 화분은 첫 칸에 고정하고 흙 위에서만 나무를 바꾼다. */
+.illustration {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  margin: var(--space-8) auto 0;
+}
+
+.illustration::before,
+.tree {
+  --x: 51;
+  --y: 157;
+  position: absolute;
+  left: -7%;
+  top: 9%;
+  width: 114%;
+  aspect-ratio: 344 / 246;
+  background: url('../../../assets/images/props/curriculum-growth.webp') no-repeat;
+  background-size: calc(100% * 1330 / 344) auto;
+  background-position: calc(100% * var(--x) / (1330 - 344)) calc(100% * var(--y) / (1182 - 246));
+  mask-image:
+    linear-gradient(to right, transparent, black 11%, black 89%, transparent),
+    linear-gradient(to bottom, transparent, black 9%, black 94%, transparent);
+  mask-composite: intersect;
+}
+
+.illustration::before {
+  content: '';
+}
+
+.tree {
+  mask-image:
+    radial-gradient(ellipse 43% 56% at 50% 39%, black 68%, transparent 100%),
+    linear-gradient(to bottom, transparent, black 9%, black 49%, transparent 51%);
+}
+
+.tree[data-year='2'],
+.tree[data-year='5'] {
+  --x: 494;
+}
+
+.tree[data-year='3'],
+.tree[data-year='6'] {
+  --x: 938;
+}
+
+.tree[data-year='4'],
+.tree[data-year='5'],
+.tree[data-year='6'] {
+  --y: 748;
+}
+
+.date,
+.festival {
+  text-align: center;
+  font-family: var(--font-title);
+  font-weight: var(--fw-extrabold);
+}
+
+.date {
+  color: var(--sign-focus);
+  font-size: var(--fs-4xl);
+}
+
+.festival {
+  margin-top: var(--space-8);
+  font-size: var(--fs-lg);
+}
+
+.heading,
+.footer,
+.pages {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-8);
-  margin: 0;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.heading span,
+.detail small {
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+}
+
+.topics {
+  display: grid;
+  gap: var(--space-6);
+  margin: var(--space-14) 0 0;
   padding: 0;
   list-style: none;
 }
 
-.years li {
+.topic {
   display: flex;
   align-items: center;
-  gap: var(--space-10);
-  padding: var(--space-10) var(--space-12);
+  gap: var(--space-8);
+  width: 100%;
+  height: 51px;
+  padding: 0 var(--space-12);
   border: var(--border-width-md) solid var(--paper-line);
   border-radius: var(--radius-md);
   background: var(--sign-field);
-}
-
-.years .now {
-  border-color: var(--mint-dark);
-  background: var(--mint-soft);
-}
-
-.years .year {
-  flex: none;
-  width: 81px;
-  color: var(--leather);
-  font: var(--fw-extrabold) var(--fs-lg) var(--font-title);
-}
-
-.years small {
-  display: block;
-  color: var(--ink-2);
-  font-size: var(--fs-xs);
-}
-
-.map {
-  position: relative;
-  height: 645px;
-  margin-top: var(--space-6);
-}
-
-.map svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.map path {
-  fill: var(--gold-dark);
-}
-
-.map line {
-  stroke: var(--gold-dark);
-  stroke-width: 3px;
-  stroke-dasharray: 7.5 6;
-  opacity: 0.75;
-}
-
-.node {
-  position: absolute;
-  width: 192px;
-  padding: var(--space-6) var(--space-8);
-  border: var(--border-width-md) solid var(--gold-dark);
-  border-radius: var(--radius-md);
-  background: var(--sign-field);
-  box-shadow: var(--shadow-object);
   color: var(--ink);
-  font-size: var(--fs-xs);
-  line-height: 1.3;
-  text-align: center;
-  transform: translate(-50%, -50%);
+  text-align: left;
+  font: var(--fw-bold) var(--fs-md) var(--font-title);
 }
 
-.node b {
-  display: block;
-  font: var(--fw-extrabold) var(--fs-sm) var(--font-title);
+.topic b {
+  flex: none;
+  color: var(--leather);
 }
 
-.node[aria-pressed='true'] {
+.topic span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.topic:hover,
+.pages button:hover:enabled {
+  border-color: var(--gold-dark);
+}
+
+.topic[aria-pressed='true'] {
   border-color: var(--mint-dark);
   background: var(--mint-soft);
 }
 
 .detail {
+  margin-top: var(--space-10);
+  max-height: 96px;
+  padding-left: var(--space-10);
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  border-left: var(--border-width-md) solid var(--gold);
+}
+
+.detail strong {
+  display: block;
+  font: var(--fw-extrabold) var(--fs-lg) / 1.35 var(--font-title);
+}
+
+.footer {
   position: absolute;
+  bottom: 36px;
+  left: 45px;
   right: 45px;
-  bottom: 129px;
-  width: 360px;
-  padding: var(--space-12) var(--space-14);
+}
+
+.footer > button {
+  margin-left: auto;
+}
+
+.pages {
+  gap: var(--space-8);
   font-size: var(--fs-sm);
 }
 
-.detail b {
-  font: var(--fw-extrabold) var(--fs-md) var(--font-title);
+.pages button {
+  border: var(--border-width-md) solid var(--paper-line);
+  border-radius: var(--radius-md);
+  background: var(--paper-hi);
+  padding: var(--space-6) var(--space-10);
 }
 
-.chip {
-  display: inline-block;
-  margin: var(--space-4) var(--space-4) 0 0;
-  padding: var(--space-2) var(--space-8);
-  border-radius: var(--radius-pill);
-  background: var(--paper-2);
-  font-size: var(--fs-xs);
-}
-
-.start {
-  position: absolute;
-  right: 45px;
-  bottom: 36px;
+.pages button:disabled {
+  opacity: var(--opacity-disabled);
 }

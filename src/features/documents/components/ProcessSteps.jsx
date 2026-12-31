@@ -1,6 +1,5 @@
 import Icon from '../../../components/Icon'
 import Paper from '../../../components/Paper'
-import { STEP_RESULTS } from '../api/documentsMock'
 import styles from './ProcessSteps.module.css'
 
 const STEPS = [
@@ -29,7 +28,7 @@ export default function ProcessSteps({ title, step, percent }) {
               >
                 <i style={{ width: `${value}%` }} />
               </div>
-              <small>{index < step ? STEP_RESULTS[index] : '\u00a0'}</small>
+              <small>{index < step ? '완료' : '\u00a0'}</small>
             </div>
           </div>
         )
