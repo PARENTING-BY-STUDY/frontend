@@ -28,7 +28,8 @@
   grid-template-columns: auto 1fr auto auto auto auto;
   gap: var(--space-14);
   align-items: center;
-  padding: var(--space-10) 0;
+  /* 위 · 오른쪽 · 아래 · 왼쪽 순서. 맨 끝의 금화 숫자가 테두리에 붙지 않게 오른쪽을 띄운다. */
+  padding: var(--space-10) var(--space-14) var(--space-10) 0;
   border: var(--border-width-thin) solid var(--cell-line);
   background: var(--cell);
 }
