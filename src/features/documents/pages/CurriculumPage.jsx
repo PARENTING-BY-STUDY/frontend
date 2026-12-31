@@ -1,12 +1,11 @@
 import { useRef } from 'react'
-import { useQueryClient } from '@tanstack/react-query'
 import { Navigate, useNavigate, useSearchParams } from 'react-router'
 import ConnectionDialog from '../../../components/ConnectionDialog'
 import Daughter from '../../../components/Daughter'
 import Dialog from '../../../components/Dialog'
 import Loading from '../../../components/Loading'
 import SpeechBubble from '../../../components/SpeechBubble'
-import { gameKeys, useGame } from '../../../hooks/useGame'
+import { useGame, useStartDocument } from '../../../hooks/useGame'
 import CurriculumBook from '../components/CurriculumBook'
 import ProcessSteps from '../components/ProcessSteps'
 import { useDocumentStatus, useRetryDocument } from '../hooks/useDocumentFiles'
@@ -19,11 +18,12 @@ const DONE_SAY = '아빠, 이거 다 배우는 거야? 기대돼!'
 
 export default function CurriculumPage() {
   const navigate = useNavigate()
-  const queryClient = useQueryClient()
+  const entry = useStartDocument()
+  const entryKey = useRef(null)
   const [params] = useSearchParams()
   const documentId = params.get('document')
   const fromSchedule = params.get('from') === 'schedule'
-  const { game } = useGame()
+  const { gameId, game, isLoading, error, refetch } = useGame()
   const document = useDocumentStatus(documentId)
   const retry = useRetryDocument()
   const retryKey = useRef(null)
@@ -39,6 +39,10 @@ export default function CurriculumPage() {
       <Loading />
     )
   }
+
+  if (done && isLoading) return <Loading />
+  if (done && error && !game) return <ConnectionDialog onRetry={refetch} />
+  if (done && !gameId) return <Navigate to="/title" replace />
 
   const failed = status === 'FAILED'
   // 실패했을 때 할 일은 서버가 정해 준다. (DOC-API-017)
@@ -72,13 +76,23 @@ export default function CurriculumPage() {
 
   // 편성에서 새 과목을 더했을 때 자동 넘김이면 바로 첫 장, 아니면 메인에서 딸이 안내한다.
   const start = () => {
-    queryClient.invalidateQueries({ queryKey: gameKeys.game })
-    queryClient.invalidateQueries({ queryKey: gameKeys.documents })
-    if (fromSchedule && game?.subtopicAdvanceMode === 'AUTO') {
-      navigate(`/note/arrival?document=${documentId}`)
-    } else {
-      navigate('/main')
-    }
+    if (entry.isPending) return
+    entryKey.current ??= crypto.randomUUID()
+    entry.mutate(
+      { gameId, documentId, subtopics: curriculum.subtopics, requestKey: entryKey.current },
+      {
+        onSuccess: (latest) => {
+          if (!latest.waitingForSubtopic && fromSchedule && latest.subtopicAdvanceMode === 'AUTO') {
+            navigate(`/note/arrival?document=${documentId}`)
+          } else {
+            navigate('/main')
+          }
+        },
+        onError: (cause) => {
+          if (!cause.retryable) entryKey.current = null
+        },
+      },
+    )
   }
 
   return (
@@ -94,6 +108,18 @@ export default function CurriculumPage() {
       )}
       <Daughter ref={figureRef} x={1590} age={game?.daughter.age ?? 12} />
       <SpeechBubble key={say} text={say} figureRef={figureRef} />
+      {entry.isPending && <Loading />}
+      {entry.isError && (
+        <Dialog
+          title="정리 노트를 열지 못했어요"
+          actions={[
+            { label: '다시 시도', primary: true, onClick: start },
+            { label: '다른 자료', onClick: chooseOther },
+          ]}
+        >
+          {entry.error.message}
+        </Dialog>
+      )}
       {failed && (
         <Dialog
           title="자료 처리 실패"
