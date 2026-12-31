@@ -32,10 +32,10 @@
   text-align: right;
 }
 
-/* 질문·답 */
+/* 질문·답. 왼쪽 단어 칸은 TRANSACTION 같은 긴 영어 단어도 한 줄에 들어가는 폭이다. */
 .questions {
   display: grid;
-  grid-template-columns: 129px 1fr;
+  grid-template-columns: 201px 1fr;
   border-top: 2.25px solid var(--line);
 }
 
@@ -50,6 +50,8 @@
   border-right: 2.25px solid #c96b6b88;
   color: var(--red-ink);
   font-size: var(--fs-26);
+  /* 칸보다 긴 단어는 다음 줄로 넘겨 빨간 세로줄을 넘지 않게 한다. */
+  overflow-wrap: break-word;
 }
 
 .answer {
