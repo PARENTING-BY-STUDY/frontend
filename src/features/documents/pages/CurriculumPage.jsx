@@ -43,6 +43,19 @@ export default function CurriculumPage() {
   if (done && isLoading) return <Loading />
   if (done && error && !game) return <ConnectionDialog onRetry={refetch} />
   if (done && !gameId) return <Navigate to="/title" replace />
+  const chooseOther = () => navigate(fromSchedule ? '/documents?from=schedule' : '/documents')
+  if (done && document.isFetching && !curriculum?.subtopics?.length) return <Loading />
+  if (done && !curriculum?.subtopics?.length) {
+    return (
+      <Dialog
+        title="자료에서 소주제를 찾지 못했어요"
+        actions={[
+          { label: '다시 확인', primary: true, onClick: () => document.refetch() },
+          { label: '다른 자료', onClick: chooseOther },
+        ]}
+      />
+    )
+  }
 
   const failed = status === 'FAILED'
   // 실패했을 때 할 일은 서버가 정해 준다. (DOC-API-017)
@@ -71,9 +84,6 @@ export default function CurriculumPage() {
   // 다시 시도가 거절되거나 연결이 끊기면 서버가 준 이유를 창에 보여 준다. (DOC-API-003, 예: 보관 한도 초과)
   const failedWarning = retry.error?.message ?? '자료를 처리하는 중 문제가 생겼습니다.'
 
-  // 자료 화면으로 돌아가 다른 파일을 고른다. 편성에서 왔다면 돌아갈 곳도 그대로 전달한다.
-  const chooseOther = () => navigate(fromSchedule ? '/documents?from=schedule' : '/documents')
-
   // 편성에서 새 과목을 더했을 때 자동 넘김이면 바로 첫 장, 아니면 메인에서 딸이 안내한다.
   const start = () => {
     if (entry.isPending) return
@@ -98,7 +108,13 @@ export default function CurriculumPage() {
   return (
     <>
       {done ? (
-        <CurriculumBook subtopics={curriculum.subtopics} onStart={start} />
+        <CurriculumBook
+          key={documentId}
+          year={game.year}
+          month={game.month}
+          subtopics={curriculum.subtopics}
+          onStart={start}
+        />
       ) : (
         <ProcessSteps
           title={game ? `${game.daughter.name}의 커리큘럼` : '커리큘럼'}
