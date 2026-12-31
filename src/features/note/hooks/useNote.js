@@ -2,7 +2,6 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import {
   deleteArchivedNote,
   deleteKeptCard,
-  enterSubtopic,
   getArchivedNote,
   getArchivedNotes,
   getKeptCards,
@@ -21,15 +20,6 @@ export function useNote(gameId, documentId) {
     queryKey: [...keys.note, gameId, documentId],
     queryFn: () => getNote(gameId, documentId),
     enabled: Boolean(gameId && documentId),
-  })
-}
-
-export function useEnterSubtopic() {
-  const queryClient = useQueryClient()
-  return useMutation({
-    mutationFn: enterSubtopic,
-    onSuccess: ({ newlyAdded }) =>
-      newlyAdded ? queryClient.invalidateQueries({ queryKey: keys.note }) : undefined,
   })
 }
 

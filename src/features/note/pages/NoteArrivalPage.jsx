@@ -7,8 +7,9 @@ import SpeechBubble from '../../../components/SpeechBubble'
 import { EMOTIONS } from '../../../constants/game'
 import { useDocuments, useGame } from '../../../hooks/useGame'
 import { useNoteStore } from '../../../store/noteStore'
+import NoteErrorDialog from '../components/NoteErrorDialog'
 import ArrivalBook from '../components/ArrivalBook'
-import { useArchivedNotes, useEnterSubtopic, useKeptCards, useNote } from '../hooks/useNote'
+import { useArchivedNotes, useKeptCards, useNote } from '../hooks/useNote'
 import { pace } from '../../../store/paceStore'
 import styles from './NoteArrivalPage.module.css'
 
@@ -28,42 +29,36 @@ export default function NoteArrivalPage() {
   }
 
   const learning = game.subjects.filter(({ progress }) => progress?.currentSubtopicId)
-  const subject =
-    learning.find(({ documentId }) => documentId === params.get('document')) ??
-    learning.find(
-      ({ documentId, progress }) => readSubtopics[documentId] !== progress.currentSubtopicId,
-    ) ??
-    learning[0]
+  const requested = params.get('document')
+  const subject = requested
+    ? learning.find(({ documentId }) => documentId === requested)
+    : learning.find(
+        ({ documentId, progress }) => readSubtopics[documentId] !== progress.currentSubtopicId,
+      ) ?? learning[0]
   if (!subject) return <Navigate to="/main" replace />
   return (
     <Arrival
       gameId={gameId}
       documentId={subject.documentId}
-      subtopicId={subject.progress.currentSubtopicId}
+      key={subject.progress.currentSubtopicId}
       age={game.daughter.age}
       face={EMOTIONS[game.emotion].face}
     />
   )
 }
 
-function Arrival({ gameId, documentId, subtopicId, age, face }) {
+function Arrival({ gameId, documentId, age, face }) {
   const navigate = useNavigate()
   const daughterRef = useRef(null)
-  const [requestKey] = useState(() => crypto.randomUUID())
   const [speaking, setSpeaking] = useState(false)
   const [flipping, setFlipping] = useState(false)
-  const { mutate: enterSubtopic } = useEnterSubtopic()
-  // 노트 화면으로 넘어갈 때 책이 끊기지 않게 미리 불러온다.
+  // 진도 변경 시 공개된 장을 조회한다. 도착 연출에서 같은 장을 다시 공개하지 않는다.
+  const note = useNote(gameId, documentId)
   useDocuments()
-  useNote(gameId, documentId)
   useArchivedNotes()
   useKeptCards()
 
-  // 장은 소주제가 바뀔 때 서버가 이미 더했다. 여기서는 있는지 확인만 하므로 실패해도 노트는 연다.
-  useEffect(() => {
-    enterSubtopic({ gameId, subtopicId, requestKey })
-  }, [enterSubtopic, gameId, subtopicId, requestKey])
-
+  const ready = note.isSuccess && !note.isFetching
   const openNote = () =>
     navigate(`/note?document=${documentId}`, { replace: true, state: { seamless: true } })
   const openRef = useRef(openNote)
@@ -72,13 +67,25 @@ function Arrival({ gameId, documentId, subtopicId, age, face }) {
   })
 
   useEffect(() => {
+    if (!ready) return
     const timers = [
       setTimeout(() => setSpeaking(true), pace(SPEAK_MS)),
       setTimeout(() => setFlipping(true), pace(FLIP_MS)),
       setTimeout(() => openRef.current(), pace(OPEN_MS)),
     ]
     return () => timers.forEach(clearTimeout)
-  }, [])
+  }, [ready])
+
+  if (note.isError && !note.isFetching) {
+    return (
+      <NoteErrorDialog
+        error={note.error}
+        onRetry={note.refetch}
+        onMain={() => navigate('/main', { replace: true })}
+      />
+    )
+  }
+  if (!ready) return <Loading />
 
   return (
     <section className={styles.screen} aria-label="정리 노트 도착">

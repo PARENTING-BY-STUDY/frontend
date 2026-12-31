@@ -85,8 +85,13 @@ function Notebook({ gameId, daughter, face, subjects, hasLocked, firstId }) {
   const opening = phase === 'opening'
   const markRead = useNoteStore((state) => state.markRead)
   const bookRef = useRef(null)
-  const [selected, setSelected] = useState({ archived: false, id: firstId })
-  const [opened, setOpened] = useState([firstId]) // 이번에 펼쳐 본 과목
+  const [selection, setSelected] = useState({ archived: false, id: firstId })
+  const [opened, setOpened] = useState(firstId ? [firstId] : [])
+
+  const selected =
+    selection.archived || subjects.some(({ id }) => id === selection.id)
+      ? selection
+      : { archived: false, id: firstId }
   const [tab, setTab] = useState(null) // 장 번호 | 'index' | 'keep' | null(지금 배우는 장)
   const [startAtEnd, setStartAtEnd] = useState(false)
   const [fading, setFading] = useState(false)
@@ -131,7 +136,7 @@ function Notebook({ gameId, daughter, face, subjects, hasLocked, firstId }) {
 
   const close = () => {
     subjects
-      .filter(({ id }) => opened.includes(id))
+      .filter(({ id }) => opened.includes(id) || (!selected.archived && id === selected.id))
       .forEach(({ id, subtopicId }) => markRead(id, subtopicId))
     navigate('/main')
   }
@@ -235,40 +240,40 @@ function Notebook({ gameId, daughter, face, subjects, hasLocked, firstId }) {
       </>
     ),
   }[page] ?? (
-    // 열 수 있는 과목이 없으면 빈 책 대신 안내를 보여 준다. 잠긴 과목 때문이면 구독 안내를 보여 준다.
-    selected.id === null ? (
-      <p className={styles.empty}>
-        {hasLocked ? '지금 볼 수 있는 정리 노트가 없어요.' : '아직 열린 정리 노트가 없어요.'}
-        <br />
-        {hasLocked ? '잠긴 자료는 구독하면 다시 볼 수 있어요.' : '자료를 배우기 시작하면 여기에 채워져요.'}
-      </p>
-    ) : chapter && (
-      <>
-        {/* 지금 펼친 장의 제목. 배우는 노트와 보관된 노트가 같은 자리를 함께 쓴다. */}
-        <h2 className={styles.title}>{chapter.title}</h2>
-        <div className={styles.subtitle}>{subject}</div>
-        {links.length > 0 && (
-          <div className={styles.links} role="group" aria-label="이전 단원 연결">
-            {links.map(({ chapterId, relation, description, no }) => (
-              // 같은 장이라도 관계 종류나 내용이 다르면 다른 연결이므로 셋을 묶어 key로 쓴다.
-              <button
-                key={`${chapterId}-${relation}-${description}`}
-                type="button"
-                className={styles.link}
-                onClick={() => openTab(no)}
-              >
-                <Icon id="IC-114" size="sm" className={styles.linkIcon} />
-                {/* 연결 내용은 서버가 만든 문장을 그대로 보여 준다. (DOC-API-015) */}
-                <span>
-                  {description} ({no}장)
-                </span>
-              </button>
-            ))}
-          </div>
-        )}
-      </>
+      // 열 수 있는 과목이 없으면 빈 책 대신 안내를 보여 준다. 잠긴 과목 때문이면 구독 안내를 보여 준다.
+      selected.id === null ? (
+        <p className={styles.empty}>
+          {hasLocked ? '지금 볼 수 있는 정리 노트가 없어요.' : '아직 열린 정리 노트가 없어요.'}
+          <br />
+          {hasLocked ? '잠긴 자료는 구독하면 다시 볼 수 있어요.' : '자료를 배우기 시작하면 여기에 채워져요.'}
+        </p>
+      ) : chapter && (
+        <>
+          {/* 지금 펼친 장의 제목. 배우는 노트와 보관된 노트가 같은 자리를 함께 쓴다. */}
+          <h2 className={styles.title}>{chapter.title}</h2>
+          <div className={styles.subtitle}>{subject}</div>
+          {links.length > 0 && (
+            <div className={styles.links} role="group" aria-label="이전 단원 연결">
+              {links.map(({ chapterId, relation, description, no }) => (
+                // 같은 장이라도 관계 종류나 내용이 다르면 다른 연결이므로 셋을 묶어 key로 쓴다.
+                <button
+                  key={`${chapterId}-${relation}-${description}`}
+                  type="button"
+                  className={styles.link}
+                  onClick={() => openTab(no)}
+                >
+                  <Icon id="IC-114" size="sm" className={styles.linkIcon} />
+                  {/* 연결 내용은 서버가 만든 문장을 그대로 보여 준다. (DOC-API-015) */}
+                  <span>
+                    {description} ({no}장)
+                  </span>
+                </button>
+              ))}
+            </div>
+          )}
+        </>
+      )
     )
-  )
 
   // 삭제 창을 닫는다. 지우는 중에는 결과를 보기 전에 창이 사라지지 않게 닫지 않는다.
   const closeDeleting = () => {
